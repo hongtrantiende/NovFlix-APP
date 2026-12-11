@@ -18,7 +18,7 @@ final windowsDramaWing = NotifierProvider.autoDispose<HomeNotifier, HomeState>(
 );
 final windowsComicWing = NotifierProvider.autoDispose<HomeNotifier, HomeState>(
   () => HomeNotifier(
-    initialTabIndex: HomeNotifier.tabs.indexOf('漫剧'),
+    initialTabIndex: HomeNotifier.tabs.indexOf(appTabName('漫剧')),
     usesLocalTabs: true,
   ),
 );

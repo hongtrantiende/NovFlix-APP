@@ -394,8 +394,8 @@ class HomeNotifier extends Notifier<HomeState> {
         : tabs.first;
     return (
       name: name,
-      kind: tabKinds[name] ?? 'book',
-      tabType: tabTypes[name],
+      kind: tabKinds[serverTabName(name)] ?? 'book',
+      tabType: tabTypes[serverTabName(name)],
     );
   }
 
@@ -503,22 +503,22 @@ class HomeNotifier extends Notifier<HomeState> {
            (searchLoader == null
                ? _searchAudio
                : ({int offset = 0}) =>
-                     searchLoader('Nghe sách', page: offset ~/ 10 + 1)),
+                     searchLoader('听书', page: offset ~/ 10 + 1)),
        _mangaSearchLoader =
            mangaSearchLoader ??
            (searchLoader == null
                ? _searchManga
                : ({int offset = 0}) =>
-                     searchLoader('Truyện tranh', page: offset ~/ 10 + 1)),
+                     searchLoader('漫画', page: offset ~/ 10 + 1)),
        _manjuSearchLoader =
            manjuSearchLoader ??
            (searchLoader == null
                ? _searchManju
                : ({int offset = 0}) =>
-                     searchLoader('Truyện động', page: offset ~/ 10 + 1));
+                     searchLoader('漫剧', page: offset ~/ 10 + 1));
 
   static Future<List<SearchTab>> _searchAudio({int offset = 0}) =>
-      ApiClient.instance.searchTabs('Nghe sách', tabType: 2, offset: offset);
+      ApiClient.instance.searchTabs('听书', tabType: 2, offset: offset);
 
   Future<List<SearchTab>> _requestAudioSearch({int offset = 0}) {
     AppLog.d('home', 'Yêu cầu tìm kiếm nghe sách offset=$offset');
@@ -526,10 +526,10 @@ class HomeNotifier extends Notifier<HomeState> {
   }
 
   static Future<List<SearchTab>> _searchManga({int offset = 0}) =>
-      ApiClient.instance.searchTabs('Truyện tranh', tabType: 8, offset: offset);
+      ApiClient.instance.searchTabs('漫画', tabType: 8, offset: offset);
 
   static Future<List<SearchTab>> _searchManju({int offset = 0}) =>
-      ApiClient.instance.searchTabs('Truyện động', tabType: 11, offset: offset);
+      ApiClient.instance.searchTabs('漫剧', tabType: 11, offset: offset);
 
   Future<List<SearchTab>> _searchByType(
     String name, {
@@ -539,7 +539,7 @@ class HomeNotifier extends Notifier<HomeState> {
     'Nghe sách' || '听书' => _requestAudioSearch(offset: offset),
     'Truyện tranh' || '漫画' => _mangaSearchLoader(offset: offset),
     'Truyện động' || '漫剧' => _manjuSearchLoader(offset: offset),
-    _ => _searchLoader(name, page: page),
+    _ => _searchLoader(serverTabName(name), page: page),
   };
 
   final Map<int, _TabFeed> _feeds = {};
@@ -920,7 +920,7 @@ class HomeNotifier extends Notifier<HomeState> {
     final tabType = identity.tabType;
     // 搜索兜底的关键词：推荐流（`tab_type=2`）本身就是小说推荐，拿「推荐」
     // 去搜既不是有效书名也匹配不到搜索结果的 tab；用「小说」才能命中。
-    final searchName = tabType == 2 ? '小说' : name;
+    final searchName = tabType == 2 ? '小说' : serverTabName(name);
     Object? loaderFailure;
     if (tabType != null) {
       try {
@@ -1260,7 +1260,7 @@ class HomeNotifier extends Notifier<HomeState> {
     if ((name == '全部' || name == 'Tất cả')) return _loadAllNext(feed);
 
     final kind = identity.kind;
-    final searchName = identity.tabType == 2 ? '小说' : name;
+    final searchName = identity.tabType == 2 ? '小说' : serverTabName(name);
     final tabType = identity.tabType;
     Object? loaderFailure;
     var latestSessionId = feed.sessionId;
@@ -1471,10 +1471,12 @@ class HomeNotifier extends Notifier<HomeState> {
     String kind,
   ) {
     searchTabs = separateManjuSearchTabs(searchTabs);
+    final canonicalLabel = serverTabName(label);
     final matching = searchTabs.where(
       (tab) =>
           tab.title.isNotEmpty &&
-          (tab.title.contains(label) || label.contains(tab.title)),
+          (serverTabName(tab.title).contains(canonicalLabel) ||
+              canonicalLabel.contains(serverTabName(tab.title))),
     );
     // 搜索结果是按「哪一条 tab」分桶的，而桶名就是分类身份。点名了本分类就
     // 只认那一条；一条都没点名时只能借**没有分类身份**的桶，而且只有书类
@@ -1529,8 +1531,10 @@ class HomeNotifier extends Notifier<HomeState> {
       return (hasMore: items.isNotEmpty, nextOffset: null, hasCursor: false);
     }
     for (final tab in separateManjuSearchTabs(tabs)) {
+      final canonicalLabel = serverTabName(label);
       final matchesLabel =
-          tab.title == label || ((label == '听书' || label == 'Nghe sách') && tab.title == '有声');
+          serverTabName(tab.title) == canonicalLabel ||
+          (canonicalLabel == '听书' && serverTabName(tab.title) == '有声');
       if (!matchesLabel || (tab.hasMore == null && tab.nextOffset == null)) {
         continue;
       }
@@ -1614,7 +1618,7 @@ final homeProvider = NotifierProvider<HomeNotifier, HomeState>(
 // .agents/notes/implemented/feature/2026-09-20-bottom-short-drama-tab.md
 
 /// Index of 短剧 inside [HomeNotifier.tabs].
-final dramaTabIndex = HomeNotifier.tabs.indexOf('短剧');
+final dramaTabIndex = HomeNotifier.tabs.indexOf(appTabName('短剧'));
 
 /// The bottom navigation's 短剧 destination.
 ///

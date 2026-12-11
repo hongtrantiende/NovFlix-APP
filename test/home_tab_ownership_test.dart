@@ -23,7 +23,7 @@ void main() {
   setUp(() => HomeFeedCache.hiveReady = false);
   tearDown(() => HomeFeedCache.hiveReady = false);
 
-  final audioIndex = HomeNotifier.tabs.indexOf('听书');
+  final audioIndex = HomeNotifier.tabs.indexOf('Nghe sách');
 
   group('a page answered for another tab is refused', () {
     test('听书首页收到推荐的回答时不画它的区块和书', () async {
@@ -324,7 +324,7 @@ void main() {
       final notifier = container.read(provider.notifier);
 
       await notifier.load();
-      notifier.selectTab(HomeNotifier.tabs.indexOf('小说'));
+      notifier.selectTab(HomeNotifier.tabs.indexOf('Tiểu thuyết'));
       await _flush();
 
       expect(container.read(provider).items.map((i) => i.id), ['novel-1']);

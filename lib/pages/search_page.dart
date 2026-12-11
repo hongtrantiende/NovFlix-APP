@@ -1002,12 +1002,12 @@ class _SearchPageState extends State<SearchPage> {
           .where(
             (tab) =>
                 tab.title == category.sourceTitle ||
-                tab.title == category.title,
+                tab.title == category.serverTitle,
           )
           .toList();
       final page = separateManjuSearchTabs(sources).firstWhere(
         (tab) =>
-            tab.title == category.title ||
+            tab.title == category.serverTitle ||
             (category == SearchCategory.book &&
                 tab.title == category.sourceTitle),
         orElse: () => SearchTab(title: category.title, items: []),
@@ -2182,10 +2182,20 @@ enum SearchCategory {
   final int tabType;
   final String? kind;
 
+  /// Tên tab gốc mà server trả về cho phân loại này (giao diện là tiếng Việt).
+  String get serverTitle => switch (this) {
+    general => '综合',
+    book => '小说',
+    video => '短剧',
+    manju => '漫剧',
+    manga => '漫画',
+    audio => '听书',
+  };
+
   String get sourceTitle => switch (this) {
     book => '书籍',
     manju => '短剧',
-    _ => title,
+    _ => serverTitle,
   };
 }
 

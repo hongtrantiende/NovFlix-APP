@@ -60,12 +60,12 @@ void main() {
       expect(requests.single.tabType, 2);
       expect(requests.single.tabIndex, 0, reason: '推荐 = 顶栏第 0 项');
 
-      notifier.selectTab(HomeNotifier.tabs.indexOf('听书'));
+      notifier.selectTab(HomeNotifier.tabs.indexOf('Nghe sách'));
       await _flush();
 
       final audio = requests.last;
       expect(audio.tabType, 5);
-      expect(audio.tabIndex, HomeNotifier.tabs.indexOf('听书'));
+      expect(audio.tabIndex, HomeNotifier.tabs.indexOf('Nghe sách'));
       expect(audio.lastTabIndex, 0, reason: '从推荐切过来的');
     });
 
@@ -102,7 +102,7 @@ void main() {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(provider.notifier);
-      final audioIndex = HomeNotifier.tabs.indexOf('听书');
+      final audioIndex = HomeNotifier.tabs.indexOf('Nghe sách');
 
       await notifier.load();
       notifier.selectTab(audioIndex);
@@ -153,7 +153,7 @@ void main() {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(provider.notifier);
-      final audioIndex = HomeNotifier.tabs.indexOf('听书');
+      final audioIndex = HomeNotifier.tabs.indexOf('Nghe sách');
 
       await notifier.load();
       expect(_names(container.read(provider)), ['tab-2']);

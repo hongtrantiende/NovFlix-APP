@@ -130,19 +130,19 @@ class DramaChannel {
 final dramaChannels = <DramaChannel>[
   DramaChannel(
     label: 'Đề xuất',
-    tabIndex: HomeNotifier.tabs.indexOf('视频'),
+    tabIndex: HomeNotifier.tabs.indexOf(appTabName('视频')),
     kind: 'video',
     serverType: kChannelVideoFeed,
   ),
   DramaChannel(
     label: 'Xem phim',
-    tabIndex: HomeNotifier.tabs.indexOf('短剧'),
+    tabIndex: HomeNotifier.tabs.indexOf(appTabName('短剧')),
     kind: 'video',
     serverType: kChannelVideoEpisode,
   ),
   DramaChannel(
     label: 'Truyện động',
-    tabIndex: HomeNotifier.tabs.indexOf('漫剧'),
+    tabIndex: HomeNotifier.tabs.indexOf(appTabName('漫剧')),
     kind: 'manju',
     serverType: kChannelDynamicComic,
   ),
@@ -182,7 +182,7 @@ DramaChannel? serverChannelOf(ChannelTab tab) {
     case kChannelVideoFeed:
       return DramaChannel(
         label: label('Đề xuất'),
-        tabIndex: HomeNotifier.tabs.indexOf('视频'),
+        tabIndex: HomeNotifier.tabs.indexOf(appTabName('视频')),
         kind: 'video',
         serverType: tab.type,
       );
@@ -190,14 +190,14 @@ DramaChannel? serverChannelOf(ChannelTab tab) {
     case kChannelVideo:
       return DramaChannel(
         label: label('Xem phim'),
-        tabIndex: HomeNotifier.tabs.indexOf('短剧'),
+        tabIndex: HomeNotifier.tabs.indexOf(appTabName('短剧')),
         kind: 'video',
         serverType: tab.type,
       );
     case kChannelDynamicComic:
       return DramaChannel(
         label: label('Truyện động'),
-        tabIndex: HomeNotifier.tabs.indexOf('漫剧'),
+        tabIndex: HomeNotifier.tabs.indexOf(appTabName('漫剧')),
         kind: 'manju',
         serverType: tab.type,
       );

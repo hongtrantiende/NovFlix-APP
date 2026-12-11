@@ -63,7 +63,7 @@ void main() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final notifier = container.read(provider.notifier);
-    final audioIndex = HomeNotifier.tabs.indexOf('听书');
+    final audioIndex = HomeNotifier.tabs.indexOf('Nghe sách');
 
     await notifier.load();
     expect(container.read(provider).tabIndex, 0);
@@ -92,7 +92,7 @@ void main() {
     expect(container.read(provider).cellsTabIndex, 0);
 
     // 切到一个从没加载过的分类：区块为空，归属也必须清掉，不能残留推荐的值。
-    notifier.selectTab(HomeNotifier.tabs.indexOf('漫剧'));
+    notifier.selectTab(HomeNotifier.tabs.indexOf('Truyện động'));
     await _flush();
     final fresh = container.read(provider);
     if (fresh.cells.isEmpty) {
@@ -105,7 +105,7 @@ void main() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final notifier = container.read(provider.notifier);
-    final audioIndex = HomeNotifier.tabs.indexOf('听书');
+    final audioIndex = HomeNotifier.tabs.indexOf('Nghe sách');
 
     await notifier.load();
     notifier.selectTab(audioIndex);

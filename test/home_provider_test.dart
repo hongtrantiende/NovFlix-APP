@@ -43,7 +43,7 @@ void main() {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(provider.notifier);
-      await _loadTab(notifier, HomeNotifier.tabs.indexOf('漫画'));
+      await _loadTab(notifier, HomeNotifier.tabs.indexOf('Truyện tranh'));
       await notifier.loadMore();
       await notifier.loadMore();
       expect(offsets, [0, 10]);
@@ -51,7 +51,7 @@ void main() {
     },
   );
 
-  for (final tabIndex in [0, HomeNotifier.tabs.indexOf('漫画')]) {
+  for (final tabIndex in [0, HomeNotifier.tabs.indexOf('Truyện tranh')]) {
     for (final middlePage in ['duplicate', 'empty', 'filtered']) {
       test(
         'manga cursor survives a $middlePage page in tab $tabIndex',
@@ -134,7 +134,7 @@ void main() {
         final container = ProviderContainer();
         addTearDown(container.dispose);
         final notifier = container.read(provider.notifier);
-        await _loadTab(notifier, HomeNotifier.tabs.indexOf('漫画'));
+        await _loadTab(notifier, HomeNotifier.tabs.indexOf('Truyện tranh'));
         await notifier.loadMore();
         expect(offsets, [0]);
         expect(container.read(provider).hasMore, isFalse);
@@ -162,7 +162,7 @@ void main() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final notifier = container.read(provider.notifier);
-    await _loadTab(notifier, HomeNotifier.tabs.indexOf('漫画'));
+    await _loadTab(notifier, HomeNotifier.tabs.indexOf('Truyện tranh'));
     expect(container.read(provider).hasMore, isTrue);
     await notifier.loadMore();
     expect(offsets, [0, 17]);
@@ -209,7 +209,7 @@ void main() {
       final container = ProviderContainer();
       addTearDown(container.dispose);
       final notifier = container.read(provider.notifier);
-      await _loadTab(notifier, HomeNotifier.tabs.indexOf('漫剧'));
+      await _loadTab(notifier, HomeNotifier.tabs.indexOf('Truyện động'));
       if (recommendationAvailable) {
         expect(offsets, isEmpty);
         await notifier.loadMore();
@@ -250,13 +250,13 @@ void main() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final notifier = container.read(provider.notifier);
-    await _loadTab(notifier, HomeNotifier.tabs.indexOf('漫剧'));
+    await _loadTab(notifier, HomeNotifier.tabs.indexOf('Truyện động'));
     await notifier.loadMore();
     expect(offsets, [0]);
     expect(container.read(provider).hasMore, isFalse);
   });
 
-  for (final tabIndex in [0, HomeNotifier.tabs.indexOf('漫画')]) {
+  for (final tabIndex in [0, HomeNotifier.tabs.indexOf('Truyện tranh')]) {
     test(
       'tab $tabIndex loads and pages actual manga results independently',
       () async {
@@ -1098,7 +1098,7 @@ void main() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final notifier = container.read(provider.notifier);
-    await _loadTab(notifier, HomeNotifier.tabs.indexOf('漫剧'));
+    await _loadTab(notifier, HomeNotifier.tabs.indexOf('Truyện động'));
 
     final items = container.read(provider).items;
     expect(items, isNotEmpty);
@@ -1302,7 +1302,7 @@ void main() {
 
         // 分类条还没回来时，下标只能按本地兜底表解释（首屏就是这样）。
         expect(notifier.identityOf(0), (
-          name: '全部',
+          name: 'Tất cả',
           kind: 'book',
           tabType: null,
         ));
@@ -1328,7 +1328,7 @@ void main() {
       final provider = NotifierProvider<HomeNotifier, HomeState>(
         () => HomeNotifier(
           usesLocalTabs: true,
-          initialTabIndex: HomeNotifier.tabs.indexOf('短剧'),
+          initialTabIndex: HomeNotifier.tabs.indexOf('Phim ngắn'),
           homepageLoader:
               ({int tabType = 2, int offset = 0, String? sessionId}) async {
                 requested.add(tabType);
@@ -1352,8 +1352,8 @@ void main() {
 
       // 本地表「短剧」= tab_type 8，不是服务端下标 2 的「经典」= 11。
       expect(requested, [8]);
-      expect(notifier.identityOf(HomeNotifier.tabs.indexOf('短剧')), (
-        name: '短剧',
+      expect(notifier.identityOf(HomeNotifier.tabs.indexOf('Phim ngắn')), (
+        name: 'Phim ngắn',
         kind: 'video',
         tabType: 8,
       ));
@@ -1365,7 +1365,7 @@ void main() {
         final provider = NotifierProvider<HomeNotifier, HomeState>(
           () => HomeNotifier(
             usesLocalTabs: true,
-            initialTabIndex: HomeNotifier.tabs.indexOf('短剧'),
+            initialTabIndex: HomeNotifier.tabs.indexOf('Phim ngắn'),
             keepManjuInVideoFeed: true,
             homepageLoader:
                 ({int tabType = 2, int offset = 0, String? sessionId}) async =>
@@ -1416,7 +1416,7 @@ void main() {
     addTearDown(container.dispose);
     final notifier = container.read(provider.notifier);
 
-    final tabIndex = HomeNotifier.tabs.indexOf('短剧');
+    final tabIndex = HomeNotifier.tabs.indexOf('Phim ngắn');
     notifier.selectTab(tabIndex);
     await _flushMicrotasks();
     expect(calls, 1);
@@ -1457,7 +1457,7 @@ void main() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final notifier = container.read(provider.notifier);
-    final tabIndex = HomeNotifier.tabs.indexOf('短剧');
+    final tabIndex = HomeNotifier.tabs.indexOf('Phim ngắn');
 
     // 1) 首次进入，请求在飞时切走 → 被取消，标记 stale。
     notifier.selectTab(tabIndex);
@@ -1504,7 +1504,7 @@ void main() {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     final notifier = container.read(provider.notifier);
-    final tabIndex = HomeNotifier.tabs.indexOf('短剧');
+    final tabIndex = HomeNotifier.tabs.indexOf('Phim ngắn');
 
     await _loadTab(notifier, tabIndex);
     final cellsTabIndex = container.read(provider).cellsTabIndex;
@@ -1541,7 +1541,7 @@ void main() {
     final notifier = container.read(provider.notifier);
 
     // 第一次进入：请求一次，成功但没有任何条目。
-    final tabIndex = HomeNotifier.tabs.indexOf('短剧');
+    final tabIndex = HomeNotifier.tabs.indexOf('Phim ngắn');
     await _loadTab(notifier, tabIndex);
     expect(calls, 1);
     expect(container.read(provider).items, isEmpty);

@@ -58,21 +58,18 @@ void main() {
       expect(requests, [(1, 0)]);
 
       // 范围条右端固定给来源切换后，420dp 宽里「漫画」需要横向滚动才露出来。
-      await tester.ensureVisible(searchSegment('漫画'));
+      await tester.ensureVisible(searchSegment('Truyện tranh'));
       await tester.pumpAndSettle();
-      await tester.tap(searchSegment('漫画'));
+      await tester.tap(searchSegment('Truyện tranh'));
       await tester.pumpAndSettle();
       expect(requests, [(1, 0), (8, 0), (8, 23)]);
       expect(find.text('漫画 23'), findsOneWidget);
       expect(find.text('综合里的漫画'), findsNothing);
 
       // 滚回范围条起点，「综合」才会重新进入可见区域并被构建。
-      await tester.drag(
-        find.byKey(const Key('search-category-tabs')),
-        const Offset(300, 0),
-      );
+      await tester.ensureVisible(searchSegment('Tổng hợp'));
       await tester.pumpAndSettle();
-      await tester.tap(searchSegment('综合'));
+      await tester.tap(searchSegment('Tổng hợp'));
       await tester.pumpAndSettle();
       expect(requests, hasLength(3));
       await tester.drag(find.byType(CustomScrollView), const Offset(0, -3000));

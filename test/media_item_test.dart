@@ -116,7 +116,7 @@ void main() {
 
     final chapters = parseDirectory(payload).expand((v) => v).toList();
     expect(chapters.map((c) => c.itemId), ['v1', 'v2']);
-    expect(chapters.map((c) => c.title), ['第1集', '第2集']);
+    expect(chapters.map((c) => c.title), ['第1集', 'Tập 2']);
   });
 
   test('keeps the episode vertical flag through every directory shape', () {
@@ -269,7 +269,7 @@ void main() {
           ],
         },
       }).expand((v) => v).toList();
-      expect(chapters.single.volumeName, '剧集');
+      expect(chapters.single.volumeName, 'Số tập');
     });
 
     test('the version survives a cache round trip', () {

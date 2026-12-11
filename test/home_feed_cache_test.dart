@@ -31,7 +31,7 @@ Future<void> _flushMicrotasks() async {
 }
 
 void main() {
-  final videoTabIndex = HomeNotifier.tabs.indexOf('视频');
+  final videoTabIndex = HomeNotifier.tabs.indexOf('Video');
 
   setUpAll(() async {
     final directory = await Directory.systemTemp.createTemp(

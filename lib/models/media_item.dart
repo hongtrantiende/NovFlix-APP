@@ -868,7 +868,7 @@ class Episode {
 
   factory Episode.fromRaw(Map<String, dynamic> m, {int index = 0}) => Episode(
     itemId: _entryId(m),
-    title: _entryTitle(m, index: index, fallbackPrefix: '第', suffix: 'Tập'),
+    title: _entryTitle(m, index: index, fallbackPrefix: 'Tập '),
     index: _asInt(m['index'] ?? m['episode_index'] ?? m['episode_no']) ?? index,
     durationSeconds: _asInt(m['duration'] ?? m['duration_seconds']) ?? 0,
     // 官方字段名（`EpisodeInfo.java` 的 @SerializedName）：
@@ -1087,12 +1087,13 @@ List<SearchTab> parseSearchTabs(Map<String, dynamic> payload, {int? tabType}) {
   final tabs = data['search_tabs'];
   if (tabs is! List) return [];
 
+  // 这些是服务端 `title` 的匹配键，不是界面文案：界面标签走 SearchCategory.title。
   final requestedTitle = const {
-    1: 'Tổng hợp',
-    3: 'Sách',
-    11: 'Phim ngắn',
-    8: 'Truyện tranh',
-    2: 'Nghe sách',
+    1: '综合',
+    3: '书籍',
+    11: '短剧',
+    8: '漫画',
+    2: '听书',
   }[tabType];
   final selected = tabType == null
       ? tabs
@@ -1156,6 +1157,47 @@ List<SearchTab> parseSearchTabs(Map<String, dynamic> payload, {int? tabType}) {
   return separateManjuSearchTabs(parsed);
 }
 
+/// Nhãn tab hiển thị bằng tiếng Việt, còn `title` mà server trả về vẫn là tên
+/// Hán chính thức. So khớp dữ liệu phải quy nhãn Việt về tên gốc, nếu không các
+/// tab tìm kiếm (manga/manju/audio) không tìm thấybucket tương ứng và rơi vào
+/// nhánh phân trang dự phòng.
+/// Chiều ngược lại: tên tab gốc của server -> nhãn hiển thị. Dùng cho các chỗ
+/// tra theo `HomeNotifier.tabs` (danh sách nhãn đã Việt hoá).
+const tabLabelByServerName = {
+  '全部': 'Tất cả',
+  '综合': 'Tổng hợp',
+  '小说': 'Tiểu thuyết',
+  '书籍': 'Sách',
+  '短剧': 'Phim ngắn',
+  '漫剧': 'Truyện động',
+  '漫画': 'Truyện tranh',
+  '听书': 'Nghe sách',
+  '短篇': 'Truyện ngắn',
+  '视频': 'Video',
+  '推荐': 'Đề xuất',
+  '看剧': 'Xem phim',
+  '最近': 'Gần đây',
+  '收藏': 'Yêu thích',
+};
+
+String appTabName(String serverName) => tabLabelByServerName[serverName] ?? serverName;
+
+String serverTabName(String label) => switch (label) {
+  'Tổng hợp' => '综合',
+  'Tất cả' => '全部',
+  'Tiểu thuyết' => '小说',
+  'Sách' => '书籍',
+  'Phim ngắn' => '短剧',
+  'Truyện động' => '漫剧',
+  'Truyện tranh' => '漫画',
+  'Nghe sách' => '听书',
+  'Xem phim' => '看剧',
+  'Đề xuất' => '推荐',
+  'Gần đây' => '最近',
+  'Yêu thích' => '收藏',
+  _ => label,
+};
+
 /// The upstream searches manju in the short-drama tab. Keep a distinct app
 /// filter without classifying unrelated matches by their search keyword.
 List<SearchTab> separateManjuSearchTabs(List<SearchTab> tabs) {
@@ -1172,7 +1214,7 @@ List<SearchTab> separateManjuSearchTabs(List<SearchTab> tabs) {
   }
   if (source == null && manju.isEmpty) return tabs;
   final manjuTab = SearchTab(
-    title: 'Truyện động',
+    title: '漫剧',
     items: manju,
     hasMore: source?.hasMore,
     nextOffset: source?.nextOffset,
@@ -1419,8 +1461,8 @@ String _entryId(Map<String, dynamic> m) {
 String _entryTitle(
   Map<String, dynamic> m, {
   int? index,
-  String fallbackPrefix = '第',
-  String suffix = 'Chương',
+  String fallbackPrefix = 'Chương ',
+  String suffix = '',
 }) {
   for (final key in [
     'title',
