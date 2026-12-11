@@ -702,7 +702,7 @@ class _VideoPlayerChromeState extends State<VideoPlayerChrome>
   }
 
   String get _episodeTitle => widget.episodes.isEmpty
-      ? '暂无剧集'
+      ? 'Chưa có tập nào'
       : widget.episodes[widget.currentIndex].title;
   String get _seriesTitle =>
       widget.title.isEmpty ? _episodeTitle : widget.title;
@@ -710,8 +710,8 @@ class _VideoPlayerChromeState extends State<VideoPlayerChrome>
   String get _episodeNumberLabel =>
       widget.episodes.isNotEmpty &&
           widget.episodes[widget.currentIndex].hasKnownIndex
-      ? '第${widget.currentIndex + 1}集'
-      : '当前视频';
+      ? 'Tập ${widget.currentIndex + 1}'
+      : 'Video hiện tại';
 
   bool get _completeCatalogue => hasCompleteEpisodeCatalogue(widget.episodes);
 
@@ -1554,7 +1554,7 @@ class _VideoPlayerChromeState extends State<VideoPlayerChrome>
                           Icon(Icons.swap_horiz, size: 16, color: Colors.white),
                           SizedBox(width: 4),
                           Text(
-                            '左右滑动可调整进度',
+                            'Vuốt trái phải để chỉnh tiến độ',
                             style: TextStyle(fontSize: 14, color: Colors.white),
                           ),
                         ],
@@ -1724,7 +1724,7 @@ class _VideoPlayerChromeState extends State<VideoPlayerChrome>
               left: 0,
               right: 0,
               child: const Center(
-                child: IgnorePointer(child: Chip(label: Text('2× 加速中'))),
+                child: IgnorePointer(child: Chip(label: Text('Đang tăng tốc 2×'))),
               ),
             ),
           // 分屏盒没有面板语义（见 `_buildStage` 开头）：不拦会随 stage 换父级重建、双 attach。

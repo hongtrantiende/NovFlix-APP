@@ -60,7 +60,7 @@ class VoiceSettingsSheet extends StatelessWidget {
     return HomeSheetFrame(
       key: const Key('voice_settings_surface'),
       closeKey: const Key('voice_settings_close'),
-      title: '声音设置',
+      title: 'Thiết lập giọng đọc',
       contentPadding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
       children: [
         if (discoveryState == VoiceDiscoveryState.loading)
@@ -74,7 +74,7 @@ class VoiceSettingsSheet extends StatelessWidget {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 ),
                 const SizedBox(width: 10),
-                Text('正在加载声音…', style: TextStyle(color: palette.muted)),
+                Text('Đang tải danh sách giọng…', style: TextStyle(color: palette.muted)),
               ],
             ),
           ),
@@ -86,14 +86,14 @@ class VoiceSettingsSheet extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '声音加载失败，暂时无法确认全部可用声音',
+                    'Tải giọng thất bại, tạm không xác định hết các giọng khả dụng',
                     style: TextStyle(color: palette.muted, fontSize: 13),
                   ),
                 ),
                 TextButton(
                   key: const Key('voice_discovery_retry'),
                   onPressed: onRetry,
-                  child: const Text('重试'),
+                  child: const Text('Thử lại'),
                 ),
               ],
             ),
@@ -104,7 +104,7 @@ class VoiceSettingsSheet extends StatelessWidget {
           Padding(
             key: const Key('voice_discovery_empty'),
             padding: const EdgeInsets.symmetric(vertical: 12),
-            child: Text('暂无可选声音', style: TextStyle(color: palette.muted)),
+            child: Text('Chưa có giọng nào để chọn', style: TextStyle(color: palette.muted)),
           ),
         // 只在阅读页胶囊进来时出现：把「切真人讲书会停止跟随」说在前面。
         // 水平内边距交给 HomeSheetFrame 的 contentPadding（已是 16）。
@@ -122,7 +122,7 @@ class VoiceSettingsSheet extends StatelessWidget {
             ),
           ),
         if (narrators.isNotEmpty) ...[
-          const _SectionTitle('真人讲书'),
+          const _SectionTitle('Người thật kể chuyện'),
           const SizedBox(height: 12),
           for (final voice in narrators) ...[
             _NarratorRow(
@@ -135,7 +135,7 @@ class VoiceSettingsSheet extends StatelessWidget {
           const SizedBox(height: 10),
         ],
         if (online.isNotEmpty) ...[
-          const _SectionTitle('智能朗读'),
+          const _SectionTitle('Đọc thông minh'),
           const SizedBox(height: 12),
           _VoiceGrid(
             voices: online,

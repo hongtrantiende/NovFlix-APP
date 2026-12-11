@@ -492,7 +492,7 @@ class _AudioPageState extends State<AudioPage> {
 
     await showHomeSheet<void>(
       context: context,
-      title: '播放速度',
+      title: 'Tốc độ phát',
       children: [
         StatefulBuilder(
           builder: (context, setSheetState) {
@@ -504,7 +504,7 @@ class _AudioPageState extends State<AudioPage> {
               children: [
                 Row(
                   children: [
-                    Text('当前倍速', style: muted),
+                    Text('Tốc độ hiện tại', style: muted),
                     const Spacer(),
                     Text(
                       '${_rateLabel(draft)}×',
@@ -549,7 +549,7 @@ class _AudioPageState extends State<AudioPage> {
                             setSheetState(() => draft = 1);
                             unawaited(c._setRate(1));
                           },
-                    child: const Text('恢复 1.0×'),
+                    child: const Text('Về 1.0×'),
                   ),
                 ),
               ],
@@ -662,10 +662,10 @@ class _AudioPageState extends State<AudioPage> {
   }
 
   Future<void> _showCatalog() async {
-    final unit = c._mode == 'narrator' ? '集' : '章';
+    final unit = c._mode == 'narrator' ? '集' : 'Chương';
     final selected = await showHomeSheet<String>(
       context: context,
-      title: '目录 · ${c._chapters.length} $unit',
+      title: 'Mục lục · ${c._chapters.length} $unit',
       // 整宽列表：左右留白由列表项自己给，弹层只留上下。
       contentPadding: const EdgeInsets.fromLTRB(0, 4, 0, 16),
       children: [
@@ -690,7 +690,7 @@ class _AudioPageState extends State<AudioPage> {
   Widget build(BuildContext context) {
     if (_session == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('听书')),
+        appBar: AppBar(title: const Text('Nghe sách')),
         body: Center(
           child: _attachFailed
               ? TextButton(
@@ -698,16 +698,16 @@ class _AudioPageState extends State<AudioPage> {
                     setState(() => _attachFailed = false);
                     unawaited(_attach());
                   },
-                  child: const Text('打开失败，点击重试'),
+                  child: const Text('Mở thất bại, chạm để thử lại'),
                 )
-              : const Text('正在打开听书…'),
+              : const Text('Đang mở trang nghe sách…'),
         ),
       );
     }
     if (c._closed) {
       return Scaffold(
-        appBar: AppBar(title: const Text('听书')),
-        body: const Center(child: Text('本次播放已关闭')),
+        appBar: AppBar(title: const Text('Nghe sách')),
+        body: const Center(child: Text('Lượt phát này đã đóng')),
       );
     }
     final palette = HomePalette.of(context);
@@ -718,10 +718,10 @@ class _AudioPageState extends State<AudioPage> {
         appBar: AppBar(
           backgroundColor: palette.canvas,
           surfaceTintColor: Colors.transparent,
-          title: const Text('听书'),
+          title: const Text('Nghe sách'),
         ),
         body: Center(
-          child: Text('暂无可播放章节', style: TextStyle(color: palette.muted)),
+          child: Text('Chưa có chương để phát', style: TextStyle(color: palette.muted)),
         ),
       );
     }
@@ -811,7 +811,7 @@ class _AudioPageState extends State<AudioPage> {
                             AudioIconRow(actions: _iconActions()),
                             const SizedBox(height: 24),
                             AudioToneSection(
-                              title: c._mode == 'narrator' ? '真人讲书' : '智能朗读',
+                              title: c._mode == 'narrator' ? '真人讲书' : 'Đọc thông minh',
                               tones: tones,
                               selectedId: c._hasFixedTone
                                   ? c._bookId
@@ -853,8 +853,8 @@ class _AudioPageState extends State<AudioPage> {
                                 : HomePalette.accentOf(context),
                             dividerColor: palette.line,
                             tabs: const [
-                              Tab(text: '章节目录'),
-                              Tab(text: '同步字幕'),
+                              Tab(text: 'Mục lục chương'),
+                              Tab(text: 'Phụ đề đồng bộ'),
                             ],
                           ),
                           Expanded(
@@ -877,7 +877,7 @@ class _AudioPageState extends State<AudioPage> {
                                       // 官方两种空态都走 `setStatusText`，文案统一。
                                       return const Center(
                                         child: Text(
-                                          '本章暂无同步字幕',
+                                          'Chương này chưa có phụ đề đồng bộ',
                                           key: Key('audio-subtitle-page-empty'),
                                         ),
                                       );
@@ -1013,7 +1013,7 @@ class _AudioPageState extends State<AudioPage> {
                   if (c.subtitlesEstimated) ...[
                     const SizedBox(height: 4),
                     Text(
-                      '字幕为本地估算，可能与声音有偏差',
+                      'Phụ đề ước lượng trên máy nên có thể lệch với âm thanh',
                       key: const ValueKey('audio-subtitle-estimated'),
                       style: TextStyle(color: palette.muted, fontSize: 11.5),
                     ),
@@ -1023,7 +1023,7 @@ class _AudioPageState extends State<AudioPage> {
                     child: snapshot.track.isEmpty
                         ? Center(
                             child: Text(
-                              '本章暂无同步字幕',
+                              'Chương này chưa có phụ đề đồng bộ',
                               key: const ValueKey('audio-read-along-empty'),
                               style: TextStyle(
                                 color: palette.muted,
@@ -1080,7 +1080,7 @@ class _AudioPageState extends State<AudioPage> {
         (chapter) => chapter.itemId == chapterId,
       );
       if (index < 0) {
-        _showReadAlongUnavailable('找不到对应的原著章节');
+        _showReadAlongUnavailable('Không tìm thấy chương tiểu thuyết gốc tương ứng');
         return;
       }
       await Navigator.of(context).push(
@@ -1108,7 +1108,7 @@ class _AudioPageState extends State<AudioPage> {
         ),
       );
     } catch (_) {
-      if (mounted) _showReadAlongUnavailable('暂时无法打开原著，请稍后重试');
+      if (mounted) _showReadAlongUnavailable('Tạm không mở được bản gốc, thử lại sau');
     } finally {
       _openingReadAlong = false;
     }
@@ -1146,14 +1146,14 @@ class _AudioPageState extends State<AudioPage> {
           children: [
             _TransportButton(
               icon: LucideIcons.list,
-              tooltip: '目录',
-              label: '目录',
+              tooltip: 'Mục lục',
+              label: 'Mục lục',
               onTap: _showCatalog,
             ),
             const Spacer(),
             _TransportButton(
               icon: LucideIcons.skip_back,
-              tooltip: '上一章',
+              tooltip: 'Chương trước',
               onTap: c._index > 0 ? () => c._openChapter(c._index - 1) : null,
             ),
             SizedBox(width: gap),
@@ -1164,7 +1164,7 @@ class _AudioPageState extends State<AudioPage> {
                 width: 60,
                 height: 60,
                 child: IconButton(
-                  tooltip: playing ? '暂停' : '播放',
+                  tooltip: playing ? '暂停' : 'Phát',
                   onPressed: c._ready ? c._togglePlayback : null,
                   padding: EdgeInsets.zero,
                   iconSize: 40,
@@ -1190,7 +1190,7 @@ class _AudioPageState extends State<AudioPage> {
             SizedBox(width: gap),
             _TransportButton(
               icon: LucideIcons.skip_forward,
-              tooltip: '下一章',
+              tooltip: 'Chương sau',
               onTap: c._index + 1 < c._chapters.length
                   ? () => c._openChapter(c._index + 1)
                   : null,
@@ -1198,8 +1198,8 @@ class _AudioPageState extends State<AudioPage> {
             const Spacer(),
             _TransportButton(
               icon: LucideIcons.alarm_clock,
-              tooltip: '定时',
-              label: '定时',
+              tooltip: 'Hẹn giờ',
+              label: 'Hẹn giờ',
               active: c._sleepRemaining != null,
               onTap: _showSleepTimer,
             ),
@@ -1212,7 +1212,7 @@ class _AudioPageState extends State<AudioPage> {
   Widget _statusLine(HomePalette palette) {
     if (c._switchingVersion) {
       return Text(
-        '正在切换声音…',
+        'Đang chuyển âm thanh…',
         textAlign: TextAlign.center,
         style: TextStyle(color: palette.muted, fontSize: 12.5),
       );
@@ -1238,7 +1238,7 @@ class _AudioPageState extends State<AudioPage> {
               backgroundColor: HomePalette.accentOf(context),
             ),
             icon: const Icon(LucideIcons.refresh_cw, size: 16),
-            label: const Text('重试'),
+            label: const Text('Thử lại'),
           ),
         ],
       );
@@ -1256,7 +1256,7 @@ class _AudioPageState extends State<AudioPage> {
           ),
           const SizedBox(width: 8),
           Text(
-            c._loading ? '正在加载音频…' : '缓冲中…',
+            c._loading ? '正在加载音频…' : 'Đang đệm…',
             style: TextStyle(color: palette.muted, fontSize: 12.5),
           ),
         ],
@@ -1267,7 +1267,7 @@ class _AudioPageState extends State<AudioPage> {
     // 原先这里还有个「正在播放 / 已暂停」的分支，永远不可达，已删除。
     // 官方 `v7`「已播完最新章节，去听听其它内容吧」只在**末章**播完时出现。
     return Text(
-      c.atLastChapter ? '已播完最新章节，去听听其它内容吧' : '本章已播完',
+      c.atLastChapter ? '已播完最新章节，去听听其它内容吧' : 'Chương này đã phát xong',
       textAlign: TextAlign.center,
       style: TextStyle(color: palette.muted, fontSize: 12.5),
     );
@@ -1310,7 +1310,7 @@ class _AudioPageState extends State<AudioPage> {
       if (c._closed || !feedbackContext.mounted) return;
       ScaffoldMessenger.of(
         feedbackContext,
-      ).showSnackBar(const SnackBar(content: Text('暂时无法切换声音，请稍后重试')));
+      ).showSnackBar(const SnackBar(content: Text('Tạm không đổi được âm thanh, thử lại sau')));
     }
   }
 
@@ -1341,7 +1341,7 @@ class _AudioPageState extends State<AudioPage> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(next ? '已加入书架' : '已移出书架'),
+        content: Text(next ? '已加入书架' : 'Đã gỡ khỏi giá sách'),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -1413,7 +1413,7 @@ class _AudioPageState extends State<AudioPage> {
     const minuteOptions = <int>[15, 30, 60];
     final picked = await showHomeSheet<SleepTimerChoice>(
       context: context,
-      title: '定时关闭',
+      title: 'Hẹn giờ tắt',
       children: [
         Builder(
           builder: (sheetContext) {
@@ -1432,17 +1432,17 @@ class _AudioPageState extends State<AudioPage> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 tile(
-                  '听完本章',
+                  'Nghe hết chương này',
                   const SleepTimerChoice.endOfChapter(),
                   current.endOfChapter,
                 ),
                 for (final minutes in minuteOptions)
                   tile(
-                    '$minutes 分钟后',
+                    'Sau $minutes phút nữa',
                     SleepTimerChoice.minutes(minutes),
                     !current.endOfChapter && current.minutes == minutes,
                   ),
-                tile('关闭定时', const SleepTimerChoice.off(), current.isOff),
+                tile('Tắt hẹn giờ', const SleepTimerChoice.off(), current.isOff),
               ],
             );
           },
@@ -1452,10 +1452,10 @@ class _AudioPageState extends State<AudioPage> {
     if (!mounted || picked == null) return;
     _applySleepTimerChoice(c, picked);
     final message = picked.isOff
-        ? '已关闭定时'
+        ? 'Đã tắt hẹn giờ'
         : picked.endOfChapter
-        ? '本章播完后停止播放'
-        : '将在 ${picked.minutes} 分钟后停止播放';
+        ? 'Dừng phát sau khi hết chương này'
+        : 'Sẽ dừng phát sau ${picked.minutes} phút nữa';
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
     );
@@ -1465,7 +1465,7 @@ class _AudioPageState extends State<AudioPage> {
     c._publishMoreState();
     await showHomeSheet<void>(
       context: context,
-      title: '播放设置',
+      title: 'Cài đặt phát',
       contentPadding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
       children: [
         Builder(
@@ -1550,7 +1550,7 @@ class _AudioPageState extends State<AudioPage> {
                           ),
                         ),
                         title: Text(
-                          '书籍目录',
+                          'Mục lục sách',
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 15,
@@ -1558,7 +1558,7 @@ class _AudioPageState extends State<AudioPage> {
                           ),
                         ),
                         subtitle: Text(
-                          '共 ${c._chapters.length} ${c._mode == 'narrator' ? '集' : '章'}',
+                          '共 ${c._chapters.length} ${c._mode == 'narrator' ? '集' : 'Chương'}',
                           style: TextStyle(
                             fontSize: 12.5,
                             color: palette.muted,
@@ -1600,7 +1600,7 @@ class _AudioPageState extends State<AudioPage> {
                           ),
                         ),
                         title: Text(
-                          '自动下一章',
+                          'Tự sang chương sau',
                           style: TextStyle(
                             fontWeight: FontWeight.w600,
                             fontSize: 15,
@@ -1608,7 +1608,7 @@ class _AudioPageState extends State<AudioPage> {
                           ),
                         ),
                         subtitle: Text(
-                          '当前章节播完后自动连播',
+                          'Tự nối tiếp sau khi phát xong chương hiện tại',
                           style: TextStyle(
                             fontSize: 12.5,
                             color: palette.muted,
@@ -1660,7 +1660,7 @@ class _AudioPageState extends State<AudioPage> {
                             ),
                           ),
                           title: Text(
-                            '后台听书与保活',
+                            'Nghe nền & giữ tiến trình',
                             style: TextStyle(
                               fontWeight: FontWeight.w600,
                               fontSize: 15,
@@ -1668,7 +1668,7 @@ class _AudioPageState extends State<AudioPage> {
                             ),
                           ),
                           subtitle: Text(
-                            '切到后台或锁屏时继续播放并常驻控制卡片',
+                            'Vẫn phát khi ra nền hoặc khóa màn hình và luôn hiển thị bảng điều khiển',
                             style: TextStyle(
                               fontSize: 12.5,
                               color: palette.muted,
@@ -1742,7 +1742,7 @@ class _AudioPageState extends State<AudioPage> {
       if (!mounted || c._closed) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('暂时无法切换声音，请稍后重试')));
+      ).showSnackBar(const SnackBar(content: Text('Tạm không đổi được âm thanh, thử lại sau')));
     }
   }
 
@@ -1785,7 +1785,7 @@ class _AudioPageState extends State<AudioPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('暂时无法打开作品，请稍后重试')));
+      ).showSnackBar(const SnackBar(content: Text('Tạm không mở được tác phẩm, thử lại sau')));
     } finally {
       await c._restoreAfterRoute(suspended);
       c._update(() => c._switchingVersion = false);
@@ -1864,7 +1864,7 @@ class _AudioCommentsSheetState extends State<_AudioCommentsSheet> {
     final page = _page;
     final hasMore = _hasMore && widget.loader != null;
     return HomeSheetFrame(
-      title: page?.headerLabel ?? '书评',
+      title: page?.headerLabel ?? 'Đánh giá sách',
       children: [
         if (page != null && page.scoreLabel.isNotEmpty)
           Align(
@@ -1890,7 +1890,7 @@ class _AudioCommentsSheetState extends State<_AudioCommentsSheet> {
   ) {
     if (_failed) {
       return Center(
-        child: Text('暂时无法加载书评', style: TextStyle(color: palette.muted)),
+        child: Text('Tạm không tải được đánh giá sách', style: TextStyle(color: palette.muted)),
       );
     }
     if (page == null) {
@@ -1900,7 +1900,7 @@ class _AudioCommentsSheetState extends State<_AudioCommentsSheet> {
     }
     if (_comments.isEmpty) {
       return Center(
-        child: Text('还没有书评', style: TextStyle(color: palette.muted)),
+        child: Text('Chưa có đánh giá nào', style: TextStyle(color: palette.muted)),
       );
     }
     return _commentList(palette, hasMore);
@@ -1928,7 +1928,7 @@ class _AudioCommentsSheetState extends State<_AudioCommentsSheet> {
               key: const Key('audio_comments_more'),
               onPressed: _loadMore,
               child: Text(
-                '加载更多书评',
+                'Tải thêm đánh giá',
                 style: TextStyle(color: palette.accentText, fontSize: 13),
               ),
             ),
@@ -2050,7 +2050,7 @@ class _AudioCatalog extends StatefulWidget {
   const _AudioCatalog({
     required this.chapters,
     required this.currentIndex,
-    this.unit = '章',
+    this.unit = 'Chương',
   });
 
   @override
@@ -2063,9 +2063,9 @@ class _AudioCatalogState extends State<_AudioCatalog> {
   );
   String _query = '';
 
-  String get _hintLabel => widget.unit == '集' ? '搜索集名或序号' : '搜索章节名称或序号';
+  String get _hintLabel => (widget.unit == '集' || widget.unit == 'Tập') ? '搜索集名或序号' : 'Tìm tên chương hoặc số thứ tự';
 
-  String get _emptyLabel => widget.unit == '集' ? '没有匹配的集' : '没有匹配的章节';
+  String get _emptyLabel => (widget.unit == '集' || widget.unit == 'Tập') ? '没有匹配的集' : 'Không có chương khớp';
 
   @override
   void dispose() {

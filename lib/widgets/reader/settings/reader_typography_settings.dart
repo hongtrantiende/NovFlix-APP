@@ -142,10 +142,10 @@ class ReaderTypographySettings extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         if (_shows(ReaderTypographyCategory.font)) ...[
-          if (compact) const ReaderSettingsSectionHeader(title: '文字与标题'),
+          if (compact) const ReaderSettingsSectionHeader(title: 'Chữ và tiêu đề'),
           _slider(
             id: 'reader-font-size',
-            label: '字号',
+            label: 'Cỡ chữ',
             current: value.fontSize,
             min: 5,
             max: 50,
@@ -157,7 +157,7 @@ class ReaderTypographySettings extends StatelessWidget {
           _item(_weightRow()),
           _slider(
             id: 'reader-letter-spacing',
-            label: '字距',
+            label: 'Giãn chữ',
             current: value.letterSpacing,
             min: -0.5,
             max: .5,
@@ -167,7 +167,7 @@ class ReaderTypographySettings extends StatelessWidget {
           ),
           _slider(
             id: 'reader-title-size',
-            label: '标题字号',
+            label: 'Cỡ chữ tiêu đề',
             current: value.titleSize - value.fontSize,
             min: 0,
             max: 20,
@@ -179,10 +179,10 @@ class ReaderTypographySettings extends StatelessWidget {
           if (onPickTitleFont != null)
             _item(
               ListTile(
-                title: const Text('标题字体'),
+                title: const Text('Phông tiêu đề'),
                 subtitle: Text(
                   value.style.text('titleFont').isEmpty
-                      ? '跟随正文字体'
+                      ? 'Theo phông nội dung'
                       : value.style
                             .text('titleFont')
                             .split(RegExp(r'[/\\]'))
@@ -190,7 +190,7 @@ class ReaderTypographySettings extends StatelessWidget {
                 ),
                 trailing: IconButton(
                   icon: const Icon(Icons.restore),
-                  tooltip: '跟随正文',
+                  tooltip: 'Theo nội dung',
                   onPressed: () => _apply(
                     (p) => p.copyWith(
                       style: p.style.update({
@@ -217,7 +217,7 @@ class ReaderTypographySettings extends StatelessWidget {
             ),
           _styleSlider(
             'titleBold',
-            '标题字重',
+            'Độ dày tiêu đề',
             value.style.number('titleBold', 400) == 0
                 ? 400
                 : value.style.number('titleBold', 400),
@@ -227,7 +227,7 @@ class ReaderTypographySettings extends StatelessWidget {
           ),
           _styleSlider(
             'titleTopSpacing',
-            '标题上间距',
+            'Khoảng trên tiêu đề',
             value.style.number('titleTopSpacing'),
             0,
             100,
@@ -235,7 +235,7 @@ class ReaderTypographySettings extends StatelessWidget {
           ),
           _styleSlider(
             'titleBottomSpacing',
-            '标题下间距',
+            'Khoảng dưới tiêu đề',
             value.style.number('titleBottomSpacing'),
             0,
             100,
@@ -243,7 +243,7 @@ class ReaderTypographySettings extends StatelessWidget {
           ),
           _styleSlider(
             'titleLineSpacingExtra',
-            '标题行距',
+            'Giãn dòng tiêu đề',
             value.style.number('titleLineSpacingExtra', 12),
             0,
             100,
@@ -252,7 +252,7 @@ class ReaderTypographySettings extends StatelessWidget {
           ),
           _item(
             ReaderStyleColorRow(
-              label: '标题日间颜色',
+              label: 'Màu tiêu đề ban ngày',
               raw: value.style.values['titleColor'],
               allowFollow: true,
               onChanged: (color) => _apply(
@@ -268,7 +268,7 @@ class ReaderTypographySettings extends StatelessWidget {
           ),
           _item(
             ReaderStyleColorRow(
-              label: '标题夜间颜色',
+              label: 'Màu tiêu đề ban đêm',
               raw: value.style.values['titleColorNight'],
               allowFollow: true,
               onChanged: (color) => _apply(
@@ -286,7 +286,7 @@ class ReaderTypographySettings extends StatelessWidget {
           if (value.style.integer('titleSegType') != 0) ...[
             _styleSlider(
               'titleSegScaling',
-              '副标题缩放',
+              'Tỉ lệ phụ đề',
               value.style.number('titleSegScaling', 1) * 100,
               10,
               200,
@@ -295,7 +295,7 @@ class ReaderTypographySettings extends StatelessWidget {
             ),
             _styleSlider(
               'titleLineSpacingSub',
-              '分段间距',
+              'Khoảng cách giữa đoạn',
               value.style.number('titleLineSpacingSub', 12),
               0,
               100,
@@ -305,7 +305,7 @@ class ReaderTypographySettings extends StatelessWidget {
             if (value.style.integer('titleSegType') == 1)
               _styleSlider(
                 'titleSegDistance',
-                '首段字数',
+                'Số chữ đoạn đầu',
                 value.style.number('titleSegDistance', 4),
                 1,
                 100,
@@ -316,8 +316,8 @@ class ReaderTypographySettings extends StatelessWidget {
                 ListTile(
                   title: Text(
                     value.style.integer('titleSegType') == 2
-                        ? '分隔符（逗号分开）'
-                        : '分段正则表达式',
+                        ? 'Ký tự phân cách (phân tách bằng dấu phẩy)'
+                        : 'Regex chia đoạn',
                   ),
                   subtitle: Text(value.style.text('titleSegFlag')),
                   onTap: () => _editSegFlag(context),
@@ -328,11 +328,11 @@ class ReaderTypographySettings extends StatelessWidget {
         if (_shows(ReaderTypographyCategory.paragraph)) ...[
           if (compact) ...[
             const ReaderSettingsDivider(),
-            const ReaderSettingsSectionHeader(title: '段落间距'),
+            const ReaderSettingsSectionHeader(title: 'Khoảng cách đoạn'),
           ],
           _slider(
             id: 'paragraph-indent-count',
-            label: '段落缩进',
+            label: 'Thụt đầu dòng',
             current: value.paragraphIndentCount.toDouble(),
             min: 0,
             max: 4,
@@ -345,7 +345,7 @@ class ReaderTypographySettings extends StatelessWidget {
           ),
           _slider(
             id: 'reader-line-height',
-            label: '行距',
+            label: 'Giãn dòng',
             current: value.lineHeight - 1,
             min: -1,
             max: 1.5,
@@ -355,7 +355,7 @@ class ReaderTypographySettings extends StatelessWidget {
           ),
           _slider(
             id: 'reader-paragraph-spacing',
-            label: '段距',
+            label: 'Giãn đoạn',
             current: value.paragraphSpacing / 10,
             min: 0,
             max: 2,
@@ -367,11 +367,11 @@ class ReaderTypographySettings extends StatelessWidget {
         if (_shows(ReaderTypographyCategory.page)) ...[
           if (compact) ...[
             const ReaderSettingsDivider(),
-            const ReaderSettingsSectionHeader(title: '页面留白'),
+            const ReaderSettingsSectionHeader(title: 'Lề trang'),
           ],
           _slider(
             id: 'reader-vertical-padding',
-            label: '上下边距',
+            label: 'Viền trên dưới',
             current: value.verticalPadding,
             min: 0,
             max: 100,
@@ -384,14 +384,14 @@ class ReaderTypographySettings extends StatelessWidget {
           ),
           _item(
             ReaderSettingsRow(
-              label: '双页模式',
+              label: 'Chế độ hai trang',
               child: ReaderSettingsChipRow(
                 children: [
                   for (final mode in const {
-                    0: '单页',
-                    1: '双页',
-                    2: '横屏双页',
-                    3: '平板或横屏',
+                    0: 'Một trang',
+                    1: 'Hai trang',
+                    2: 'Hai trang ngang',
+                    3: 'Máy tính bảng hoặc màn ngang',
                   }.entries)
                     ReaderSettingsChip(
                       label: mode.value,
@@ -418,10 +418,10 @@ class ReaderTypographySettings extends StatelessWidget {
             ),
           ),
           for (final entry in const {
-            'paddingTop': '上边距',
-            'paddingBottom': '下边距',
-            'paddingLeft': '左边距',
-            'paddingRight': '右边距',
+            'paddingTop': 'Lề trên',
+            'paddingBottom': 'Lề dưới',
+            'paddingLeft': 'Lề trái',
+            'paddingRight': 'Lề phải',
           }.entries)
             _styleSlider(
               entry.key,
@@ -479,15 +479,15 @@ class ReaderTypographySettings extends StatelessWidget {
   );
 
   Widget _segmentationRow() => ReaderSettingsRow(
-    label: '标题分段',
+    label: 'Tách theo tiêu đề',
     child: ReaderSettingsChipRow(
       children: [
         for (final entry in const {
-          0: '不分段',
-          4: '章节序号',
-          1: '字数',
-          2: '分隔符',
-          3: '正则',
+          0: 'Không tách',
+          4: 'Số thứ tự chương',
+          1: 'Số chữ',
+          2: 'Ký tự phân cách',
+          3: 'Regex',
         }.entries)
           ReaderSettingsChip(
             label: entry.value,
@@ -509,12 +509,12 @@ class ReaderTypographySettings extends StatelessWidget {
     final result = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('标题分段规则'),
+        title: const Text('Quy tắc tách theo tiêu đề'),
         content: TextField(controller: controller, autofocus: true),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           TextButton(
             onPressed: () {
@@ -527,7 +527,7 @@ class ReaderTypographySettings extends StatelessWidget {
               }
               Navigator.pop(context, controller.text);
             },
-            child: const Text('确定'),
+            child: const Text('Xác nhận'),
           ),
         ],
       ),
@@ -541,14 +541,14 @@ class ReaderTypographySettings extends StatelessWidget {
   }
 
   Widget _weightPresets() => ReaderSettingsRow(
-    label: '字重',
+    label: 'Độ đậm chữ',
     child: ReaderSettingsChipRow(
       children: [
         for (final entry in const {
-          300: '细',
-          400: '适中',
-          500: '偏粗',
-          700: '粗',
+          300: 'Mỏng',
+          400: 'Vừa',
+          500: 'Hơi đậm',
+          700: 'Đậm',
         }.entries)
           ReaderSettingsChip(
             label: entry.value,
@@ -561,7 +561,7 @@ class ReaderTypographySettings extends StatelessWidget {
   );
 
   Widget _weightRow() => ReaderSettingsRow(
-    label: '精细字重',
+    label: 'Độ dày chi tiết',
     child: ReaderSettingsChipRow(
       children: [
         for (final entry in const {
@@ -587,7 +587,7 @@ class ReaderTypographySettings extends StatelessWidget {
   );
 
   Widget _titleAlignmentRow() => ReaderSettingsRow(
-    label: '标题对齐',
+    label: 'Căn tiêu đề',
     child: ReaderSettingsChipRow(
       children: [
         for (final alignment in ReaderTitleAlignment.values)
@@ -662,7 +662,7 @@ class ReaderTypographySettings extends StatelessWidget {
               }),
             ),
           ),
-          child: const Text('恢复默认排版', style: TextStyle(fontSize: 12)),
+          child: const Text('Khôi phục trình bày mặc định', style: TextStyle(fontSize: 12)),
         ),
       ),
     );

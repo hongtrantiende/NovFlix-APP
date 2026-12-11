@@ -67,7 +67,7 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
         if (!mounted) return;
         _sourceChapters = volumes.expand((volume) => volume).toList();
       } catch (_) {
-        if (mounted) setState(() => _loadError = '目录读取失败，请联网后重试');
+        if (mounted) setState(() => _loadError = 'Đọc danh mục thất bại, hãy kết nối mạng rồi thử lại');
       }
     }
     try {
@@ -79,7 +79,7 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
       );
       await _attachRunner();
     } catch (_) {
-      if (mounted) setState(() => _loadError = '目录顺序读取失败，请重试');
+      if (mounted) setState(() => _loadError = 'Đọc thứ tự danh mục thất bại, hãy thử lại');
     }
     try {
       await AiReadingController.instance.init();
@@ -165,22 +165,22 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
-        title: Text(fromCurrent && startIndex > 0 ? '从当前章节校对' : '全本校对'),
+        title: Text(fromCurrent && startIndex > 0 ? '从当前章节校对' : 'Hiệu đính toàn bộ'),
         content: Text(
           fromCurrent && startIndex > 0
-              ? '将从第 ${startIndex + 1} 章开始校对 $count 章，按当前模型计费，'
-                    '可随时停止；已校对过的章节会直接复用缓存。'
-              : '将从第一章开始逐章校对 ${_chapters.length} 章，按当前模型计费，'
-                    '可随时停止；已校对过的章节会直接复用缓存。',
+              ? 'Sẽ hiệu đính $count chương bắt đầu từ chương ${startIndex + 1}, tính phí theo mô hình hiện tại,'
+                    'Có thể dừng bất cứ lúc nào; chương đã hiệu đính sẽ dùng lại bộ nhớ đệm.'
+              : 'Sẽ hiệu đính tuần tự ${_chapters.length} chương từ chương đầu, tính phí theo mô hình hiện tại,'
+                    'Có thể dừng bất cứ lúc nào; chương đã hiệu đính sẽ dùng lại bộ nhớ đệm.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialogContext, true),
-            child: const Text('开始'),
+            child: const Text('Bắt đầu'),
           ),
         ],
       ),
@@ -189,7 +189,7 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
     if (reversed != ReaderChapterOrder.instance.isReversed(widget.bookId)) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('目录顺序已变化，请重新确认校对范围')));
+      ).showSnackBar(const SnackBar(content: Text('Thứ tự danh mục đã đổi, hãy xác nhận lại phạm vi hiệu đính')));
       return;
     }
     unawaited(
@@ -203,7 +203,7 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
             if (!mounted) return;
             ScaffoldMessenger.of(
               context,
-            ).showSnackBar(SnackBar(content: Text('校对未开始：$error')));
+            ).showSnackBar(SnackBar(content: Text('Hiệu đính chưa bắt đầu: $error')));
           }),
     );
   }
@@ -214,7 +214,7 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
     final runner = _runner;
     final busy = runner?.running ?? false;
     return Scaffold(
-      appBar: AppBar(title: const Text('全本校对')),
+      appBar: AppBar(title: const Text('Hiệu đính toàn bộ')),
       body: SafeArea(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -255,7 +255,7 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
                         ? null
                         : () => _start(fromCurrent: false),
                     icon: const Icon(LucideIcons.book_open_check, size: 18),
-                    label: Text((runner?.done ?? 0) == 0 ? '开始全本校对' : '重新校对'),
+                    label: Text((runner?.done ?? 0) == 0 ? '开始全本校对' : 'Hiệu đính lại'),
                   ),
                   if (_currentIndex > 0)
                     OutlinedButton.icon(
@@ -265,14 +265,14 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
                           ? null
                           : () => _start(fromCurrent: true),
                       icon: const Icon(LucideIcons.play, size: 18),
-                      label: Text('从第 ${_currentIndex + 1} 章开始'),
+                      label: Text('Từ chương ${_currentIndex + 1}'),
                     ),
                   if (busy)
                     TextButton.icon(
                       key: const ValueKey('ai_proofread_stop'),
                       onPressed: runner!.stopping ? null : runner.stop,
                       icon: const Icon(LucideIcons.circle_stop, size: 18),
-                      label: Text(runner.stopping ? '停止中…' : '停止'),
+                      label: Text(runner.stopping ? '停止中…' : 'Dừng'),
                     ),
                 ],
               ),
@@ -286,19 +286,19 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
   }
 
   String _hint() {
-    if (_loading) return '正在读取目录…';
+    if (_loading) return 'Đang đọc danh mục…';
     if (_loadError != null) return _loadError!;
-    if (_checked && !_aiReady) return '未启用 AI 阅读：请先在「设置 → AI 阅读」配置模型。';
-    return '逐章校对整本正文（与阅读器里的校对同一套），只记录结果，不覆盖正文。';
+    if (_checked && !_aiReady) return 'Chưa bật AI đọc: hãy cấu hình mô hình trong "Thiết lập → AI đọc" trước.';
+    return 'Hiệu đính tuần tự toàn bộ nội dung (cùng bộ với hiệu đính trong trình đọc), chỉ ghi lại kết quả, không đè lên nội dung.';
   }
 
   String _summary(AiBookProofread runner) {
-    if (_chapters.isEmpty) return '目录为空，无法校对';
+    if (_chapters.isEmpty) return 'Danh mục trống, không hiệu đính được';
     final base =
-        '共 ${runner.total} 章 · 已校对 ${runner.done} · '
-        '通过 ${runner.passed} · 失败 ${runner.failed} · 跳过 ${runner.skipped}';
-    if (runner.stopping) return '$base（停止中…）';
-    if (runner.halted) return '$base（已停止）';
+        'Tổng ${runner.total} chương · đã hiệu đính ${runner.done} ·'
+        'Đạt ${runner.passed} · lỗi ${runner.failed} · bỏ ${runner.skipped}';
+    if (runner.stopping) return '$base (đang dừng…)';
+    if (runner.halted) return '$base (đã dừng)';
     return base;
   }
 
@@ -307,7 +307,7 @@ class _AiBookProofreadPageState extends State<AiBookProofreadPage> {
     if (entries.isEmpty) {
       return Center(
         child: Text(
-          _aiReady ? '点「开始全本校对」逐章检查整本书' : 'AI 阅读未就绪',
+          _aiReady ? '点「开始全本校对」逐章检查整本书' : 'AI đọc chưa sẵn sàng',
           style: theme.textTheme.bodyMedium,
         ),
       );

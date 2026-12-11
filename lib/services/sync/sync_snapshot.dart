@@ -53,18 +53,18 @@ class SyncSnapshot {
         (parts[0] == 'w'
             ? !id.hasMatch(parts[1])
             : !kinds.contains(parts[1]))) {
-      throw const FormatException('同步记录标识无效');
+      throw const FormatException('Định danh bản ghi đồng bộ không hợp lệ');
     }
     if (value == null) return;
     if (parts[0] == 'w') {
       final at = value['at'];
       if (at is! int || at < 0 || at > 8640000000000000) {
-        throw const FormatException('已看记录时间无效');
+        throw const FormatException('Thời gian bản ghi đã xem không hợp lệ');
       }
     } else if (value['kind'] != parts[1] ||
         (parts[0] == 's' ? value['seriesId'] ?? value['id'] : value['id']) !=
             parts[2]) {
-      throw const FormatException('同步记录内容与标识不一致');
+      throw const FormatException('Nội dung bản ghi đồng bộ không khớp định danh');
     }
   }
 

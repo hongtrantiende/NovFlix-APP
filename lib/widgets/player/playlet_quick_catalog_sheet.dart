@@ -123,7 +123,7 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
 
     final item = widget.item;
     final contentId = item.seriesId ?? item.id;
-    final tab = item.kind == 'manju' ? '漫剧' : '短剧';
+    final tab = item.kind == 'manju' ? '漫剧' : 'Phim ngắn';
 
     try {
       final loader = widget.directoryLoader;
@@ -238,8 +238,8 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
                                 ),
                                 child: Text(
                                   hasCompleteEpisodeCatalogue(_episodes)
-                                      ? '共${_episodes.length}集'
-                                      : '完整目录暂不可用',
+                                      ? 'Tổng ${_episodes.length} tập'
+                                      : 'Chưa có mục lục đầy đủ',
                                   style: const TextStyle(
                                     fontSize: 11,
                                     color: Colors.white70,
@@ -256,8 +256,8 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
                             padding: const EdgeInsets.only(top: 3),
                             child: Text(
                               _episodes[_currentIndex].hasKnownIndex
-                                  ? '上次看到：第${_currentIndex + 1}集'
-                                  : '上次看到：当前视频',
+                                  ? 'Lần trước xem đến: tập ${_currentIndex + 1}'
+                                  : 'Lần trước xem đến: video hiện tại',
                               style: const TextStyle(
                                 fontSize: 12,
                                 color: Color(0xFFFA6725),
@@ -298,7 +298,7 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
                           ),
                           SizedBox(width: 4),
                           Text(
-                            '全屏播放',
+                            'Phát toàn màn hình',
                             style: TextStyle(
                               fontSize: 12,
                               color: Colors.white,
@@ -341,7 +341,7 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
                 child: RelatedSeriesBlock(
                   seriesId: widget.item.seriesId ?? widget.item.id,
-                  title: '同系列剧',
+                  title: 'Phim cùng loạt',
                   onSelected: (entry) {
                     Navigator.pop(context);
                     widget.onRelatedSeriesSelected?.call(entry);
@@ -376,7 +376,7 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
               ),
               SizedBox(height: 14),
               Text(
-                '剧集加载中...',
+                'Đang tải danh sách tập...',
                 style: TextStyle(fontSize: 13, color: Colors.white60),
               ),
             ],
@@ -415,7 +415,7 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: const Text(
-                    '重试',
+                    'Thử lại',
                     style: TextStyle(fontSize: 13, color: Colors.white),
                   ),
                 ),
@@ -431,7 +431,7 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
         height: 160,
         child: Center(
           child: Text(
-            '暂无剧集数据',
+            'Chưa có dữ liệu tập',
             style: TextStyle(fontSize: 14, color: Colors.white54),
           ),
         ),
@@ -472,7 +472,7 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
               ),
             ),
             child: Text(
-              _episodes[index].hasKnownIndex ? '$episodeNum' : '当前',
+              _episodes[index].hasKnownIndex ? '$episodeNum' : 'Hiện tại',
               style: TextStyle(
                 fontSize: 14,
                 fontWeight: isCurrent ? FontWeight.bold : FontWeight.w500,

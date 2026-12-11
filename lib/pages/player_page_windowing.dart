@@ -24,12 +24,12 @@ extension _PlayerPageWindowing on _PlayerPageState {
     final pip = PipService.instance;
     try {
       if (!await pip.supported()) {
-        if (mounted) PlayerToast.show(context, '此设备不支持画中画');
+        if (mounted) PlayerToast.show(context, 'Thiết bị này không hỗ trợ hình-nếu-trên-hình');
         return;
       }
       var player = _player;
       if (player == null || player.videoWidth <= 0 || player.videoHeight <= 0) {
-        if (mounted) PlayerToast.show(context, '视频尚未就绪，暂时无法进入小窗');
+        if (mounted) PlayerToast.show(context, 'Video chưa sẵn sàng nên tạm chưa vào được cửa sổ nhỏ');
         return;
       }
 
@@ -45,10 +45,10 @@ extension _PlayerPageWindowing on _PlayerPageState {
         sourceRect: _pictureInPictureSourceRect(),
       );
       if (!entered && mounted) {
-        PlayerToast.show(context, '无法进入画中画，请稍后重试');
+        PlayerToast.show(context, 'Không vào được hình-nếu-trên-hình, thử lại sau');
       }
     } catch (_) {
-      if (mounted) PlayerToast.show(context, '无法进入画中画，请稍后重试');
+      if (mounted) PlayerToast.show(context, 'Không vào được hình-nếu-trên-hình, thử lại sau');
     } finally {
       if (!PipService.instance.inPictureInPicture.value) {
         _pipEntryPending = false;

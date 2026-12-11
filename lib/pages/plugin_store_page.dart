@@ -85,10 +85,10 @@ class _PluginStorePageState extends State<PluginStorePage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('插件商店'),
+        title: const Text('Cửa hàng plugin'),
         actions: [
           IconButton(
-            tooltip: '刷新索引',
+            tooltip: 'Làm mới chỉ mục',
             icon: const Icon(Icons.refresh),
             onPressed: _loading ? null : _load,
           ),
@@ -105,12 +105,12 @@ class _PluginStorePageState extends State<PluginStorePage> {
                   children: [
                     const Icon(Icons.cloud_off, size: 40),
                     const SizedBox(height: 12),
-                    Text('无法加载插件商店索引\n$_error', textAlign: TextAlign.center),
+                    Text('Không tải được chỉ mục cửa hàng plugin\n$_error', textAlign: TextAlign.center),
                     const SizedBox(height: 16),
                     FilledButton.icon(
                       onPressed: _load,
                       icon: const Icon(Icons.refresh),
-                      label: const Text('重试'),
+                      label: const Text('Thử lại'),
                     ),
                   ],
                 ),
@@ -147,13 +147,13 @@ class _PluginStorePageState extends State<PluginStorePage> {
                               ),
                             ),
                             Chip(
-                              label: Text(item.isOfficial ? '官方' : '社区'),
+                              label: Text(item.isOfficial ? '官方' : 'Cộng đồng'),
                               visualDensity: VisualDensity.compact,
                             ),
                           ],
                         ),
                         Text(
-                          '${item.id} · 作者：${item.author}',
+                          '${item.id} · Tác giả: ${item.author}',
                           style: Theme.of(ctx).textTheme.bodySmall,
                         ),
                         if (item.description.isNotEmpty) ...[
@@ -175,7 +175,7 @@ class _PluginStorePageState extends State<PluginStorePage> {
                           Padding(
                             padding: const EdgeInsets.only(top: 6),
                             child: Text(
-                              '已吊销：$revokedReason',
+                              'Đã thu hồi: $revokedReason',
                               style: const TextStyle(
                                 fontSize: 12,
                                 color: Colors.red,
@@ -190,7 +190,7 @@ class _PluginStorePageState extends State<PluginStorePage> {
                             if (revokedReason != null)
                               const OutlinedButton(
                                 onPressed: null,
-                                child: Text('已吊销'),
+                                child: Text('Đã thu hồi'),
                               )
                             else if (busy)
                               const SizedBox(
@@ -203,17 +203,17 @@ class _PluginStorePageState extends State<PluginStorePage> {
                             else if (hasUpdate)
                               FilledButton(
                                 onPressed: () => _downloadAndInstall(item),
-                                child: Text('更新至 v${item.version}'),
+                                child: Text('Cập nhật lên v${item.version}'),
                               )
                             else if (installed != null)
                               const OutlinedButton(
                                 onPressed: null,
-                                child: Text('已安装'),
+                                child: Text('Đã cài'),
                               )
                             else
                               FilledButton.tonal(
                                 onPressed: () => _downloadAndInstall(item),
-                                child: const Text('下载并安装'),
+                                child: const Text('Tải và cài đặt'),
                               ),
                           ],
                         ),

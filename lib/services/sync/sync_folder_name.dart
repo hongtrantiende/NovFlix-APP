@@ -8,6 +8,6 @@ void validateSyncFolderName(String name) {
       name == '.' ||
       name == '..' ||
       RegExp(r'[/\\\x00-\x1f]').hasMatch(name)) {
-    throw const SyncFailure('请输入有效目录名，不能包含斜线或控制字符');
+    throw const SyncFailure('Hãy nhập tên thư mục hợp lệ, không chứa dấu gạch chéo hay ký tự điều khiển');
   }
 }

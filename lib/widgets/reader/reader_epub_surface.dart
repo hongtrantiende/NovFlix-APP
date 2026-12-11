@@ -334,7 +334,7 @@ class _ReaderEpubSurfaceState extends State<ReaderEpubSurface> {
           _lastPreparation = '';
           _lastOptions = '';
           _lastDecorations = '';
-          if (mounted) widget.onError?.call('EPUB 更新失败：$error');
+          if (mounted) widget.onError?.call('Cập nhật EPUB thất bại: $error');
         });
   }
 
@@ -389,7 +389,7 @@ class _ReaderEpubSurfaceState extends State<ReaderEpubSurface> {
             _showImage(url, svg: data['svg']?.toString());
           }
         case 'error':
-          widget.onError?.call(data['message']?.toString() ?? 'EPUB排版失败');
+          widget.onError?.call(data['message']?.toString() ?? 'Trình bày EPUB thất bại');
       }
     });
     _sync(size);
@@ -481,7 +481,7 @@ class _ReaderEpubSurfaceState extends State<ReaderEpubSurface> {
   @override
   Widget build(BuildContext context) {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
-      return const Center(child: Text('原书排版目前由 Android 阅读引擎提供'));
+      return const Center(child: Text('Bản trình bày sách gốc hiện do engine đọc Android cung cấp'));
     }
     return LayoutBuilder(
       builder: (context, constraints) {

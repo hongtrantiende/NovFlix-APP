@@ -58,7 +58,7 @@ class ReaderClassicToolbar extends StatelessWidget {
                     context,
                     'reader-back-entry',
                     LucideIcons.arrow_left,
-                    '返回书籍',
+                    'Về trang sách',
                     onBack,
                   ),
                   Expanded(
@@ -71,7 +71,7 @@ class ReaderClassicToolbar extends StatelessWidget {
                         minimumSize: const Size(48, 48),
                       ),
                       child: Text(
-                        inShelf ? '已加书架' : '加入书架',
+                        inShelf ? '已加书架' : 'Thêm vào giá sách',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 16),
@@ -83,7 +83,7 @@ class ReaderClassicToolbar extends StatelessWidget {
                       context,
                       'reader-cache',
                       LucideIcons.download,
-                      '缓存',
+                      'Bộ nhớ tạm',
                       onCache,
                     ),
                   if (showComments)
@@ -91,7 +91,7 @@ class ReaderClassicToolbar extends StatelessWidget {
                       context,
                       'reader-toolbar-chapter-comments',
                       LucideIcons.message_circle,
-                      '本章评论',
+                      'Bình luận chương này',
                       onComments,
                     ),
                   if (onShare != null)
@@ -99,14 +99,14 @@ class ReaderClassicToolbar extends StatelessWidget {
                       context,
                       'reader-share',
                       LucideIcons.share,
-                      '分享书籍链接',
+                      'Chia sẻ liên kết sách',
                       onShare,
                     ),
                   _action(
                     context,
                     'reader-classic-more',
                     LucideIcons.ellipsis_vertical,
-                    '更多阅读操作',
+                    'Thao tác đọc khác',
                     onMore,
                   ),
                 ],
@@ -159,7 +159,7 @@ class ReaderClassicControls extends StatefulWidget {
     required this.onAi,
     this.autoTurnActive = false,
     this.playback,
-    this.aiLabel = 'AI 校对',
+    this.aiLabel = 'AI hiệu đính',
     this.menuSettings = const ReaderMenuSettings(),
     this.onToolSelected,
     this.progressControl,
@@ -331,7 +331,7 @@ class _ReaderClassicControlsState extends State<ReaderClassicControls> {
       children: [
         IconButton(
           key: const ValueKey('reader-classic-previous-chapter'),
-          tooltip: '上一章',
+          tooltip: 'Chương trước',
           onPressed: widget.onPrevious,
           style: IconButton.styleFrom(
             foregroundColor: preset.paletteOf(context).textColor,
@@ -343,14 +343,14 @@ class _ReaderClassicControlsState extends State<ReaderClassicControls> {
         Expanded(
           child: Semantics(
             key: const ValueKey('reader-classic-chapter-seek-semantics'),
-            label: '整书选章',
-            value: count == 0 ? '没有章节' : '第 ${index + 1} 章 / 共 $count 章',
+            label: 'Chọn chương toàn sách',
+            value: count == 0 ? '没有章节' : 'Chương ${index + 1} / tổng $count chương',
             increasedValue: count == 0
                 ? null
-                : '第 ${(index + 2).clamp(1, count)} 章 / 共 $count 章',
+                : 'Chương ${(index + 2).clamp(1, count)} / tổng $count chương',
             decreasedValue: count == 0
                 ? null
-                : '第 ${index.clamp(1, count)} 章 / 共 $count 章',
+                : 'Chương ${index.clamp(1, count)} / tổng $count chương',
             slider: true,
             enabled: enabled,
             onIncrease: enabled && index < count - 1
@@ -404,7 +404,7 @@ class _ReaderClassicControlsState extends State<ReaderClassicControls> {
         ),
         IconButton(
           key: const ValueKey('reader-classic-next-chapter'),
-          tooltip: '下一章',
+          tooltip: 'Chương sau',
           onPressed: widget.onNext,
           style: IconButton.styleFrom(
             foregroundColor: preset.paletteOf(context).textColor,
@@ -480,7 +480,7 @@ class _ReaderClassicControlsState extends State<ReaderClassicControls> {
             _action(
               'reader-full-search-entry',
               LucideIcons.search,
-              '搜索',
+              'Tìm kiếm',
               widget.onSearch,
             ),
             _action(
@@ -488,14 +488,14 @@ class _ReaderClassicControlsState extends State<ReaderClassicControls> {
               widget.autoTurnActive
                   ? LucideIcons.circle_pause
                   : LucideIcons.circle_play,
-              '自动',
+              'Tự động',
               widget.onAutoTurn,
               selected: widget.autoTurnActive,
             ),
             _action(
               'reader-replace-entry',
               LucideIcons.replace,
-              '替换',
+              'Thay thế',
               widget.onReplace,
             ),
             _action(

@@ -332,7 +332,7 @@ class _ReaderPageState extends State<ReaderPage>
       _needsRestore = true;
       _progressReady = false;
     });
-    if (result.error != null) _showMessage('本章替换失败，已显示原文：${result.error}');
+    if (result.error != null) _showMessage('Thay thế chương thất bại, đang hiển thị bản gốc: ${result.error}');
   }
 
   /// 10Hz 跟随轮询，只在有本书的听书会话且前台时运行。见 [_followPollTick]。
@@ -479,7 +479,7 @@ class _ReaderPageState extends State<ReaderPage>
     _preferencesFuture = _loadPreferences();
     if (widget.chapters.isEmpty) {
       _loading = false;
-      _error = '暂无可阅读章节';
+      _error = 'Chưa có chương để đọc';
     } else {
       if (isWindowsDesktop) _syncDesktopShell();
       if (_usesChapterDiskCache) {

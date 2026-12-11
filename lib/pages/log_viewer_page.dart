@@ -130,9 +130,9 @@ class _LogViewerPageState extends State<LogViewerPage>
     if (entries.isEmpty) return;
     try {
       await Clipboard.setData(ClipboardData(text: formatLogLines(entries)));
-      _message('已复制 ${entries.length} 条日志');
+      _message('Đã sao chép ${entries.length} dòng nhật ký');
     } on PlatformException {
-      _message('复制失败，请重试');
+      _message('Sao chép thất bại, thử lại');
     }
   }
 
@@ -154,13 +154,13 @@ class _LogViewerPageState extends State<LogViewerPage>
         text: snapshot.text(all: all),
       );
       _message(
-        '已导出 ${snapshot.entries.length} 条'
-        '${target.isPublic ? '' : '到应用目录'}：${target.path}',
+        'Đã xuất ${snapshot.entries.length} dòng'
+        '${target.isPublic ? '' : 'Về thư mục ứng dụng'}：${target.path}',
       );
     } on ExportWriteException catch (error) {
-      _message('导出失败：${error.message}');
+      _message('Xuất thất bại: ${error.message}');
     } catch (_) {
-      _message('导出失败，请重试');
+      _message('Xuất thất bại, thử lại');
     } finally {
       if (mounted) setState(() => _exporting = false);
     }
@@ -180,7 +180,7 @@ class _LogViewerPageState extends State<LogViewerPage>
       );
       if (snapshot.isEmpty) {
         _message(
-          rustEntries == null ? '应用暂无日志，核心日志未获取（文件不存在或读取失败）' : '暂无可导出的应用或核心日志',
+          rustEntries == null ? '应用暂无日志，核心日志未获取（文件不存在或读取失败）' : 'Chưa có nhật ký ứng dụng hoặc nhân lõi để xuất',
         );
         return;
       }
@@ -189,13 +189,13 @@ class _LogViewerPageState extends State<LogViewerPage>
         text: snapshot.text,
       );
       _message(
-        '已导出应用 ${snapshot.appEntries.length} 条 + 核心 ${snapshot.coreSummary}'
-        '${target.isPublic ? '' : '到应用目录'}：${target.path}',
+        'Đã xuất ${snapshot.appEntries.length} dòng ứng dụng + nhân lõi ${snapshot.coreSummary}'
+        '${target.isPublic ? '' : 'Về thư mục ứng dụng'}：${target.path}',
       );
     } on ExportWriteException catch (error) {
-      _message('导出失败：${error.message}');
+      _message('Xuất thất bại: ${error.message}');
     } catch (_) {
-      _message('导出失败，请重试');
+      _message('Xuất thất bại, thử lại');
     } finally {
       if (mounted) setState(() => _exporting = false);
     }
@@ -205,14 +205,14 @@ class _LogViewerPageState extends State<LogViewerPage>
     final text = formatLogLines(entries, maxLines: 500);
     // Large stacks can exceed Android's Intent size even below the entry cap.
     if (text.length > 100000) {
-      _message('日志内容较多，请使用 TXT 导出');
+      _message('Nhật ký khá dài, hãy xuất ra TXT');
       return;
     }
     final outcome = await SharePlusLite.share(
-      title: '${source.label}日志',
+      title: 'Nhật ký ${source.label}',
       text: text,
     );
-    _message(outcome == ShareLaunchOutcome.launched ? '已调起分享' : '没有可用的分享应用');
+    _message(outcome == ShareLaunchOutcome.launched ? '已调起分享' : 'Không có ứng dụng chia sẻ khả dụng');
   }
 
   Future<void> _showActions() async {
@@ -225,53 +225,53 @@ class _LogViewerPageState extends State<LogViewerPage>
     final source = _logs.source;
     final action = await showHomeSheet<_LogAction>(
       context: context,
-      title: '${source.label}日志',
+      title: 'Nhật ký ${source.label}',
       children: [
-        _sheetHint('导出为 TXT 文件，保留完整内容'),
+        _sheetHint('Xuất ra tệp TXT, giữ nguyên toàn bộ nội dung'),
         _actionRow(
           _LogAction.copy,
           LucideIcons.copy,
-          '复制筛选结果',
-          '${visible.length} 条 · 当前查看的结果',
+          'Sao chép kết quả lọc',
+          '${visible.length} dòng · kết quả đang xem',
           enabled: visible.isNotEmpty,
         ),
         _actionRow(
           _LogAction.exportVisible,
           LucideIcons.download,
-          '导出筛选结果',
-          '${visible.length} 条 · 保存为 TXT',
+          'Xuất kết quả lọc',
+          '${visible.length} dòng · lưu thành TXT',
           enabled: visible.isNotEmpty && !_exporting,
         ),
         _actionRow(
           _LogAction.exportAll,
           LucideIcons.file_down,
-          '导出全部',
-          '${all.length} 条 · 当前来源，不受筛选影响',
+          'Xuất tất cả',
+          '${all.length} dòng · toàn bộ nguồn hiện tại, không phụ thuộc bộ lọc',
           enabled: all.isNotEmpty && !_exporting,
         ),
         _actionRow(
           _LogAction.exportBoth,
           LucideIcons.files,
-          '导出应用 + 核心',
-          '应用 ${appAll.length} 条 + 核心日志 · 导出前读取最新内容',
+          'Xuất ứng dụng + nhân lõi',
+          '${appAll.length} dòng ứng dụng + nhật ký nhân lõi · đọc nội dung mới nhất trước khi xuất',
           // The core may have logs even if its tab has never been opened.
           enabled: !_exporting,
         ),
         _actionRow(
           _LogAction.share,
           LucideIcons.share_2,
-          '分享筛选结果',
+          'Chia sẻ kết quả lọc',
           visible.length > 500
-              ? '仅分享最近 500 条，完整内容请导出 TXT'
-              : '${visible.length} 条 · 系统分享',
+              ? 'Chỉ chia sẻ 500 dòng gần nhất, muốn đủ nội dung hãy xuất TXT'
+              : '${visible.length} dòng · chia sẻ qua hệ thống',
           enabled: visible.isNotEmpty,
         ),
         Divider(height: 17, color: HomePalette.of(context).line),
         _actionRow(
           _LogAction.clear,
           LucideIcons.trash,
-          '清空当前视图',
-          source == LogSource.app ? '保留已保存的日志文件' : '核心日志由服务维护，不支持清空',
+          'Xóa views hiện tại',
+          source == LogSource.app ? '保留已保存的日志文件' : 'Nhật ký nhân lõi do dịch vụ quản lý, không hỗ trợ xóa hết',
           enabled: source == LogSource.app && all.isNotEmpty,
         ),
       ],
@@ -320,16 +320,16 @@ class _LogViewerPageState extends State<LogViewerPage>
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('清空当前视图'),
-        content: const Text('清空当前可查看的应用日志，保留已保存的日志文件。重启后可能再次显示历史记录。'),
+        title: const Text('Xóa views hiện tại'),
+        content: const Text('Xóa nhật ký ứng dụng đang xem, vẫn giữ tệp nhật ký đã lưu. Sau khi khởi động lại có thể hiện lại lịch sử.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('清空'),
+            child: const Text('Xóa hết'),
           ),
         ],
       ),
@@ -342,7 +342,7 @@ class _LogViewerPageState extends State<LogViewerPage>
     FocusManager.instance.primaryFocus?.unfocus();
     final result = await showHomeSheet<LogFilterSelection>(
       context: context,
-      title: '筛选日志',
+      title: 'Lọc nhật ký',
       children: [LogFilterSheet(initial: _logs.filters)],
     );
     if (!mounted || result == null) return;
@@ -380,19 +380,19 @@ class _LogViewerPageState extends State<LogViewerPage>
     };
     final classic = AppUiScope.isClassic(context);
     return SettingsArchivePage(
-      title: '日志',
+      title: 'Nhật ký',
       code: 'SYSTEM / LOGS',
       actions: [
         if (classic)
           IconButton(
-            tooltip: '日志操作',
+            tooltip: 'Thao tác nhật ký',
             icon: const Icon(LucideIcons.ellipsis),
             onPressed: _exporting ? null : _showActions,
           )
         else
           GlassIconButton(
             icon: CupertinoIcons.ellipsis,
-            label: '日志操作',
+            label: 'Thao tác nhật ký',
             onPressed: _exporting ? null : _showActions,
           ),
       ],
@@ -470,11 +470,11 @@ class _LogViewerPageState extends State<LogViewerPage>
       icon: filtered ? CupertinoIcons.search : CupertinoIcons.doc_plaintext,
       classicIcon: filtered ? LucideIcons.search : LucideIcons.file_text,
       title: filtered
-          ? '没有匹配的日志'
+          ? 'Không có nhật ký khớp'
           : _logs.source == LogSource.app
-          ? '暂无日志'
-          : '暂无核心日志',
-      message: filtered ? '试试其他关键词，或调整筛选条件' : '运行应用后，日志会显示在这里',
+          ? 'Chưa có nhật ký'
+          : 'Chưa có nhật ký nhân lõi',
+      message: filtered ? '试试其他关键词，或调整筛选条件' : 'Sau khi chạy ứng dụng, nhật ký sẽ hiển thị ở đây',
     );
   }
 }

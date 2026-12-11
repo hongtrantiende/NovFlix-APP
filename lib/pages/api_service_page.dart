@@ -175,7 +175,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
     }
     if (!mounted) return;
     setState(() {
-      _status = ok ? '运行中' : '已停止';
+      _status = ok ? '运行中' : 'Đã dừng';
       _devices = devices;
       _checking = false;
     });
@@ -198,7 +198,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
         timeout: const Duration(seconds: 5),
       );
       ok = response.statusCode == 200;
-      result = ok ? '通了 · HTTP 200' : '返回 HTTP ${response.statusCode}';
+      result = ok ? '通了 · HTTP 200' : 'Trả về HTTP ${response.statusCode}';
       if (ok) {
         try {
           final decoded = jsonDecode(utf8.decode(response.body));
@@ -209,7 +209,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
         } catch (_) {}
       }
     } catch (error) {
-      result = '不通 · $error';
+      result = 'Không thông · $error';
     }
     if (!mounted) return;
     setState(() {
@@ -225,11 +225,11 @@ class _ApiServicePageState extends State<ApiServicePage> {
     if (value) {
       final confirmed = await showSettingsConfirmDialog(
         context: context,
-        title: '开启局域网共享',
+        title: 'Bật chia sẻ trong mạng LAN',
         message:
-            '同一网络下的其他设备将能访问这些接口，无需密码。\n\n'
-            '开启后本地服务会重启，正在进行的请求会中断一次。',
-        confirmLabel: '开启',
+            'Các thiết bị khác trong cùng mạng sẽ truy cập được những API này mà không cần mật khẩu.\n\n'
+            'Sau khi bật, dịch vụ cục bộ sẽ khởi động lại và các yêu cầu đang chạy sẽ bị gián đoạn một lần.',
+        confirmLabel: 'Bật',
       );
       if (!confirmed) return;
     }
@@ -257,22 +257,22 @@ class _ApiServicePageState extends State<ApiServicePage> {
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text('已复制$label')));
+    ).showSnackBar(SnackBar(content: Text('Đã sao chép $label')));
   }
 
   /// Endpoint reference: name, relative path, one-line purpose.
   static const _endpoints = <(String, String, String)>[
-    ('搜索', '/api/v1/search/fanqie?query=', '替换为关键词'),
-    ('详情', '/api/v1/books/{book_id}', '书名、作者、简介、封面'),
-    ('目录', '/api/v1/books/{book_id}/directory', '章节列表'),
-    ('正文', '/api/v1/chapters/{item_id}', '章节正文与插图'),
+    ('Tìm kiếm', '/api/v1/search/fanqie?query=', 'Từ khóa thay thế'),
+    ('Chi tiết', '/api/v1/books/{book_id}', 'Tên sách, tác giả, giới thiệu, ảnh bìa'),
+    ('Mục lục', '/api/v1/books/{book_id}/directory', 'Danh sách chương'),
+    ('Nội dung', '/api/v1/chapters/{item_id}', 'Nội dung chương và ảnh minh họa'),
   ];
 
   @override
   Widget build(BuildContext context) {
     _anchor.track(AppUiScope.of(context));
     return SettingsArchivePage(
-      title: '本地接口',
+      title: 'API cục bộ',
       code: 'SYSTEM / LOCAL API',
       child: AppUiScope.isClassic(context)
           ? _buildClassic(context)
@@ -313,7 +313,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        _devices == null ? _status : '$_status · $_devices 个设备',
+                        _devices == null ? _status : '$_status · $_devices thiết bị',
                         style: TextStyle(
                           color: palette.ink,
                           fontWeight: FontWeight.w600,
@@ -321,7 +321,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                       ),
                     ),
                     SettingsAction(
-                      label: '自测',
+                      label: 'Tự kiểm tra',
                       icon: LucideIcons.activity,
                       compact: true,
                       muted: true,
@@ -357,7 +357,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                       children: [
                         _classicAddressRow(
                           context,
-                          label: _lanShare ? '本机' : '地址',
+                          label: _lanShare ? '本机' : 'Địa chỉ',
                           value: _base,
                         ),
                         Divider(height: 20, color: palette.line),
@@ -379,7 +379,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                                 ),
                                 const SizedBox(width: 8),
                                 Text(
-                                  '局域网共享',
+                                  'Chia sẻ LAN',
                                   style: TextStyle(
                                     color: palette.ink,
                                     fontSize: 15,
@@ -397,7 +397,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                                 else
                                   SettingsSwitch(
                                     value: _lanShare,
-                                    semanticLabel: '局域网共享',
+                                    semanticLabel: 'Chia sẻ LAN',
                                     // 确认框还开着时不能先显示「开」：只有真正
                                     // 开启成功才跟随 `_lanShare` 翻转。
                                     onChanged: _switching
@@ -411,7 +411,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                         if (_lanShare) ...[
                           if (_lanAddresses.isEmpty)
                             Text(
-                              '未检测到局域网地址，请确认已连接 WiFi。',
+                              'Không thấy địa chỉ LAN, hãy kiểm tra đã kết nối WiFi.',
                               style: TextStyle(
                                 fontSize: 12.5,
                                 color: palette.muted,
@@ -421,12 +421,12 @@ class _ApiServicePageState extends State<ApiServicePage> {
                             for (final ip in _lanAddresses)
                               _classicAddressRow(
                                 context,
-                                label: '局域网',
+                                label: 'Mạng LAN',
                                 value: 'http://$ip:$_listenPort',
                               ),
                           const SizedBox(height: 4),
                           Text(
-                            '无密码，同一网络下任何设备都能读取。公共 WiFi 建议关闭。',
+                            'Không mật khẩu, mọi thiết bị cùng mạng đều đọc được. Nên tắt ở WiFi công cộng.',
                             style: TextStyle(
                               fontSize: 12.5,
                               color: palette.ink,
@@ -445,7 +445,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
             KeyedSubtree(
               key: _anchor.keyFor('endpoints'),
               child: SettingsAction(
-                label: _showEndpoints ? '隐藏接口' : '查看可用接口',
+                label: _showEndpoints ? '隐藏接口' : 'Xem API khả dụng',
                 icon: _showEndpoints
                     ? LucideIcons.chevron_down
                     : LucideIcons.chevron_right,
@@ -475,7 +475,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                         ],
                         const SizedBox(height: 10),
                         Text(
-                          '路径拼在上面的地址后面；{ } 内是变量，需替换成实际 ID。',
+                          'Đường dẫn nối sau địa chỉ ở trên; biến nằm trong { }, cần thay bằng ID thực tế.',
                           style: TextStyle(
                             fontSize: 12.5,
                             color: palette.muted,
@@ -510,7 +510,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                           ),
                           const SizedBox(width: 10),
                           Text(
-                            '运行日志',
+                            'Nhật ký chạy',
                             style: TextStyle(color: palette.ink, fontSize: 15),
                           ),
                           const Spacer(),
@@ -566,7 +566,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                     const SizedBox(width: 10),
                     Expanded(
                       child: AppText(
-                        _devices == null ? _status : '$_status · $_devices 个设备',
+                        _devices == null ? _status : '$_status · $_devices thiết bị',
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                     ),
@@ -588,7 +588,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                               size: 16,
                             ),
                           const SizedBox(width: 6),
-                          const AppText('自测'),
+                          const AppText('Tự kiểm tra'),
                         ],
                       ),
                     ),
@@ -618,7 +618,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     _archiveAddressRow(
-                      label: _lanShare ? '本机' : '地址',
+                      label: _lanShare ? '本机' : 'Địa chỉ',
                       value: _base,
                     ),
                     const Divider(height: 22),
@@ -633,7 +633,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                         const SizedBox(width: 10),
                         const Expanded(
                           child: AppText(
-                            '局域网共享',
+                            'Chia sẻ LAN',
                             style: TextStyle(fontWeight: FontWeight.w600),
                           ),
                         ),
@@ -650,7 +650,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                             // 确认框还开着时不能先显示「开」：只有真正
                             // 开启成功才跟随 `_lanShare` 翻转。
                             optimistic: false,
-                            semanticLabel: '局域网共享',
+                            semanticLabel: 'Chia sẻ LAN',
                             onChanged: _switching ? null : _toggleLanShare,
                           ),
                       ],
@@ -659,18 +659,18 @@ class _ApiServicePageState extends State<ApiServicePage> {
                       const SizedBox(height: 10),
                       if (_lanAddresses.isEmpty)
                         const SettingsHint(
-                          '未检测到局域网地址，请确认已连接 WiFi。',
+                          'Không thấy địa chỉ LAN, hãy kiểm tra đã kết nối WiFi.',
                           fontSize: 12,
                         )
                       else
                         for (final ip in _lanAddresses)
                           _archiveAddressRow(
-                            label: '局域网',
+                            label: 'Mạng LAN',
                             value: 'http://$ip:$_listenPort',
                           ),
                       const SizedBox(height: 4),
                       const SettingsHint(
-                        '无密码，同一网络下任何设备都能读取。公共 WiFi 建议关闭。',
+                        'Không mật khẩu, mọi thiết bị cùng mạng đều đọc được. Nên tắt ở WiFi công cộng.',
                         fontSize: 12,
                       ),
                     ],
@@ -699,7 +699,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                         size: 15,
                       ),
                       const SizedBox(width: 6),
-                      AppText(_showEndpoints ? '隐藏接口' : '查看可用接口'),
+                      AppText(_showEndpoints ? '隐藏接口' : 'Xem API khả dụng'),
                     ],
                   ),
                 ),
@@ -720,7 +720,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                     ],
                     const SizedBox(height: 10),
                     const SettingsHint(
-                      '路径拼在上面的地址后面；{ } 内是变量，需替换成实际 ID。',
+                      'Đường dẫn nối sau địa chỉ ở trên; biến nằm trong { }, cần thay bằng ID thực tế.',
                       fontSize: 12,
                     ),
                   ],
@@ -739,7 +739,7 @@ class _ApiServicePageState extends State<ApiServicePage> {
                   ),
                   child: SettingsLinkRow(
                     icon: CupertinoIcons.doc_plaintext,
-                    title: '运行日志',
+                    title: 'Nhật ký chạy',
                     onTap: () => Navigator.push(
                       context,
                       MaterialPageRoute(builder: (_) => const LogViewerPage()),

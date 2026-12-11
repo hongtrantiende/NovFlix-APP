@@ -22,7 +22,7 @@ export 'home_stream_footer.dart';
 
 /// 「完整榜单」入口。
 class HomeBlockMore extends StatelessWidget {
-  const HomeBlockMore({super.key, required this.onTap, this.label = '完整榜单'});
+  const HomeBlockMore({super.key, required this.onTap, this.label = 'Bảng đầy đủ'});
 
   final VoidCallback onTap;
   final String label;

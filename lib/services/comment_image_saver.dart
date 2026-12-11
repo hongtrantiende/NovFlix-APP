@@ -102,15 +102,15 @@ class PlatformImageGallerySink implements ImageGallerySink {
       });
     } on PlatformException catch (error) {
       throw ImageSaveException(
-        error.message?.isNotEmpty == true ? error.message! : '保存图片失败',
+        error.message?.isNotEmpty == true ? error.message! : 'Lưu ảnh thất bại',
         cancelled: error.code == 'cancelled',
       );
     } on MissingPluginException {
-      throw const ImageSaveException('当前平台暂不支持保存图片');
+      throw const ImageSaveException('Nền tảng hiện tại chưa hỗ trợ lưu ảnh');
     }
     final path = result?['path'];
     if (path is! String || path.isEmpty) {
-      throw const ImageSaveException('系统未返回保存路径');
+      throw const ImageSaveException('Hệ thống không trả về đường dẫn lưu');
     }
     final uri = result?['uri'];
     return SavedImageResult(
@@ -318,7 +318,7 @@ class CommentImageSaver {
     } on Object catch (error, stack) {
       AppLog.w(
         'comment-image-save',
-        '读取图片缓存失败，改走下载回退',
+        'Đọc bộ nhớ đệm ảnh thất bại, chuyển sang tải trực tiếp',
         error: error,
         stack: stack,
       );
@@ -349,7 +349,7 @@ class CommentImageSaver {
       lastStack = stack;
       AppLog.w(
         'comment-image-save',
-        'PosterCache 获取原图失败，改用直连 HTTP 下载',
+        'PosterCache không lấy được ảnh gốc, chuyển sang tải HTTP trực tiếp',
         error: error,
         stack: stack,
       );
@@ -369,7 +369,7 @@ class CommentImageSaver {
       lastError = StateError('HTTP ${response.statusCode}');
       AppLog.w(
         'comment-image-save',
-        '直连 HTTP 下载原图返回状态码 ${response.statusCode}',
+        'Tải HTTP ảnh gốc trả về mã ${response.statusCode}',
       );
     } on TimeoutException {
       rethrow;
@@ -378,7 +378,7 @@ class CommentImageSaver {
       lastStack = stack;
       AppLog.w(
         'comment-image-save',
-        '直连 HTTP 下载原图失败',
+        'Tải HTTP ảnh gốc thất bại',
         error: error,
         stack: stack,
       );
@@ -402,29 +402,29 @@ class CommentImageSaver {
   Future<SavedImageResult> saveUrl(String url) async {
     final uri = Uri.tryParse(url);
     if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
-      throw const ImageSaveException('图片地址无效，无法保存');
+      throw const ImageSaveException('Địa chỉ ảnh không hợp lệ, không lưu được');
     }
 
     final Uint8List bytes;
     try {
       bytes = await _fetchRawBytes(uri, url);
     } on TimeoutException {
-      throw const ImageSaveException('下载图片超时，请稍后重试');
+      throw const ImageSaveException('Tải ảnh hết thời gian, thử lại sau');
     } on Object catch (error, stack) {
-      AppLog.w('comment-image-save', '获取评论图片字节失败', error: error, stack: stack);
-      throw const ImageSaveException('下载原图失败，请检查网络后重试');
+      AppLog.w('comment-image-save', 'Không lấy được byte ảnh bình luận', error: error, stack: stack);
+      throw const ImageSaveException('Tải ảnh gốc thất bại, hãy kiểm tra mạng rồi thử lại');
     }
 
     if (bytes.isEmpty) {
-      throw const ImageSaveException('图片内容为空，无法保存');
+      throw const ImageSaveException('Nội dung ảnh trống, không lưu được');
     }
     if (bytes.length > maxImageBytes) {
-      throw const ImageSaveException('图片体积过大，暂不支持保存');
+      throw const ImageSaveException('Ảnh quá lớn, tạm chưa hỗ trợ lưu');
     }
 
     final format = detectImageFormat(bytes, urlHint: url);
     if (format == null) {
-      throw const ImageSaveException('无法识别图片格式，保存失败');
+      throw const ImageSaveException('Không nhận diện được định dạng ảnh, lưu thất bại');
     }
 
     final fileName = buildCommentImageFileName(
@@ -439,13 +439,13 @@ class CommentImageSaver {
   static String feedbackMessage(SavedImageResult result) {
     if (isAndroidPlatform) {
       if (result.isPublic) {
-        return result.format.animated ? '已保存动图到系统相册' : '已保存到系统相册';
+        return result.format.animated ? '已保存动图到系统相册' : 'Đã lưu vào thư viện hệ thống';
       }
-      return '已保存到应用目录：${result.path}';
+      return 'Đã lưu vào thư mục ứng dụng: ${result.path}';
     }
     if (isIOSPlatform) {
-      return '已打开系统保存面板';
+      return 'Đã mở bảng lưu của hệ thống';
     }
-    return result.isPublic ? '已保存到 ${result.path}' : '已保存到应用目录：${result.path}';
+    return result.isPublic ? '已保存到 ${result.path}' : 'Đã lưu vào thư mục ứng dụng: ${result.path}';
   }
 }

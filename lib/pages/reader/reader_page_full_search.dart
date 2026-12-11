@@ -14,7 +14,7 @@ extension _ReaderPageFullSearch on _ReaderPageState {
       await _replacementStore.load();
     } catch (_) {
       if (mounted && generation == _readerNavigationGeneration) {
-        _showMessage('替换设置暂时无法读取，请重试');
+        _showMessage('Tạm không đọc được thiết lập thay thế, hãy thử lại');
       }
       return;
     }
@@ -97,7 +97,7 @@ extension _ReaderPageFullSearch on _ReaderPageState {
       await task;
     } catch (_) {
       if (mounted && generation == _readerNavigationGeneration) {
-        _showMessage('搜索结果暂时无法打开，请重试');
+        _showMessage('Tạm không mở được kết quả tìm kiếm, thử lại');
       }
     } finally {
       if (identical(_bookmarkNavigationTask, task)) {
@@ -112,7 +112,7 @@ extension _ReaderPageFullSearch on _ReaderPageState {
   ) async {
     final target = _chapters.indexWhere((c) => c.itemId == hit.chapterId);
     if (target < 0) {
-      _showMessage('目录中已找不到这条结果的章节');
+      _showMessage('Danh mục không còn chương của kết quả này');
       return;
     }
     // Ordinary next/previous navigation is independent of the bookmark queue.
@@ -128,7 +128,7 @@ extension _ReaderPageFullSearch on _ReaderPageState {
     }
     if (!mounted || generation != _readerNavigationGeneration) return;
     if (_chapter.itemId != hit.chapterId || _error != null) {
-      _showMessage(_error != null ? '目标章节加载失败，请重试' : '搜索结果暂时无法打开，请重试');
+      _showMessage(_error != null ? '目标章节加载失败，请重试' : 'Tạm không mở được kết quả tìm kiếm, thử lại');
       return;
     }
     // Wait for chapter restore before positioning the selected hit.
@@ -141,11 +141,11 @@ extension _ReaderPageFullSearch on _ReaderPageState {
     }
     final layout = _chapterLayout;
     if (layout == null || !_progressReady || _loading) {
-      _showMessage('正文尚未就绪，请稍后重新搜索');
+      _showMessage('Nội dung chưa sẵn sàng, hãy tìm lại sau');
       return;
     }
     if (!hit.matchesSource(_replacement?.source ?? _chapterContent)) {
-      _showMessage('正文已更新，请重新搜索');
+      _showMessage('Nội dung đã cập nhật, hãy tìm lại');
       return;
     }
     final anchor = layout.displayOffsetForSource(hit.sourceParagraphStart);
@@ -157,7 +157,7 @@ extension _ReaderPageFullSearch on _ReaderPageState {
         ? null
         : hit.displayRange(block.text, block.start);
     if (range == null) {
-      _showMessage('正文已更新，请重新搜索');
+      _showMessage('Nội dung đã cập nhật, hãy tìm lại');
       return;
     }
     await _landAtOffset(range.start, end: range.end);

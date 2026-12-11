@@ -233,11 +233,11 @@ class BossKeyService {
         backend: 'missing',
         registered: false,
         clearActiveShortcut: true,
-        errorMessage: '当前桌面环境未接入全局快捷键通道',
+        errorMessage: 'Môi trường máy tính hiện tại chưa có kênh phím tắt toàn cục',
       );
       return;
     } catch (error, stack) {
-      AppLog.w('boss-key', '查询老板键能力失败', error: error, stack: stack);
+      AppLog.w('boss-key', 'Không tra được khả năng phím ẩn nhanh', error: error, stack: stack);
     }
 
     if (BossKeyPreferences.instance.enabled.value && _recordingDepth == 0) {
@@ -253,7 +253,7 @@ class BossKeyService {
         final message = _describeError(error, shortcut);
         AppLog.w(
           'boss-key',
-          '启动时注册老板键失败: $message',
+          'Không đăng ký phím ẩn nhanh lúc khởi động: $message',
           error: error,
           stack: stack,
         );
@@ -272,7 +272,7 @@ class BossKeyService {
   /// session never leaves the switch enabled without a working recovery key.
   Future<BossKeyApplyResult> setEnabled(bool enabled) => _serialize(() async {
     if (!_platformSupported()) {
-      return const BossKeyApplyResult.failure('当前平台不支持老板键');
+      return const BossKeyApplyResult.failure('Nền tảng hiện tại không hỗ trợ phím ẩn nhanh');
     }
     if (!_initialized) {
       await _ensureInitializedInsideQueue();
@@ -284,7 +284,7 @@ class BossKeyService {
       try {
         await _bridge.unregister();
       } catch (error, stack) {
-        AppLog.w('boss-key', '注销老板键失败', error: error, stack: stack);
+        AppLog.w('boss-key', 'Không hủy đăng ký phím ẩn nhanh được', error: error, stack: stack);
       }
       final saved = await prefs.setEnabled(false);
       status.value = status.value.copyWith(
@@ -293,7 +293,7 @@ class BossKeyService {
         clearErrorMessage: true,
       );
       if (!saved) {
-        return const BossKeyApplyResult.failure('老板键已关闭，但未能保存设置');
+        return const BossKeyApplyResult.failure('Đã tắt phím ẩn nhanh nhưng không lưu được cài đặt');
       }
       return const BossKeyApplyResult.success();
     }
@@ -321,7 +321,7 @@ class BossKeyService {
       await _bridge.register(shortcut);
     } catch (error, stack) {
       final message = _describeError(error, shortcut);
-      AppLog.w('boss-key', '启用老板键失败: $message', error: error, stack: stack);
+      AppLog.w('boss-key', 'Bật phím ẩn nhanh thất bại: $message', error: error, stack: stack);
       final isUnsupported =
           error is PlatformException && error.code == 'UNSUPPORTED_DISPLAY';
       status.value = status.value.copyWith(
@@ -343,9 +343,9 @@ class BossKeyService {
       status.value = status.value.copyWith(
         registered: false,
         clearActiveShortcut: true,
-        errorMessage: '未能保存老板键开关状态',
+        errorMessage: 'Không lưu được trạng thái bật/tắt phím ẩn nhanh',
       );
-      return const BossKeyApplyResult.failure('未能保存老板键开关状态');
+      return const BossKeyApplyResult.failure('Không lưu được trạng thái bật/tắt phím ẩn nhanh');
     }
 
     status.value = status.value.copyWith(
@@ -389,7 +389,7 @@ class BossKeyService {
             final message = _describeError(error, shortcut);
             AppLog.w(
               'boss-key',
-              '更换老板键失败: $message',
+              'Đổi phím ẩn nhanh thất bại: $message',
               error: error,
               stack: stack,
             );
@@ -410,7 +410,7 @@ class BossKeyService {
               } catch (_) {}
             }
           }
-          return const BossKeyApplyResult.failure('未能保存新的快捷键设置');
+          return const BossKeyApplyResult.failure('Không lưu được cài đặt phím tắt mới');
         }
 
         if (enabled && _platformSupported()) {
@@ -432,7 +432,7 @@ class BossKeyService {
       try {
         await _bridge.unregister();
       } catch (error, stack) {
-        AppLog.w('boss-key', '录制前暂停老板键失败', error: error, stack: stack);
+        AppLog.w('boss-key', 'Không tạm dừng phím ẩn nhanh trước khi ghi tổ hợp', error: error, stack: stack);
       }
       status.value = status.value.copyWith(
         registered: false,
@@ -470,7 +470,7 @@ class BossKeyService {
       return const BossKeyApplyResult.success();
     } catch (error, stack) {
       final message = _describeError(error, shortcut);
-      AppLog.w('boss-key', '恢复老板键注册失败: $message', error: error, stack: stack);
+      AppLog.w('boss-key', 'Không khôi phục đăng ký phím ẩn nhanh: $message', error: error, stack: stack);
       status.value = status.value.copyWith(
         registered: false,
         clearActiveShortcut: true,
@@ -507,7 +507,7 @@ class BossKeyService {
         try {
           visible = await _windowControl.isVisible();
         } catch (error, stack) {
-          AppLog.w('boss-key', '检查窗口可见性失败', error: error, stack: stack);
+          AppLog.w('boss-key', 'Không kiểm tra được trạng thái hiển thị cửa sổ', error: error, stack: stack);
           visible = true;
         }
       }
@@ -529,7 +529,7 @@ class BossKeyService {
         status.value = status.value.copyWith(hidden: false);
       }
     } catch (error, stack) {
-      AppLog.w('boss-key', '老板键切换窗口状态失败', error: error, stack: stack);
+      AppLog.w('boss-key', 'Phím ẩn nhanh đổi trạng thái cửa sổ thất bại', error: error, stack: stack);
     } finally {
       _toggling = false;
     }
@@ -543,7 +543,7 @@ class BossKeyService {
       try {
         await _bridge.unregister();
       } catch (error, stack) {
-        AppLog.w('boss-key', '退出前注销老板键失败', error: error, stack: stack);
+        AppLog.w('boss-key', 'Không hủy đăng ký phím ẩn nhanh trước khi thoát', error: error, stack: stack);
       }
     }
     _initialized = false;
@@ -582,19 +582,19 @@ class BossKeyService {
       try {
         await override();
       } catch (error, stack) {
-        AppLog.w('boss-key', '老板键暂停播放回调失败', error: error, stack: stack);
+        AppLog.w('boss-key', 'Phím ẩn nhanh tạm dừng phát thất bại', error: error, stack: stack);
       }
       return;
     }
     try {
       await pauseAudioScope?.call();
     } catch (error, stack) {
-      AppLog.w('boss-key', '老板键暂停听书/朗读失败', error: error, stack: stack);
+      AppLog.w('boss-key', 'Phím ẩn nhanh tạm dừng nghe sách/đọc thất bại', error: error, stack: stack);
     }
     try {
       await NativePlayer.pauseOthers();
     } catch (error, stack) {
-      AppLog.w('boss-key', '老板键暂停视频/音频播放器失败', error: error, stack: stack);
+      AppLog.w('boss-key', 'Phím ẩn nhanh tạm dừng trình phát video/âm thanh thất bại', error: error, stack: stack);
     }
   }
 
@@ -602,25 +602,25 @@ class BossKeyService {
     final prefs = PlaybackHotkeyPreferences.instance;
     await prefs.load();
     return prefs.enabled.value && prefs.shortcut.value == shortcut
-        ? '快捷键 ${shortcut.formatLabel()} 已用于全局播放/暂停，请选择其他组合键'
+        ? 'Phím ${shortcut.formatLabel()} đang dùng cho phát/tạm dừng toàn cục, hãy chọn tổ hợp khác'
         : null;
   }
 
   String _unsupportedMessage(String backend) {
     if (backend == 'wayland') {
-      return '当前为 Wayland 会话，暂不支持隐藏后的全局老板键；请切换到 X11 会话或设置 GDK_BACKEND=x11';
+      return 'Đang là phiên Wayland, chưa hỗ trợ phím ẩn nhanh toàn cục khi ẩn cửa sổ; hãy chuyển sang X11 hoặc đặt GDK_BACKEND=x11';
     }
-    return '当前桌面会话不支持全局快捷键';
+    return 'Phiên máy tính hiện tại không hỗ trợ phím tắt toàn cục';
   }
 
   String _describeError(Object error, BossKeyShortcut shortcut) {
     if (error is MissingPluginException) {
-      return '当前桌面环境未接入全局快捷键通道';
+      return 'Môi trường máy tính hiện tại chưa có kênh phím tắt toàn cục';
     }
     if (error is PlatformException) {
       switch (error.code) {
         case 'HOTKEY_CONFLICT':
-          return '快捷键 ${shortcut.formatLabel()} 已被其他应用占用，请更换其他组合键';
+          return 'Phím ${shortcut.formatLabel()} đã ứng dụng khác chiếm, hãy chọn tổ hợp khác';
         case 'UNSUPPORTED_DISPLAY':
           return error.message?.isNotEmpty == true
               ? error.message!
@@ -628,14 +628,14 @@ class BossKeyService {
         case 'INVALID_ARGUMENT':
           return error.message?.isNotEmpty == true
               ? error.message!
-              : '当前键盘布局不支持 ${shortcut.formatLabel()}';
+              : 'Bố cục bàn phím hiện tại không hỗ trợ ${shortcut.formatLabel()}';
         default:
           return error.message?.isNotEmpty == true
               ? error.message!
-              : '注册全局快捷键 ${shortcut.formatLabel()} 失败';
+              : 'Không đăng ký được phím tắt toàn cục ${shortcut.formatLabel()}';
       }
     }
-    return '注册全局快捷键 ${shortcut.formatLabel()} 失败';
+    return 'Không đăng ký được phím tắt toàn cục ${shortcut.formatLabel()}';
   }
 
   @visibleForTesting

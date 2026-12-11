@@ -76,11 +76,11 @@ class LegadoThemeImporter {
     try {
       archive = ZipDecoder().decodeBytes(bytes, verify: true);
     } catch (_) {
-      throw const FormatException('主题压缩包已损坏或不是有效的 ZIP 文件');
+      throw const FormatException('Tệp nén chủ đề đã hỏng hoặc không phải ZIP hợp lệ');
     }
 
     if (archive.files.length > maxEntries) {
-      throw const FormatException('主题压缩包内文件数量超过安全上限（256 个）');
+      throw const FormatException('Số tệp trong nén chủ đề vượt giới hạn an toàn (256)');
     }
 
     final entries = <String, ArchiveFile>{};
@@ -92,23 +92,23 @@ class LegadoThemeImporter {
       if (normalized.isEmpty) continue;
       final lower = normalized.toLowerCase();
       if (!lowerNames.add(lower)) {
-        throw FormatException('主题压缩包包含重名路径：$normalized');
+        throw FormatException('Nén chủ đề có đường trùng tên: $normalized');
       }
       if (!file.isFile) continue;
 
       final declaredSize = file.size;
       if (declaredSize < 0 || declaredSize > maxEntryBytes) {
-        throw FormatException('主题压缩包内文件过大：$normalized');
+        throw FormatException('Tệp trong nén chủ đề quá lớn: $normalized');
       }
       final compressedSize = file.rawContent?.length ?? 0;
       if (declaredSize > _ratioCheckMinBytes &&
           compressedSize > 0 &&
           declaredSize / compressedSize > maxCompressionRatio) {
-        throw FormatException('主题压缩包压缩比异常，已拦截：$normalized');
+        throw FormatException('Tỷ lệ nén chủ đề bất thường, đã chặn: $normalized');
       }
       totalUncompressed += declaredSize;
       if (totalUncompressed > maxTotalBytes) {
-        throw const FormatException('主题压缩包解压后总大小超过 32 MB 上限');
+        throw const FormatException('Nén chủ đề giải nén vượt trần 32 MB');
       }
       entries[normalized] = file;
     }
@@ -124,11 +124,11 @@ class LegadoThemeImporter {
     ].where((e) => e != null).length;
     if (foundCount == 0) {
       throw const FormatException(
-        '主题压缩包缺少 manifest.json、application_theme.json 或 theme.json',
+        'Nén chủ đề thiếu manifest.json, application_theme.json hoặc theme.json',
       );
     }
     if (foundCount > 1) {
-      throw const FormatException('主题压缩包同时包含多种主题清单，无法确定格式');
+      throw const FormatException('Nén chủ đề chứa nhiều loại manifest, không xác định được định dạng');
     }
 
     if (manifestEntry != null) {
@@ -171,18 +171,18 @@ class LegadoThemeImporter {
     try {
       final decoded = jsonDecode(utf8.decode(data));
       if (decoded is! Map<String, dynamic>) {
-        throw const FormatException('主题清单根节点不是有效的 JSON 对象');
+        throw const FormatException('Nút gốc của manifest chủ đề không phải đối tượng JSON hợp lệ');
       }
       return decoded;
     } on FormatException catch (error) {
-      throw FormatException('主题清单 JSON 格式无效：${error.message}');
+      throw FormatException('JSON manifest chủ đề không hợp lệ: ${error.message}');
     }
   }
 
   static Uint8List _readEntryBytes(ArchiveFile file, {required int maxBytes}) {
     final content = file.content;
     if (content.length > maxBytes) {
-      throw FormatException('主题包内文件超过大小限制：${file.name}');
+      throw FormatException('Tệp trong gói chủ đề vượt giới hạn: ${file.name}');
     }
     return content;
   }
@@ -191,25 +191,25 @@ class LegadoThemeImporter {
     final trimmed = raw.trim();
     if (trimmed.isEmpty) {
       if (isDir) return '';
-      throw const FormatException('主题压缩包包含空路径条目');
+      throw const FormatException('Nén chủ đề chứa mục có đường dẫn trống');
     }
     if (trimmed.startsWith('/') ||
         trimmed.startsWith('\\') ||
         trimmed.contains(':')) {
-      throw FormatException('主题压缩包包含非法绝对路径：$raw');
+      throw FormatException('Nén chủ đề chứa đường dẫn tuyệt đối không hợp lệ: $raw');
     }
     final normalized = trimmed.replaceAll('\\', '/');
     final segments = normalized.split('/').where((s) => s.isNotEmpty).toList();
     if (segments.isEmpty) {
       if (isDir) return '';
-      throw FormatException('主题压缩包包含非法路径：$raw');
+      throw FormatException('Nén chủ đề chứa đường dẫn không hợp lệ: $raw');
     }
     for (final segment in segments) {
       if (segment == '.' || segment == '..') {
-        throw FormatException('主题压缩包包含非法路径穿越：$raw');
+        throw FormatException('Nén chủ đề chứa đường dẫn vượt thư mục: $raw');
       }
       if (segment.codeUnits.any((c) => c < 32)) {
-        throw FormatException('主题压缩包包含非法控制字符路径：$raw');
+        throw FormatException('Nén chủ đề chứa ký tự điều khiển trong đường dẫn: $raw');
       }
     }
     return segments.join('/');
@@ -261,11 +261,11 @@ class LegadoThemeImporter {
   ) {
     final formatVersion = root['formatVersion'];
     if (formatVersion != 1) {
-      throw FormatException('不支持的 manifest.json 版本：$formatVersion');
+      throw FormatException('Phiên bản manifest.json không được hỗ trợ: $formatVersion');
     }
     final config = root['config'];
     if (config is! Map<String, dynamic>) {
-      throw const FormatException('manifest.json 缺少有效的 config 对象');
+      throw const FormatException('manifest.json thiếu đối tượng config hợp lệ');
     }
     final resources = root['resources'] is Map
         ? (root['resources'] as Map).map(
@@ -275,7 +275,7 @@ class LegadoThemeImporter {
     final name =
         _nonEmptyString(root['name']) ??
         _nonEmptyString(config['themeName']) ??
-        'Legado 主题';
+        'Chủ đề Legado';
     return _mapMd3Config(
       name: name,
       sourceFormat: 'legado-ng-portable-v1',
@@ -303,7 +303,7 @@ class LegadoThemeImporter {
     final name =
         _nonEmptyString(root['name']) ??
         _nonEmptyString(config['themeName']) ??
-        'Legado 主题';
+        'Chủ đề Legado';
     return _mapMd3Config(
       name: name,
       sourceFormat: 'legado-md3-legacy-v1',
@@ -618,7 +618,7 @@ class LegadoThemeImporter {
     final name =
         _nonEmptyString(root['name']) ??
         _nonEmptyString(config['themeName']) ??
-        'Legado 主题';
+        'Chủ đề Legado';
 
     final defaultLight = ThemeColors.fromTheme(
       AppTheme.createTheme(Brightness.light, style: fallbackBaseStyle),
@@ -673,19 +673,19 @@ class LegadoThemeImporter {
     final ignored = <String>[];
     if (_nonEmptyString(config['bookInfoBackgroundImgPath']) != null ||
         _nonEmptyString(config['panelBackgroundImgPath']) != null) {
-      ignored.add('容器独立背景');
+      ignored.add('Nền riêng cho khung');
     }
     if (_parseDouble(config['cardBackgroundBlur']) != null ||
         config['cardShadow'] != null ||
         _nonEmptyString(config['panelBorderColor']) != null ||
         config['uiLayoutAlpha'] != null ||
         config['dialogAlpha'] != null) {
-      ignored.add('抽屉与毛玻璃参数');
+      ignored.add('Tham số ngăn kéo và kính mờ');
     }
     if (_nonEmptyString(config['uiFontPath']) != null ||
         _nonEmptyString(config['titleFontPath']) != null ||
         _hasFontEntry(entries)) {
-      ignored.add('自定义字体文件');
+      ignored.add('Tệp phông tùy chỉnh');
     }
 
     final unknownSummary = _extractUnknownSummary(config, _knownRimvoidKeys);
@@ -971,7 +971,7 @@ class LegadoThemeImporter {
               k.toLowerCase().contains('shader') ||
               k.toLowerCase().contains('script'),
         )) {
-      ignored.add('特效脚本与专有渲染器');
+      ignored.add('Script hiệu ứng và trình kết xuất riêng');
     }
     return ignored;
   }

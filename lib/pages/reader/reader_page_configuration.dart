@@ -47,7 +47,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
       images
           .putIfAbsent(scene.paragraphIndex, () => [])
           .add(
-            ChapterImage(url: Uri.file(scene.path).toString(), alt: 'AI 场景插图'),
+            ChapterImage(url: Uri.file(scene.path).toString(), alt: 'Ảnh minh họa ngữ cảnh AI'),
           );
     }
     return images;
@@ -89,7 +89,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
       (chapter) => chapter.itemId == scene.chapterId,
     );
     if (target < 0) {
-      _showMessage('目录中已找不到插图所在章节');
+      _showMessage('Danh mục không còn chương chứa ảnh minh họa');
       return;
     }
     final generation = ++_readerNavigationGeneration;
@@ -104,13 +104,13 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     if (_nativeEpub && !await _awaitEpubReady(scene.chapterId)) return;
     if (!mounted || generation != _readerNavigationGeneration) return;
     if (_chapter.itemId != scene.chapterId || _error != null) {
-      _showMessage(_error != null ? '目标章节加载失败：$_error' : '插图章节暂时无法打开，请重试');
+      _showMessage(_error != null ? '目标章节加载失败：$_error' : 'Tạm không mở được chương có ảnh minh họa, hãy thử lại');
       return;
     }
     if (ReaderAiFeaturesStore.instance
         .scenePreferences(widget.bookId)
         .hideSavedInText) {
-      _showMessage('已关闭正文插图显示，可在场景设置中开启');
+      _showMessage('Đã tắt hiển thị ảnh minh họa nội dung, có thể bật lại trong thiết lập ngữ cảnh');
       return;
     }
     final url = Uri.file(scene.path).toString();
@@ -118,7 +118,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
         .where((block) => block.illustration?.url == url)
         .firstOrNull;
     if (image == null || !_progressReady || _loading) {
-      _showMessage('插图位置暂时不可用，正文或图库可能已更新');
+      _showMessage('Vị trí ảnh minh họa tạm không khả dụng, nội dung hoặc thư viện ảnh có thể đã cập nhật');
       return;
     }
     await _landAtOffset(image.start);
@@ -170,7 +170,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     return Row(
       children: [
         Text(
-          '本章',
+          'Chương này',
           style: TextStyle(color: preset.paletteOf(context).mutedTextColor),
         ),
         Expanded(
@@ -198,7 +198,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
       if (!mounted || _preferences.style.text('titleFont') != path) return;
       _setState(() => _titleFontFamily = family);
     } catch (e) {
-      if (mounted) _showMessage('标题字体读取失败：$e');
+      if (mounted) _showMessage('Đọc phông tiêu đề thất bại: $e');
     }
   }
 
@@ -211,7 +211,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     try {
       await ReaderHighlightRuleStore.instance.load();
     } catch (e) {
-      if (mounted) _showMessage('高亮规则读取失败：$e');
+      if (mounted) _showMessage('Đọc quy tắc tô sáng thất bại: $e');
     }
     if (!mounted) return fallback;
     ReaderHighlightRuleStore.instance.addListener(
@@ -239,7 +239,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     try {
       await ReaderAiFeaturesStore.instance.load();
     } catch (e) {
-      if (mounted) _showMessage('AI 扩展记录读取失败：$e');
+      if (mounted) _showMessage('Đọc bản ghi mở rộng AI thất bại: $e');
     }
     if (mounted) {
       ReaderAiFeaturesStore.instance.addListener(
@@ -275,7 +275,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     _setState(() => _menuSettings = settings);
     unawaited(
       settings.save().catchError((Object e) {
-        if (mounted) _showMessage('菜单设置保存失败：$e');
+        if (mounted) _showMessage('Lưu thiết lập menu thất bại: $e');
       }),
     );
     if (previous.integer('doubleHorizontalPage') !=
@@ -449,7 +449,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     if (current < 0) current = 0;
     final target = current + direction;
     if (target < 0 || target >= paragraphs.length) {
-      _showMessage(direction < 0 ? '已到本章首段' : '已到本章末段');
+      _showMessage(direction < 0 ? '已到本章首段' : 'Đã đến đoạn cuối của chương');
       return;
     }
     final block = paragraphs[target];
@@ -490,7 +490,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     final displayOffset = _selection?.start ?? _textOffset;
     final block = layout.blockAtOffset(displayOffset);
     if (block == null || !block.isProse || block.isTitle) {
-      _showMessage('请长按需要编辑的正文段落');
+      _showMessage('Hãy nhấn giữ đoạn nội dung cần sửa');
       return;
     }
     final chapterId = _chapter.itemId;
@@ -509,9 +509,9 @@ extension _ReaderPageConfiguration on _ReaderPageState {
     final paragraph = body[bodyIndex] as ChapterParagraph;
     final text = await showAiTextInputDialog(
       context,
-      title: '编辑正文段落',
+      title: 'Sửa đoạn nội dung',
       initial: paragraph.text,
-      hint: '仅保存到本机，不修改书源',
+      hint: 'Chỉ lưu trên máy, không đổi nguồn sách',
     );
     if (text == null ||
         text == paragraph.text ||
@@ -520,7 +520,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
       return;
     }
     if (!identical(original, _chapterContent)) {
-      _showMessage('正文已更新，请重新打开编辑');
+      _showMessage('Nội dung đã cập nhật, hãy mở lại để sửa');
       return;
     }
     final blocks = original.blocks.toList();
@@ -559,7 +559,7 @@ extension _ReaderPageConfiguration on _ReaderPageState {
       if (!mounted || _chapter.itemId != chapterId) return;
       await _load();
     } catch (e) {
-      if (mounted) _showMessage('正文保存失败：$e');
+      if (mounted) _showMessage('Lưu nội dung thất bại: $e');
     }
   }
 }

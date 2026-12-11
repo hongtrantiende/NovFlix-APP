@@ -104,7 +104,7 @@ class DetailArchiveIdentity extends StatelessWidget {
     );
     return Semantics(
       button: true,
-      label: '查看小说封面',
+      label: 'Xem ảnh bìa tiểu thuyết',
       child: GestureDetector(
         key: const Key('detail_cover_button'),
         // fqapp's viewer also shows the generated fallback artwork, so the
@@ -246,7 +246,7 @@ class DetailArchiveIdentity extends StatelessWidget {
     if (info == null) return null;
     final latest = lastChapterTitle?.trim() ?? '';
     if (info.creationStatus == 1 && latest.isNotEmpty) {
-      return '更新至 $latest';
+      return 'Đã cập nhật đến $latest';
     }
     return null;
   }
@@ -262,7 +262,7 @@ class DetailArchiveIdentity extends StatelessWidget {
     final eink = WenkuTheme.isEinkOf(context);
     final readLabel = readers.isEmpty
         ? ''
-        : (readers.endsWith('在读') ? readers : '$readers人在读');
+        : (readers.endsWith('在读') ? readers : '$readers người đang đọc');
     return Row(
       key: const Key('detail_rating_line'),
       mainAxisSize: MainAxisSize.min,
@@ -406,7 +406,7 @@ class _DetailArchiveSynopsisState extends State<DetailArchiveSynopsis> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            sectionHeader(context, '简介', ''),
+            sectionHeader(context, 'Giới thiệu', ''),
             const SizedBox(height: 14),
             AnimatedSize(
               duration: reduceMotion ? Duration.zero : WenkuMotion.enter,
@@ -435,7 +435,7 @@ class _DetailArchiveSynopsisState extends State<DetailArchiveSynopsis> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         AppText(
-                          _isExpanded ? '收起' : '展开全部',
+                          _isExpanded ? '收起' : 'Mở rộng tất cả',
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -586,7 +586,7 @@ class DetailArchiveContentsHeading extends StatelessWidget {
           children: [
             Expanded(
               child: ArchiveSection(
-                title: '目录',
+                title: 'Mục lục',
                 code: '02 / CONTENTS',
                 subtitle: countLabel,
               ),
@@ -596,7 +596,7 @@ class DetailArchiveContentsHeading extends StatelessWidget {
                 key: const Key('detail_directory_button'),
                 compact: true,
                 onPressed: onOpenSheet,
-                child: const AppText('全部'),
+                child: const AppText('Tất cả'),
               ),
             const SizedBox(width: 4),
             GlassTextButton(
@@ -604,7 +604,7 @@ class DetailArchiveContentsHeading extends StatelessWidget {
               compact: true,
               selected: reversed,
               onPressed: orderSaving ? null : onToggleOrder,
-              child: AppText(reversed ? '倒序' : '正序'),
+              child: AppText(reversed ? '倒序' : 'Theo thứ tự'),
             ),
           ],
         ),
@@ -678,7 +678,7 @@ class DetailArchiveVolumeRow extends StatelessWidget {
                   ],
                 ),
               ),
-              if (cacheLabel == '已缓存') ...[
+              if ((cacheLabel == '已缓存' || cacheLabel == 'Đã tải')) ...[
                 const SizedBox(width: 12),
                 ArchiveIcon(
                   CupertinoIcons.check_mark,
@@ -764,7 +764,7 @@ class DetailArchiveChapterRow extends StatelessWidget {
                   if (current) ...[
                     const SizedBox(height: 4),
                     AppText(
-                      '上次阅读',
+                      'Lần đọc trước',
                       style: TextStyle(
                         fontSize: 12,
                         color: scheme.onSurfaceVariant,

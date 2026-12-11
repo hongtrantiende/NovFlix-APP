@@ -19,7 +19,7 @@ List<Chapter> _withPositionTitles(List<Chapter> episodes) {
           itemId: episode.itemId,
           title: episode.title.replaceFirst(
             _episodeTitleOrdinal,
-            '第${index + 1}集',
+            'Tập ${index + 1}',
           ),
           volumeName: episode.volumeName,
           version: episode.version,
@@ -60,7 +60,7 @@ Future<List<Chapter>> loadVideoCatalogue({
         Chapter(
           itemId: episodeId,
           title: title,
-          volumeName: '剧集',
+          volumeName: 'Số tập',
           hasKnownIndex: false,
         ),
     ];
@@ -69,7 +69,7 @@ Future<List<Chapter>> loadVideoCatalogue({
   if (loader == null && await videoNetworkIsOffline()) {
     final local = await fallback();
     if (local.isNotEmpty) return local;
-    throw const ApiException('当前离线，且没有可用的剧集目录');
+    throw const ApiException('Đang ngoại tuyến và không có danh sách tập khả dụng');
   }
   try {
     final volumes =

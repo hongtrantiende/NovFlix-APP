@@ -13,11 +13,11 @@
 library;
 
 enum DefaultListeningVoice {
-  automatic('自动'),
-  dialogueUpgraded('多角色对话升级版'),
-  dialogueClassic('多角色对话经典版'),
-  matureUpgraded('成熟大叔升级版'),
-  matureClassic('成熟大叔');
+  automatic('Tự động'),
+  dialogueUpgraded('Hội thoại đa nhân vật (nâng cao)'),
+  dialogueClassic('Hội thoại đa nhân vật (cổ điển)'),
+  matureUpgraded('Giọng chú trưởng thành (nâng cao)'),
+  matureClassic('Giọng chú trưởng thành');
 
   const DefaultListeningVoice(this.label);
   final String label;
@@ -139,12 +139,13 @@ class AudioToneSet {
       final title = tone.title.replaceAll(RegExp(r'[\s（）()]'), '');
       final upgraded = const {'升级', '升级版'}.contains(tone.badge.trim());
       if (tone.isMultiTone) {
-        if (title == '升级版' || (title == '多角色对话' && upgraded)) {
+        if (title == '升级版' ||
+          (title == '多角色对话' || title == 'Hội thoại đa nhân vật') && upgraded) {
           return '多角色对话升级版';
         }
         if (title == '经典版') return '多角色对话经典版';
       }
-      if (upgraded && const {'成熟大叔', '成熟大叔音'}.contains(title)) {
+      if (upgraded && const {'成熟大叔', '成熟大叔音', 'Giọng chú trưởng thành'}.contains(title)) {
         return '成熟大叔升级版';
       }
       return title;
@@ -204,10 +205,10 @@ RelatedWork? _relatedNovel(Map<String, dynamic> data) {
   if (id == null) return null;
   for (final entry in entries) {
     if (_string(entry['book_id']) == id) {
-      return RelatedWork._work(entry, kind: 'book', label: '原著小说');
+      return RelatedWork._work(entry, kind: 'book', label: 'Tiểu thuyết gốc');
     }
   }
-  return RelatedWork(kind: 'book', id: id, title: '', label: '原著小说');
+  return RelatedWork(kind: 'book', id: id, title: '', label: 'Tiểu thuyết gốc');
 }
 
 String? _decimalBookId(dynamic raw) {
@@ -346,14 +347,14 @@ class RelatedWork {
       final books = cell['book_data'];
       if (books is List) {
         for (final entry in books) {
-          final work = _work(entry, kind: 'book', label: '原著小说');
+          final work = _work(entry, kind: 'book', label: 'Tiểu thuyết gốc');
           if (work != null) works.add(work);
         }
       }
       final videos = cell['video_data'];
       if (videos is List) {
         for (final entry in videos) {
-          final work = _work(entry, kind: 'video', label: '改编短剧');
+          final work = _work(entry, kind: 'video', label: 'Phim ngắn chuyển thể');
           if (work != null) works.add(work);
         }
       }

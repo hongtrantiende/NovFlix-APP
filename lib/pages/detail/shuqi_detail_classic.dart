@@ -31,7 +31,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
           child: Center(
             child: IconButton(
               key: const Key('shuqi-detail-back'),
-              tooltip: '返回',
+              tooltip: 'Quay lại',
               onPressed: () => Navigator.maybePop(context),
               style: IconButton.styleFrom(
                 foregroundColor: palette.ink,
@@ -130,7 +130,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                   style: TextStyle(color: palette.muted, fontSize: 13),
                 ),
                 const SizedBox(height: 14),
-                FilledButton(onPressed: _load, child: const Text('重试')),
+                FilledButton(onPressed: _load, child: const Text('Thử lại')),
               ],
             ),
           ),
@@ -141,7 +141,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
     if (book == null) {
       return Center(
         child: Text(
-          '没有取到书籍数据',
+          'Không lấy được dữ liệu sách',
           style: TextStyle(color: palette.muted, fontSize: 13),
         ),
       );
@@ -210,9 +210,9 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
       if (book.wordCount.isNotEmpty)
         (value: book.wordCount, label: book.status.isEmpty ? '字数' : book.status)
       else if (book.status.isNotEmpty)
-        (value: book.status, label: '状态'),
-      if (book.kind.isNotEmpty) (value: book.kind, label: '分类'),
-      (value: '书旗', label: '来源'),
+        (value: book.status, label: 'Trạng thái'),
+      if (book.kind.isNotEmpty) (value: book.kind, label: 'Thể loại'),
+      (value: 'Shuqi', label: 'Nguồn'),
     ];
     final borderWidth = palette.eink ? 1.0 : 0.6;
     return Padding(
@@ -319,7 +319,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '简介',
+                    'Giới thiệu',
                     style: TextStyle(
                       color: palette.ink,
                       fontSize: 15,
@@ -372,7 +372,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                   child: Row(
                     children: [
                       Text(
-                        '目录',
+                        'Mục lục',
                         style: TextStyle(
                           color: palette.ink,
                           fontSize: 15,
@@ -383,7 +383,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                       const SizedBox(width: 8),
                       Flexible(
                         child: Text(
-                          toc == null ? '目录未加载' : '共 ${chapters.length} 章',
+                          toc == null ? '目录未加载' : 'Tổng ${chapters.length} chương',
                           key: const Key('shuqi-toc-count'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -397,7 +397,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                       if (toc != null && !toc.hasRealTitles) ...[
                         const SizedBox(width: 6),
                         Text(
-                          '（章名为占位）',
+                          '(tên chương là tạm thời)',
                           style: TextStyle(
                             color: palette.muted,
                             fontSize: 11.5,
@@ -406,7 +406,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                       ],
                       const Spacer(),
                       Text(
-                        '书旗',
+                        'Shuqi',
                         style: TextStyle(color: palette.muted, fontSize: 12),
                       ),
                     ],
@@ -449,7 +449,7 @@ extension _ShuqiDetailClassic on _ShuqiDetailPageState {
                   palette,
                   minimumSize: const Size(110, 40),
                 ),
-                child: const Text('重试'),
+                child: const Text('Thử lại'),
               ),
             ],
           ),

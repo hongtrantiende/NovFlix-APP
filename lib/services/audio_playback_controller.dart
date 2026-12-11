@@ -31,7 +31,7 @@ class _AudioPlaybackController extends ChangeNotifier
   static bool isSupportedRate(double rate) =>
       rate.isFinite && rate >= minRate && rate <= maxRate;
 
-  static const _defaultVoice = AudioVoice(id: '0', label: '默认音色');
+  static const _defaultVoice = AudioVoice(id: '0', label: 'Giọng mặc định');
 
   late String _bookId;
   late String _title;
@@ -510,7 +510,7 @@ class _AudioPlaybackController extends ChangeNotifier
             null;
         if (_closed || generation != _settingsGeneration) return;
         if (savedToneDownloaded) {
-          byId[savedTone] = AudioVoice(id: savedTone, label: '已保存音色');
+          byId[savedTone] = AudioVoice(id: savedTone, label: 'Giọng đã lưu');
         }
       }
       if (!savedToneDownloaded) {
@@ -1376,7 +1376,7 @@ class _AudioPlaybackController extends ChangeNotifier
         if (loader != null &&
             fixedToneId != null &&
             (bookId != request.bookId || tone != fixedToneId)) {
-          throw StateError('该章节未缓存');
+          throw StateError('Chương này chưa được lưu');
         }
         final source = await (loader == null
             ? _fetchSource(bookId, itemId, tone)
@@ -1385,7 +1385,7 @@ class _AudioPlaybackController extends ChangeNotifier
                 toneId: tone,
               ).timeout(const Duration(seconds: 30)));
         if (tone != '0' && source.toneId != tone) {
-          throw StateError('声音源返回了不同音色');
+          throw StateError('Nguồn âm thanh trả về giọng khác');
         }
         return source;
       } on ApiException catch (error) {
@@ -1921,7 +1921,7 @@ class _AudioPlaybackController extends ChangeNotifier
       _error =
           audioPlayErrorMessage(error, switchedTone: _toneSwitchedForChapter) ??
           // 官方 `f4` = 「播放出错，请稍后重试」。
-          '播放出错，请稍后重试';
+          'Lỗi khi phát, thử lại sau';
     });
     _publishMoreState();
   }
@@ -2249,7 +2249,7 @@ class _AudioPlaybackController extends ChangeNotifier
   Future<List<Chapter>> _defaultDirectory(String bookId) async {
     final volumes = await ApiClient.instance.directoryChapters(
       bookId,
-      tab: '听书',
+      tab: 'Nghe sách',
     );
     return [for (final volume in volumes) ...volume];
   }

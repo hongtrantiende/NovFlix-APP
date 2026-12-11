@@ -106,12 +106,12 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     if (!mounted) return null;
     if (result?.needsBudgetConfirmation == true) {
       if (!showBudgetPrompt) {
-        _showMessage('预算已达上限，打开 AI 校对面板可确认本次请求');
+        _showMessage('Đã đạt ngân sách, mở bảng hiệu đính AI để xác nhận yêu cầu này');
         return result;
       }
       final confirmed = await showAiBudgetDialog(
         context,
-        result?.budgetMessage ?? '本次请求将超出预算',
+        result?.budgetMessage ?? 'Yêu cầu này sẽ vượt ngân sách',
       );
       if (!mounted || !confirmed) return null;
       return controller.requestChapter(
@@ -152,7 +152,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
   Future<void> _showAiPanel() async {
     final view = _currentAiView;
     if (view == null) {
-      _showMessage('本章还在加载，稍后再打开 AI 校对');
+      _showMessage('Chương này đang tải, hãy mở hiệu đính AI sau');
       return;
     }
     await showAiReaderSheet(
@@ -176,9 +176,9 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             duration: const Duration(days: 1),
-            content: const Text('正在临时预览被拦截的 AI 修改'),
+            content: const Text('Đang xem tạm chỗ sửa AI bị chặn'),
             action: SnackBarAction(
-              label: '退出预览',
+              label: 'Thoát xem tạm',
               onPressed: () {
                 _aiPreviewSourceStart = null;
                 _aiPreviewSourceEnd = null;
@@ -254,7 +254,8 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     final liveStatus = controller.statusFor(widget.bookId, _chapter.itemId);
     final view = _currentAiView;
     final needsStatusRefresh =
-        (liveStatus.running && view?.status != '校对中') ||
+        (liveStatus.running &&
+            (view?.status != '校对中' && view?.status != 'Đang hiệu đính')) ||
         (liveStatus.error != null && view?.lastError != liveStatus.error);
     final known = controller.knownDisplayRevision(
       widget.bookId,
@@ -334,7 +335,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
       _narrationRange = null;
     });
     if (result.error != null) {
-      _showMessage('本章替换失败，已显示原文：${result.error}');
+      _showMessage('Thay thế chương thất bại, đang hiển thị bản gốc: ${result.error}');
     }
     _aiDeferredForListening = false;
     _scheduleJoinedAiRefresh();
@@ -414,7 +415,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
           loaded.text;
       final content = ChapterContent.fromCacheText(text);
       if (!_nativeEpub && content.withoutLeadingTitle(chapter.title).isEmpty) {
-        throw const ApiException('本章暂无可显示正文，可切换下一章或从目录选择其他章节');
+        throw const ApiException('Chương này chưa có nội dung hiển thị, hãy sang chương khác hoặc chọn trong mục lục');
       }
       final replacement = await _replaceContent(content, chapter.title);
       if (!mounted || generation != _loadGeneration) return;
@@ -463,7 +464,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
         unawaited(EinkRefreshService.instance.requestRefresh());
       }
       if (replacement.error != null) {
-        _showMessage('本章替换失败，已显示原文：${replacement.error}');
+        _showMessage('Thay thế chương này thất bại, đã hiện văn gốc: ${replacement.error}');
       }
       unawaited(_prefetchAround(_index));
       unawaited(_loadIdeas(chapter, generation));
@@ -616,7 +617,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
     if (loader == null) {
       if (widget.bookId.startsWith('shuqi:') ||
           ImportedBookStore.isLocalBookId(widget.bookId)) {
-        throw const ApiException('此来源的章节未缓存，请从书籍详情重新打开');
+        throw const ApiException('Chương của nguồn này chưa được cache, hãy mở lại từ chi tiết sách');
       }
       final request = _chapterRequestHandles.start(chapter.itemId);
       try {
@@ -634,7 +635,7 @@ extension _ReaderPageChapterLoading on _ReaderPageState {
           : ChapterContent.fromPlainText(text, illustrationsChecked: true);
     }
     if (content.withoutLeadingTitle(chapter.title).isEmpty) {
-      throw const ApiException('本章暂无可显示正文，可切换下一章或从目录选择其他章节');
+      throw const ApiException('Chương này chưa có nội dung hiển thị, hãy sang chương khác hoặc chọn trong mục lục');
     }
     return content.toCacheText();
   }

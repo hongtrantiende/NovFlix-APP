@@ -92,14 +92,14 @@ class AiBudgetService {
     if (!_store.isAvailable) {
       return const AiBudgetDecision(
         allowed: false,
-        reason: 'AI 数据存储不可用，已停止请求',
+        reason: 'Kho lưu dữ liệu AI không khả dụng, đã dừng yêu cầu',
         code: 'STORE_UNAVAILABLE',
         usageRatio: 1,
       );
     }
     final effective = _settings.resolve(bookId);
     if (!effective.enabled) {
-      return const AiBudgetDecision(allowed: false, reason: 'AI 阅读优化未开启');
+      return const AiBudgetDecision(allowed: false, reason: 'Chưa bật tối ưu đọc bằng AI');
     }
     final day = dayKey();
     final displayCurrency = effective.global.costCurrency;
@@ -144,7 +144,7 @@ class AiBudgetService {
       if (!_store.isAvailable) {
         return const AiBudgetDecision(
           allowed: false,
-          reason: 'AI 数据存储不可用，已停止请求',
+          reason: 'Kho lưu dữ liệu AI không khả dụng, đã dừng yêu cầu',
           code: 'STORE_UNAVAILABLE',
           usageRatio: 1,
         );
@@ -153,7 +153,7 @@ class AiBudgetService {
       if (requireEnabled && !effective.enabled) {
         return const AiBudgetDecision(
           allowed: false,
-          reason: 'AI 阅读优化未开启',
+          reason: 'Chưa bật tối ưu đọc bằng AI',
           code: 'DISABLED',
           usageRatio: 1,
         );
@@ -161,7 +161,7 @@ class AiBudgetService {
       if (_settings.device.deviceDisabled) {
         return const AiBudgetDecision(
           allowed: false,
-          reason: '本机已停用 AI 请求',
+          reason: 'Máy này đã tắt yêu cầu AI',
           code: 'DEVICE_DISABLED',
           usageRatio: 1,
         );
@@ -169,7 +169,7 @@ class AiBudgetService {
       if (requireConsent && !_settings.device.cloudConsent) {
         return const AiBudgetDecision(
           allowed: false,
-          reason: '还没有同意把章节正文发送给第三方',
+          reason: 'Bạn chưa đồng ý gửi nội dung chương cho bên thứ ba',
           code: 'CONSENT_REQUIRED',
           usageRatio: 1,
         );
@@ -240,7 +240,7 @@ class AiBudgetService {
         } catch (_) {}
         return const AiBudgetDecision(
           allowed: false,
-          reason: '预算写入失败，请重试',
+          reason: 'Ghi ngân sách thất bại, thử lại',
           code: 'BUDGET_WRITE_FAILED',
           usageRatio: 1,
         );
@@ -502,7 +502,7 @@ class AiBudgetService {
             startedAt: request.startedAt,
             finishedAt: now,
             errorCodes: const ['CRASH_RECOVERED'],
-            detail: '应用异常退出，用量按账本或未知值保守计入',
+            detail: 'Ứng dụng thoát bất thường, mức dùng được tính bảo toàn theo sổ ghi hoặc giá trị không rõ',
           ),
         );
       } catch (_) {
@@ -517,7 +517,7 @@ class AiBudgetService {
             state: AiRunState.interrupted,
             finishedAt: now,
             errorCodes: const ['CRASH_RECOVERED'],
-            detail: '应用异常退出，已恢复未结算请求',
+            detail: 'Ứng dụng thoát bất thường, đã khôi phục yêu cầu chưa quyết toán',
           ),
         );
       } catch (_) {}
@@ -598,24 +598,24 @@ class AiBudgetService {
   }) {
     final checks = <String>[];
     if (daily.tokenSum + incomingTokens >= effective.dailyTokenLimit) {
-      checks.add('今日 Token 已达上限');
+      checks.add('Token hôm nay đã đạt trần');
     }
     if (book.tokenSum + incomingTokens >= effective.bookTokenLimit) {
-      checks.add('本书今日 Token 已达上限');
+      checks.add('Token hôm nay của sách này đã đạt trần');
     }
     if (daily.totalRequestCount + 1 > effective.dailyRequestLimit) {
-      checks.add('今日请求次数已达上限');
+      checks.add('Số yêu cầu hôm nay đã đạt trần');
     }
     if (book.totalRequestCount + 1 > effective.bookRequestLimit) {
-      checks.add('本书今日请求次数已达上限');
+      checks.add('Số yêu cầu hôm nay của sách này đã đạt trần');
     }
     if (effective.dailyCostLimit != null &&
         daily.costFor(displayCurrency) / 1000000 >= effective.dailyCostLimit!) {
-      checks.add('今日费用已达上限');
+      checks.add('Chi phí hôm nay đã đạt trần');
     }
     if (effective.bookCostLimit != null &&
         book.costFor(displayCurrency) / 1000000 >= effective.bookCostLimit!) {
-      checks.add('本书今日费用已达上限');
+      checks.add('Chi phí hôm nay của sách này đã đạt trần');
     }
     if (checks.isEmpty) {
       final ratio = [
@@ -631,7 +631,7 @@ class AiBudgetService {
       return AiBudgetDecision(
         allowed: false,
         usageRatio: 1,
-        reason: '$message，自动预校对已暂停',
+        reason: '$message, đã tạm dừng tự hiệu đính trước',
       );
     }
     if (!confirmedOverBudget) {
@@ -639,7 +639,7 @@ class AiBudgetService {
         allowed: true,
         needsConfirmation: true,
         usageRatio: 1,
-        reason: '$message，本次请求将超出预算',
+        reason: '$message, yêu cầu này sẽ vượt ngân sách',
       );
     }
     return AiBudgetDecision(allowed: true, usageRatio: 1);

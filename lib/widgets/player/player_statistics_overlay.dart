@@ -217,10 +217,10 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
   String get _playerState {
     final player = widget.player;
     if (player == null || !player.isCreated) return _unsupported;
-    if (player.completed) return '已结束';
-    if (player.buffering) return '缓冲中';
-    if (player.playing || player.playWhenReady) return '播放中';
-    return '已暂停';
+    if (player.completed) return 'Đã kết thúc';
+    if (player.buffering) return 'Đang đệm';
+    if (player.playing || player.playWhenReady) return 'Đang phát';
+    return 'Đã tạm dừng';
   }
 
   String _safeEpisodeLabel(String raw) {
@@ -318,76 +318,76 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
         : _unsupported;
 
     return [
-      _StatLine('当前集', _safeEpisodeLabel(widget.episodeLabel), id: 'episode'),
-      _StatLine('播放状态', _playerState, id: 'state'),
-      _StatLine('画面显示区域', displaySize, id: 'display'),
-      _StatLine('视频分辨率', dimensions, id: 'resolution'),
+      _StatLine('Tập hiện tại', _safeEpisodeLabel(widget.episodeLabel), id: 'episode'),
+      _StatLine('Trạng thái phát', _playerState, id: 'state'),
+      _StatLine('Vùng hiển thị hình ảnh', displaySize, id: 'display'),
+      _StatLine('Độ phân giải video', dimensions, id: 'resolution'),
       _StatLine(
-        '帧率',
+        'Tốc độ khung hình',
         stats.frameRate == null
             ? _unsupported
             : '${_trimNumber(stats.frameRate!)} fps',
         id: 'frame_rate',
       ),
       _StatLine(
-        '视频编码',
+        'Mã hóa video',
         _safeTechnicalLabel(stats.videoCodec),
         id: 'video_codec',
       ),
       _StatLine(
-        '视频 MIME',
+        'MIME video',
         _safeTechnicalLabel(stats.videoMimeType),
         id: 'video_mime',
       ),
       _StatLine(
-        '音频编码',
+        'Mã hóa âm thanh',
         _safeTechnicalLabel(stats.audioCodec),
         id: 'audio_codec',
       ),
       _StatLine(
-        '音频 MIME',
+        'MIME âm thanh',
         _safeTechnicalLabel(stats.audioMimeType),
         id: 'audio_mime',
       ),
-      _StatLine('解码器', _safeTechnicalLabel(_decoderName), id: 'decoder'),
-      _StatLine('视频码率', _bitrate(stats.videoBitrate), id: 'video_bitrate'),
-      _StatLine('音频码率', _bitrate(stats.audioBitrate), id: 'audio_bitrate'),
-      _StatLine('播放位置', _duration(position), id: 'position'),
+      _StatLine('Bộ giải mã', _safeTechnicalLabel(_decoderName), id: 'decoder'),
+      _StatLine('Bitrate video', _bitrate(stats.videoBitrate), id: 'video_bitrate'),
+      _StatLine('Bitrate âm thanh', _bitrate(stats.audioBitrate), id: 'audio_bitrate'),
+      _StatLine('Vị trí phát', _duration(position), id: 'position'),
       _StatLine(
-        '总时长',
+        'Tổng thời lượng',
         widget.duration.inMilliseconds > 0
             ? _duration(widget.duration)
             : _unsupported,
         id: 'duration',
       ),
-      _StatLine('播放速度', '${_trimNumber(widget.playbackRate)}x', id: 'rate'),
+      _StatLine('Tốc độ phát', '${_trimNumber(widget.playbackRate)}x', id: 'rate'),
       _StatLine(
-        '缓冲时长',
+        'Thời lượng đã đệm',
         _bufferedDuration(stats.bufferedDurationMs),
         id: 'buffer',
       ),
-      _StatLine('估计带宽', _bitrate(stats.estimatedBandwidthBps), id: 'bandwidth'),
+      _StatLine('Băng thông ước tính', _bitrate(stats.estimatedBandwidthBps), id: 'bandwidth'),
       _StatLine(
-        '渲染帧数',
+        'Số khung đã render',
         stats.renderedFrames?.toString() ?? _unsupported,
         id: 'rendered',
       ),
       _StatLine(
-        '丢帧数',
+        'Số khung bị rơi',
         stats.droppedFrames?.toString() ?? _unsupported,
         id: 'dropped',
       ),
-      _StatLine('加载来源', _loadSource(sample?.source), id: 'source'),
-      _StatLine('加载结果', _loadOutcome(sample?.outcome), id: 'outcome'),
+      _StatLine('Nguồn tải', _loadSource(sample?.source), id: 'source'),
+      _StatLine('Kết quả tải', _loadOutcome(sample?.outcome), id: 'outcome'),
       _StatLine(
-        '本次首帧耗时',
+        'Thời gian khung đầu lần này',
         sample?.firstFrameMs == null
             ? _unsupported
             : '${sample!.firstFrameMs} ms',
         id: 'first_frame',
       ),
       _StatLine(
-        '本次取流耗时',
+        'Thời gian lấy luồng lần này',
         sample?.stagesMs['address'] == null
             ? _unsupported
             : '${sample!.stagesMs['address']} ms',
@@ -399,7 +399,7 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
   Future<void> _copyVisibleRows() async {
     final rows = _visibleRows;
     final text = [
-      '详细统计信息',
+      'Thống kê chi tiết',
       for (final row in rows) '${row.label}: ${row.value}',
     ].join('\n');
     try {
@@ -489,7 +489,7 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
         const SizedBox(width: 12),
         const Expanded(
           child: Text(
-            '详细统计信息',
+            'Thống kê chi tiết',
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(
@@ -501,7 +501,7 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
         ),
         IconButton(
           key: const ValueKey('player-statistics-copy'),
-          tooltip: _copied ? '已复制' : '复制',
+          tooltip: _copied ? '已复制' : 'Sao chép',
           onPressed: _copyVisibleRows,
           visualDensity: VisualDensity.compact,
           iconSize: 18,
@@ -510,7 +510,7 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
         ),
         IconButton(
           key: const ValueKey('player-statistics-close'),
-          tooltip: '关闭',
+          tooltip: 'Đóng',
           onPressed: widget.onClose,
           visualDensity: VisualDensity.compact,
           iconSize: 18,

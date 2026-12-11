@@ -64,7 +64,7 @@ const String kAiPromptPrioritySection = '''
 
 /// Heading of the editable behaviour prompt. Only the request assembles it; the
 /// stored prompt, candidates and history stay free of section headings.
-const String kAiBehaviorPromptSectionTitle = '【用户定义的行为提示词】';
+const String kAiBehaviorPromptSectionTitle = '[Câu lệnh hành vi do người dùng định nghĩa]';
 
 /// Field semantics of the program-owned edit contract. This is the single
 /// source of truth: the `json_object` protocol text and every `json_schema`

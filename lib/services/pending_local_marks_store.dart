@@ -139,7 +139,7 @@ class PendingLocalMarksStore {
 
   Future<Box<dynamic>?> _box({bool create = false}) async {
     if (!hiveReady) {
-      if (create) throw StateError('待绑定阅读标记存储尚未就绪');
+      if (create) throw StateError('Kho lưu nhãn đọc chờ liên kết chưa sẵn sàng');
       return null;
     }
     if (!create && _opening == null && !await _hive.boxExists(_boxName)) {
@@ -150,7 +150,7 @@ class PendingLocalMarksStore {
       if (box.isOpen) return box;
       _opening = null;
       final reopened = await (_opening = _hive.openBox<dynamic>(_boxName));
-      if (!reopened.isOpen) throw StateError('待绑定阅读标记存储已关闭');
+      if (!reopened.isOpen) throw StateError('Kho lưu nhãn đọc chờ liên kết đã tắt');
       return reopened;
     } catch (_) {
       _opening = null;
@@ -226,7 +226,7 @@ class PendingLocalMarksStore {
       (box) async => PendingLocalBookMarks.fromMap(box?.get(sourceBookId)),
     );
     if (pending == null) {
-      throw StateError('找不到该本地书的待绑定记录');
+      throw StateError('Không thấy bản ghi chờ liên kết của sách cục bộ này');
     }
     final validChapterIds = {
       for (final chapter in target.chapters) chapter.itemId,
@@ -304,7 +304,7 @@ class PendingLocalMarksStore {
     if (reboundBookmarks.isEmpty &&
         reboundParagraphs.isEmpty &&
         reboundSelections.isEmpty) {
-      throw StateError('目标本地书章节与待绑定标记不匹配，请确认选择了同一本书');
+      throw StateError('Chương của sách cục bộ đích không khớp với nhãn chờ liên kết, hãy chắc chắn đã chọn cùng một sách');
     }
 
     final bookmarks = bookmarkStore ?? ReaderBookmarkStore.instance;

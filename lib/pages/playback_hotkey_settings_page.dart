@@ -36,7 +36,7 @@ class _PlaybackHotkeySettingsPageState
       final result = await action();
       if (!result.ok && mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(result.errorMessage ?? '快捷键设置失败')),
+          SnackBar(content: Text(result.errorMessage ?? 'Đặt phím tắt thất bại')),
         );
       }
     } finally {
@@ -55,19 +55,19 @@ class _PlaybackHotkeySettingsPageState
         service.status,
       ]),
       builder: (context, _) => SettingsCategoryPage(
-        title: '全局播放快捷键',
+        title: 'Phím tắt phát toàn cục',
         code: 'SYSTEM / PLAYBACK HOTKEY',
         items: [
           SettingsItem(
             icon: CupertinoIcons.playpause,
-            title: '启用全局播放/暂停',
+            title: 'Bật phát/tạm dừng toàn cục',
             rowBuilder: (_) => SettingsToggleRow(
               key: const ValueKey('settings-playback-hotkey-toggle'),
               icon: CupertinoIcons.playpause,
-              title: '启用全局播放/暂停',
+              title: 'Bật phát/tạm dừng toàn cục',
               description: supportsSystemTts
-                  ? '在其他应用或窗口失焦时，切换最近播放的听书、系统朗读或视频；没有播放会话时不执行操作'
-                  : '在其他应用或窗口失焦时，切换最近播放的听书或视频；没有播放会话时不执行操作',
+                  ? 'Đổi phát/tạm dừng cho nghe sách, đọc hệ thống hoặc video gần nhất khi đang ở ứng dụng khác hoặc mất tiêu điểm; không có phiên phát thì không làm gì'
+                  : 'Đổi phát/tạm dừng cho nghe sách hoặc video gần nhất khi ở ứng dụng khác hoặc mất tiêu điểm; không có phiên phát thì không làm gì',
               value: prefs.enabled.value,
               optimistic: false,
               onChanged: _busy
@@ -77,8 +77,8 @@ class _PlaybackHotkeySettingsPageState
           ),
           SettingsItem(
             icon: CupertinoIcons.keyboard,
-            title: '自定义快捷键',
-            subtitle: '与老板键及其他应用冲突时会提示，并保留原快捷键',
+            title: 'Phím tắt tùy chỉnh',
+            subtitle: 'Sẽ báo khi trùng với phím ẩn nhanh hoặc ứng dụng khác, và giữ phím tắt cũ',
             trailing: Text(prefs.shortcut.value.formatLabel()),
             onTap: _busy
                 ? null
@@ -92,7 +92,7 @@ class _PlaybackHotkeySettingsPageState
           ),
           SettingsItem(
             icon: CupertinoIcons.arrow_counterclockwise,
-            title: '恢复默认快捷键',
+            title: 'Khôi phục phím tắt mặc định',
             subtitle: PlaybackHotkeyPreferences.defaultShortcut.formatLabel(),
             onTap: _busy
                 ? null
@@ -104,12 +104,12 @@ class _PlaybackHotkeySettingsPageState
           ),
           SettingsItem(
             icon: CupertinoIcons.info,
-            title: '使用说明',
+            title: 'Hướng dẫn sử dụng',
             rowBuilder: (_) => SettingsHint(
               service.status.value.errorMessage ??
                   (service.status.value.registered
-                      ? '全局监听已生效；修改快捷键立即生效，再次按下切换播放或暂停。'
-                      : '默认关闭。开启后快捷键在应用内外均可使用，关闭或退出应用会释放注册。'),
+                      ? 'Đang nghe toàn cục; đổi phím tắt có hiệu lực ngay, nhấn lại để chuyển phát hoặc tạm dừng.'
+                      : 'Mặc định tắt. Bật xong phím tắt dùng được cả trong lẫn ngoài ứng dụng; tắt hoặc thoát ứng dụng sẽ giải phóng đăng ký.'),
             ),
           ),
         ],

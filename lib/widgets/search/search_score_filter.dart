@@ -20,7 +20,7 @@ class SearchScoreFilter extends StatelessWidget {
   });
 
   static String labelFor(double value) =>
-      value == 0 ? '评分不限' : '${value.toStringAsFixed(0)} 分以上';
+      value == 0 ? '评分不限' : 'Từ ${value.toStringAsFixed(0)} điểm trở lên';
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +29,7 @@ class SearchScoreFilter extends StatelessWidget {
     final next = thresholds[(index + 1) % thresholds.length];
     return Semantics(
       container: true,
-      label: '评分筛选',
+      label: 'Lọc theo điểm',
       value: labelFor(value),
       hint: enabled ? '切换为${labelFor(next)}' : null,
       child: GlassTextButton(

@@ -38,7 +38,7 @@ class ClassicMinePrimaryTools extends StatelessWidget {
             Expanded(
               child: _PrimaryTool(
                 icon: LucideIcons.hard_drive_download,
-                label: '离线缓存',
+                label: 'Bộ nhớ ngoại tuyến',
                 onTap: () => _showCacheChoices(context),
               ),
             ),
@@ -46,7 +46,7 @@ class ClassicMinePrimaryTools extends StatelessWidget {
             Expanded(
               child: _PrimaryTool(
                 icon: LucideIcons.archive_restore,
-                label: '备份与导入',
+                label: 'Sao lưu & Nhập',
                 onTap: () => _push(context, const LibraryBackupPage()),
               ),
             ),
@@ -123,18 +123,18 @@ class ClassicMineEntries extends StatelessWidget {
           if (showTools) ...[
             ClassicMineEntryRow(
               icon: LucideIcons.hard_drive_download,
-              label: '离线缓存',
+              label: 'Bộ nhớ ngoại tuyến',
               onTap: () => _showCacheChoices(context),
             ),
             ClassicMineEntryRow(
               icon: LucideIcons.archive_restore,
-              label: '备份与导入',
+              label: 'Sao lưu & Nhập',
               onTap: () => _push(context, const LibraryBackupPage()),
             ),
           ],
           ClassicMineEntryRow(
             icon: LucideIcons.info,
-            label: '关于',
+            label: 'Giới thiệu ứng dụng',
             onTap: () => _push(context, const AboutPage()),
           ),
         ],
@@ -154,12 +154,12 @@ Future<void> _showCacheChoices(BuildContext context) async {
   }
   await showHomeSheet<void>(
     context: context,
-    title: '离线缓存',
+    title: 'Bộ nhớ ngoại tuyến',
     contentPadding: EdgeInsets.zero,
     children: [
       ClassicMineEntryRow(
         icon: LucideIcons.book_open,
-        label: '小说离线缓存',
+        label: 'Bộ nhớ ngoại tuyến truyện',
         onTap: () {
           Navigator.pop(context);
           _push(context, const CachedBooksPage());
@@ -167,7 +167,7 @@ Future<void> _showCacheChoices(BuildContext context) async {
       ),
       ClassicMineEntryRow(
         icon: LucideIcons.clapperboard,
-        label: '短剧离线缓存',
+        label: 'Bộ nhớ ngoại tuyến phim',
         onTap: () {
           Navigator.pop(context);
           _push(context, const CachedDramasPage());

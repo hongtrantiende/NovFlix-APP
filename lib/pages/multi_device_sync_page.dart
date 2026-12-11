@@ -91,7 +91,7 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
     } catch (error) {
       if (mounted) {
         setState(() => expanded = store.enabled);
-        notice(error is SyncFailure ? error.message : '设置未能保存，请重试');
+        notice(error is SyncFailure ? error.message : 'Không lưu được cài đặt, thử lại');
       }
     } finally {
       if (mounted) setState(() => updating = false);
@@ -102,7 +102,7 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
     final selected = await showDialog<String>(
       context: context,
       builder: (dialog) => SimpleDialog(
-        title: const Text('存储服务'),
+        title: const Text('Dịch vụ lưu trữ'),
         children: [
           RadioGroup<String>(
             groupValue: provider,
@@ -156,7 +156,7 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
 
   @override
   Widget build(BuildContext context) => SettingsScaffold(
-    title: '多端同步',
+    title: 'Đồng bộ đa thiết bị',
     body: ListenableBuilder(
       listenable: store,
       builder: (context, _) {
@@ -172,7 +172,7 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
                   padding: const EdgeInsets.all(16),
                   child: Text(message, textAlign: TextAlign.center),
                 ),
-                TextButton(onPressed: initialize, child: const Text('重试')),
+                TextButton(onPressed: initialize, child: const Text('Thử lại')),
               ],
             ),
           );
@@ -183,13 +183,13 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
             SettingsGroupCard(
               children: [
                 SettingsRow(
-                  title: '启用自动同步',
+                  title: 'Bật tự đồng bộ',
                   icon: LucideIcons.refresh_cw,
                   iconTile: true,
-                  subtitle: '自动同步范围仅含番茄收藏、阅读播放记录和已看剧集',
+                  subtitle: 'Phạm vi tự đồng bộ chỉ gồm yêu thích Fanqie, bản ghi đọc/phát và tập đã xem',
                   trailing: SettingsSwitch(
                     value: expanded || store.enabled,
-                    semanticLabel: '启用自动同步',
+                    semanticLabel: 'Bật tự đồng bộ',
                     onChanged: updating ? null : toggle,
                   ),
                 ),
@@ -197,7 +197,7 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
             ),
             if (showWebDavReview) ...[
               const SizedBox(height: 16),
-              const Text('请确认 HTTPS 地址和目录，然后切换到多端同步。'),
+              const Text('Hãy xác nhận địa chỉ và thư mục HTTPS rồi chuyển sang đồng bộ đa thiết bị.'),
             ],
             if (expanded ||
                 store.enabled ||
@@ -207,27 +207,27 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
               SettingsGroupCard(
                 children: [
                   SettingsRow(
-                    title: '存储服务',
+                    title: 'Dịch vụ lưu trữ',
                     icon: LucideIcons.cloud,
                     iconTile: true,
                     value: SyncProvider.byId(provider).available
                         ? SyncProvider.byId(provider).title
-                        : '请选择',
+                        : 'Hãy chọn',
                     onTap: chooseProvider,
                   ),
                   SettingsRow(
                     title: showWebDavReview
-                        ? '确认同步设置'
+                        ? 'Xác nhận cài đặt đồng bộ'
                         : currentEndpoint.isNotEmpty
-                        ? '修改同步设置'
-                        : '开始配置',
+                        ? 'Sửa cài đặt đồng bộ'
+                        : 'Bắt đầu cấu hình',
                     icon: LucideIcons.folder,
                     iconTile: true,
                     subtitle: currentEndpoint.isNotEmpty
                         ? (currentAllowsInsecureTls
-                              ? '$currentEndpoint\n已跳过 HTTPS 证书验证（仅限可信内网）'
+                              ? '$currentEndpoint\nĐã bỏ qua xác thực chứng chỉ HTTPS (chỉ dùng cho mạng nội bộ tin cậy)'
                               : currentEndpoint)
-                        : '登录、选择目录并保存',
+                        : 'Đăng nhập, chọn thư mục rồi lưu',
                     onTap: SyncProvider.byId(provider).available
                         ? setup
                         : chooseProvider,
@@ -239,7 +239,7 @@ class _MultiDeviceSyncPageState extends State<MultiDeviceSyncPage> {
                 SettingsGroupCard(
                   children: [
                     SettingsRow(
-                      title: store.busy ? '正在同步…' : '立即同步',
+                      title: store.busy ? '正在同步…' : 'Đồng bộ ngay',
                       icon: LucideIcons.refresh_cw,
                       iconTile: true,
                       subtitle: store.status,

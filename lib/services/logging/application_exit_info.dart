@@ -118,7 +118,7 @@ class _ExitRecord {
       final kb = values[key]! as int;
       return kb > 0
           ? '$kb KiB (${(kb / 1024).toStringAsFixed(1)} MiB)'
-          : '$kb KiB（系统未提供）';
+          : '$kb KiB (hệ thống không cung cấp)';
     }
 
     return LogEntry(
@@ -127,13 +127,13 @@ class _ExitRecord {
       tag: ApplicationExitDiagnostics.tag,
       message:
           '退出原因：${_reason(reason, values['status']! as int)}（reason=$reason）；'
-          '退出时间：${time.toIso8601String()}（timestamp=$timestamp）\n'
+          'Thời điểm thoát: ${time.toIso8601String()} (timestamp=$timestamp)\n'
           'PSS=${memory('pssKb')}；RSS=${memory('rssKb')}；'
-          '内存为系统退出前最近采样，非退出瞬间值\n'
-          '进程重要性：${_importance(importance)}（importance=$importance）；'
+          'Bộ nhớ là mẫu gần nhất trước khi hệ thống thoát, không phải giá trị tại thời điểm thoát\n'
+          'Tầm quan trọng tiến trình: ${_importance(importance)} (importance=$importance);'
           'status=${values['status']}；pid=${values['pid']}；'
-          '进程：${values['processName'] ?? '未知'}\n'
-          '系统说明：${values['description'] ?? '无'}',
+          '进程：${values['processName'] ?? 'Không rõ'}\n'
+          '系统说明：${values['description'] ?? 'Không'}',
     );
   }
 

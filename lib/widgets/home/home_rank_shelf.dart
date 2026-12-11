@@ -600,7 +600,7 @@ class _HomeRankShelfState extends State<HomeRankShelf> {
                 return Center(
                   child: HomePressable(
                     onTap: () => _open(i),
-                    semanticLabel: '打开 ${book.title}',
+                    semanticLabel: 'Mở ${book.title}',
                     borderRadius: BorderRadius.circular(coverRadius),
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -740,7 +740,7 @@ String _readLabel(MediaItem book) {
   final raw = book.readCount.trim();
   if (raw.isEmpty) return '';
   final text = formatCounter(raw);
-  return text.endsWith('在读') ? text : '$text人在读';
+  return text.endsWith('在读') ? text : '$text người đang đọc';
 }
 
 /// 整个信息区都是打开入口；预留两行标题，换书时不推动下面的内容。
@@ -770,7 +770,7 @@ class _InfoRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: HomePressable(
         onTap: onOpen,
-        semanticLabel: '打开 ${book.title}',
+        semanticLabel: 'Mở ${book.title}',
         borderRadius: BorderRadius.circular(
           AppStyleTokens.of(context).panelRadius,
         ),
@@ -865,12 +865,12 @@ class _Pager extends StatelessWidget {
             _button(
               key: const Key('home_rank_previous'),
               icon: LucideIcons.chevron_left,
-              label: '上一本',
+              label: 'Sách trước',
               onTap: index > 0 ? onPrevious : null,
               palette: palette,
             ),
             Semantics(
-              label: '第 ${index + 1} 本，共 $count 本',
+              label: 'Thứ ${index + 1} / $count sách',
               excludeSemantics: true,
               child: HomeCode(
                 '${_pad(index + 1)} / ${_pad(count)}',
@@ -881,7 +881,7 @@ class _Pager extends StatelessWidget {
             _button(
               key: const Key('home_rank_next'),
               icon: LucideIcons.chevron_right,
-              label: '下一本',
+              label: 'Sách sau',
               onTap: index < count - 1 ? onNext : null,
               palette: palette,
             ),

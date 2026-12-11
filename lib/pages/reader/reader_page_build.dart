@@ -409,8 +409,8 @@ extension _ReaderPageBuild on _ReaderPageState {
                                     'reader-desktop-sidebar-toggle',
                                   ),
                                   tooltip: _preferences.desktopSidebarOpen
-                                      ? '收起目录 (Ctrl+B)'
-                                      : '展开目录 (Ctrl+B)',
+                                      ? 'Thu mục lục (Ctrl+B)'
+                                      : 'Mở mục lục (Ctrl+B)',
                                   visualDensity: VisualDensity.compact,
                                   constraints: const BoxConstraints.tightFor(
                                     width: 34,
@@ -431,7 +431,7 @@ extension _ReaderPageBuild on _ReaderPageState {
                                   key: const Key(
                                     'reader-desktop-mini-window-toggle',
                                   ),
-                                  tooltip: '迷你窗阅读 (Ctrl+M)',
+                                  tooltip: 'Đọc cửa sổ nhỏ (Ctrl+M)',
                                   visualDensity: VisualDensity.compact,
                                   constraints: const BoxConstraints.tightFor(
                                     width: 34,
@@ -450,8 +450,8 @@ extension _ReaderPageBuild on _ReaderPageState {
                                   'reader-desktop-fullscreen-toggle',
                                 ),
                                 tooltip: fullscreen
-                                    ? '退出全屏 (F11)'
-                                    : '全屏阅读 (F11)',
+                                    ? 'Thoát toàn màn hình (F11)'
+                                    : 'Đọc toàn màn hình (F11)',
                                 visualDensity: VisualDensity.compact,
                                 constraints: const BoxConstraints.tightFor(
                                   width: 34,
@@ -535,7 +535,7 @@ extension _ReaderPageBuild on _ReaderPageState {
                               inputFillColor: chromeColors.surface,
                               hoverColor: chromeColors.hoverBackground,
                               eink: chromeColors.isEink,
-                              collapseTooltip: '收起目录 (Ctrl+B)',
+                              collapseTooltip: 'Thu mục lục (Ctrl+B)',
                               onCollapse: () => _setDesktopSidebarOpen(false),
                               onSelected: (index) {
                                 FocusManager.instance.primaryFocus?.unfocus();
@@ -934,7 +934,7 @@ extension _ReaderPageBuild on _ReaderPageState {
                       child: GlassIconButton(
                         key: const ValueKey('reader-back-entry'),
                         icon: CupertinoIcons.back,
-                        label: '返回书籍',
+                        label: 'Về trang sách',
                         onPressed: () => Navigator.of(context).pop(),
                       ),
                     ),
@@ -960,7 +960,7 @@ extension _ReaderPageBuild on _ReaderPageState {
                       key: const ValueKey('reader-header-listen'),
                       icon: CupertinoIcons.headphones,
                       label: _supportsReaderListening
-                          ? '听书'
+                          ? 'Nghe sách'
                           : windowsSystemTtsUnavailableMessage,
                       onPressed:
                           !_supportsReaderListening ||
@@ -977,7 +977,7 @@ extension _ReaderPageBuild on _ReaderPageState {
                         builder: (anchor) => GlassIconButton(
                           key: const ValueKey('reader-header-more'),
                           icon: CupertinoIcons.ellipsis,
-                          label: '更多阅读操作',
+                          label: 'Thao tác đọc khác',
                           onPressed: () => unawaited(
                             _showReaderActions(anchor, includeBookmarks: true),
                           ),
@@ -1054,7 +1054,7 @@ extension _ReaderPageBuild on _ReaderPageState {
               GlassMenuItem(
                 key: ValueKey('${keyPrefix}reader-cache'),
                 icon: CupertinoIcons.tray_arrow_down,
-                label: '缓存',
+                label: 'Bộ nhớ tạm',
                 onPressed: () => Navigator.pop(menu, 'cache'),
               ),
             if (!_loading &&
@@ -1064,7 +1064,7 @@ extension _ReaderPageBuild on _ReaderPageState {
               GlassMenuItem(
                 key: ValueKey('${keyPrefix}reader-toolbar-chapter-comments'),
                 icon: CupertinoIcons.chat_bubble,
-                label: '本章评论',
+                label: 'Bình luận chương này',
                 order: 1,
                 onPressed: () => Navigator.pop(menu, 'comments'),
               ),
@@ -1073,7 +1073,7 @@ extension _ReaderPageBuild on _ReaderPageState {
               icon: inShelf(_shelfEntry)
                   ? CupertinoIcons.bookmark_fill
                   : CupertinoIcons.bookmark,
-              label: inShelf(_shelfEntry) ? '已在书架' : '加入书架',
+              label: inShelf(_shelfEntry) ? '已在书架' : 'Thêm vào giá sách',
               order: 2,
               onPressed: () => Navigator.pop(menu, 'shelf'),
             ),
@@ -1082,7 +1082,7 @@ extension _ReaderPageBuild on _ReaderPageState {
               GlassMenuItem(
                 key: ValueKey('${keyPrefix}reader-bookmarks-entry'),
                 icon: CupertinoIcons.bookmark,
-                label: '书签',
+                label: 'Đánh dấu',
                 order: 3,
                 onPressed: () => Navigator.pop(menu, 'bookmarks'),
               ),
@@ -1090,7 +1090,7 @@ extension _ReaderPageBuild on _ReaderPageState {
               GlassMenuItem(
                 key: ValueKey('${keyPrefix}reader-find-entry'),
                 icon: CupertinoIcons.search,
-                label: '本章查找',
+                label: 'Tìm trong chương',
                 order: 4,
                 onPressed: () => Navigator.pop(menu, 'find'),
               ),
@@ -1100,7 +1100,7 @@ extension _ReaderPageBuild on _ReaderPageState {
               GlassMenuItem(
                 key: ValueKey('${keyPrefix}reader-more-settings'),
                 icon: CupertinoIcons.textformat,
-                label: '阅读设置',
+                label: 'Cài đặt đọc',
                 order: 4,
                 onPressed: () => Navigator.pop(menu, 'settings'),
               ),
@@ -1108,7 +1108,7 @@ extension _ReaderPageBuild on _ReaderPageState {
               GlassMenuItem(
                 key: ValueKey('${keyPrefix}reader-more-hide'),
                 icon: CupertinoIcons.chevron_up,
-                label: '专注阅读 · 隐藏控件',
+                label: 'Đọc tập trung · ẩn điều khiển',
                 order: 5,
                 onPressed: () => Navigator.pop(menu, 'hide'),
               ),
@@ -1227,8 +1227,8 @@ extension _ReaderPageBuild on _ReaderPageState {
                             },
                       onAi: _showAiPanel,
                       aiLabel: _currentAiView?.hasCache == true
-                          ? 'AI 已校对'
-                          : 'AI 校对',
+                          ? 'AI đã hiệu đính'
+                          : 'AI hiệu đính',
                     ),
                   ),
                 ),
@@ -1278,7 +1278,7 @@ extension _ReaderPageBuild on _ReaderPageState {
                 menuSettings: _menuSettings,
                 onToolSelected: (tool) => unawaited(_selectReaderTool(tool)),
                 onAi: _showAiPanel,
-                aiLabel: _currentAiView?.hasCache == true ? 'AI 已校对' : 'AI 校对',
+                aiLabel: _currentAiView?.hasCache == true ? 'AI 已校对' : 'AI hiệu đính',
               ),
       ),
     ],
@@ -1291,7 +1291,7 @@ extension _ReaderPageBuild on _ReaderPageState {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(
-            _error ?? '加载失败',
+            _error ?? 'Tải thất bại',
             textAlign: TextAlign.center,
             style: TextStyle(
               color: textColor ?? Theme.of(context).colorScheme.error,
@@ -1300,7 +1300,7 @@ extension _ReaderPageBuild on _ReaderPageState {
           const SizedBox(height: 12),
           OutlinedButton(
             onPressed: () => _load(startAtEnd: _requestedStartAtEnd),
-            child: const Text('重试'),
+            child: const Text('Thử lại'),
           ),
           // 空版权页和暂不可用章节不应把整本书困在重试页。
           Wrap(
@@ -1308,10 +1308,10 @@ extension _ReaderPageBuild on _ReaderPageState {
             spacing: 12,
             children: [
               if (_index > 0)
-                TextButton(onPressed: _prev, child: const Text('上一章')),
-              TextButton(onPressed: _showDirectory, child: const Text('目录')),
+                TextButton(onPressed: _prev, child: const Text('Chương trước')),
+              TextButton(onPressed: _showDirectory, child: const Text('Mục lục')),
               if (_index < _chapters.length - 1)
-                TextButton(onPressed: _next, child: const Text('下一章')),
+                TextButton(onPressed: _next, child: const Text('Chương sau')),
             ],
           ),
         ],
@@ -1454,7 +1454,7 @@ class _ReaderMiniWindowBar extends StatelessWidget {
                       child: Padding(
                         padding: const EdgeInsets.only(left: 10, right: 6),
                         child: Text(
-                          title.trim().isNotEmpty ? title : '什锦铺',
+                          title.trim().isNotEmpty ? title : 'Thập Cẩm Phố',
                           key: const Key('reader-mini-window-title'),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
@@ -1473,7 +1473,7 @@ class _ReaderMiniWindowBar extends StatelessWidget {
                 valueListenable: DesktopPlatform.alwaysOnTop,
                 builder: (context, pinned, _) => _ReaderMiniBarButton(
                   key: const Key('reader-mini-pin'),
-                  tooltip: pinned ? '取消置顶' : '窗口置顶',
+                  tooltip: pinned ? '取消置顶' : 'Ghim cửa sổ',
                   icon: pinned ? LucideIcons.pin : LucideIcons.pin_off,
                   color: pinned ? accent : muted,
                   hoverBackground: hoverBackground,
@@ -1484,7 +1484,7 @@ class _ReaderMiniWindowBar extends StatelessWidget {
               ),
               _ReaderMiniBarButton(
                 key: const Key('reader-mini-restore'),
-                tooltip: '还原窗口 (Esc)',
+                tooltip: 'Khôi phục cửa sổ (Esc)',
                 icon: LucideIcons.maximize_2,
                 color: muted,
                 hoverBackground: hoverBackground,
@@ -1493,7 +1493,7 @@ class _ReaderMiniWindowBar extends StatelessWidget {
               ),
               _ReaderMiniBarButton(
                 key: const Key('reader-mini-minimize'),
-                tooltip: '最小化',
+                tooltip: 'Thu nhỏ',
                 icon: LucideIcons.minus,
                 color: muted,
                 hoverBackground: hoverBackground,
@@ -1503,7 +1503,7 @@ class _ReaderMiniWindowBar extends StatelessWidget {
               ),
               _ReaderMiniBarButton(
                 key: const Key('reader-mini-close'),
-                tooltip: '关闭',
+                tooltip: 'Đóng',
                 icon: LucideIcons.x,
                 color: muted,
                 hoverBackground: eink ? Colors.black : const Color(0xFFC42B1C),

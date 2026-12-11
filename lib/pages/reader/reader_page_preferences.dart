@@ -286,7 +286,7 @@ extension _ReaderPagePreferences on _ReaderPageState {
     } on ReaderFontLimitException {
       if (!mounted || generation != _fontGeneration) return;
       _setState(() => _fontFamily = null);
-      _showMessage('已导入字体过多，重启应用后可继续更换字体');
+      _showMessage('Đã nhập quá nhiều phông chữ, khởi động lại ứng dụng để đổi phông');
     } catch (_) {
       if (!mounted || generation != _fontGeneration) return;
       _setState(() {
@@ -294,7 +294,7 @@ extension _ReaderPagePreferences on _ReaderPageState {
         _preferences = _preferences.copyWith(fontPath: '', fontName: '');
         _preferencesDirty = true;
       });
-      _showMessage('字体无法读取，已使用系统字体');
+      _showMessage('Không đọc được phông, đã dùng phông hệ thống');
     }
   }
 
@@ -304,7 +304,7 @@ extension _ReaderPagePreferences on _ReaderPageState {
     try {
       await ReaderFonts.load(font.path);
     } on ReaderFontLimitException {
-      if (mounted) _showMessage('已导入字体过多，重启应用后可继续更换字体');
+      if (mounted) _showMessage('Đã nhập quá nhiều phông chữ, khởi động lại ứng dụng để đổi phông');
       return null;
     }
     return font;
@@ -343,7 +343,7 @@ extension _ReaderPagePreferences on _ReaderPageState {
       await ReaderStyleStore.instance.saveForBook(widget.bookId, snapshot);
     } catch (_) {
       _preferencesDirty = true;
-      if (mounted) _showMessage('设置保存失败，请重试');
+      if (mounted) _showMessage('Lưu cài đặt thất bại, thử lại');
     }
   }
 
@@ -437,7 +437,7 @@ extension _ReaderPagePreferences on _ReaderPageState {
       _device.setBrightness(followSystem: followSystem, brightness: value).then(
         (applied) {
           if (!applied && mounted && generation == _brightnessGeneration) {
-            _showMessage('暂时无法调整亮度，请重新进入阅读界面');
+            _showMessage('Tạm không chỉnh được độ sáng, hãy vào lại màn hình đọc');
           }
         },
       ),
@@ -520,7 +520,7 @@ extension _ReaderPagePreferences on _ReaderPageState {
       case ReaderTapZoneAction.syncProgress:
         unawaited(
           _persistProgress().then((_) {
-            if (mounted) _showMessage('阅读进度已保存');
+            if (mounted) _showMessage('Đã lưu tiến độ đọc');
           }),
         );
       case ReaderTapZoneAction.toggleNarration:
@@ -705,12 +705,12 @@ extension _ReaderPagePreferences on _ReaderPageState {
   void _toggleNightTheme() {
     // 全局墨水屏覆盖显示，点夜间不会有任何可见变化，先提示而非静默无响应。
     if (einkModeNotifier.value) {
-      _showMessage('全局墨水屏已开启，先在 设置 → 外观 换成其它主题');
+      _showMessage('Mực điện tử toàn cục đang bật, hãy đổi chủ đề khác trong Thiết lập → Diện mạo trước');
       return;
     }
     // OLED 同理：阅读背景被全局纯黑接管，点夜间看不出变化。
     if (oledActive()) {
-      _showMessage('全局 OLED 纯黑已开启，先在 设置 → 外观 关闭它再切换背景');
+      _showMessage('OLED đen thuần toàn cục đang bật, hãy tắt nó trong Thiết lập → Diện mạo rồi mới đổi nền');
       return;
     }
     final nextPreset = _preferences.themePreset == ReaderThemePreset.dark

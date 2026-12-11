@@ -111,7 +111,7 @@ Future<void> main() async {
       PlayerPreferences.disableAutomaticWindows().catchError(
         (Object error, StackTrace stack) => AppLog.w(
           'startup',
-          '清理自动小窗旧设置失败，功能仍强制关闭',
+          'Dọn cài đặt cửa sổ nhỏ cũ thất bại, tính năng vẫn buộc tắt',
           error: error,
           stack: stack,
         ),
@@ -121,7 +121,7 @@ Future<void> main() async {
     try {
       await _prepareRuntime();
     } catch (error, stack) {
-      AppLog.e('main', '启动装配失败，继续挂载界面', error: error, stack: stack);
+      AppLog.e('main', 'Lắp ráp khởi động thất bại, vẫn tiếp tục hiển thị giao diện', error: error, stack: stack);
     }
     // 首帧主题：本地数据还没读完就画骨架，会让「系统浅色 + 应用内强制深色 /
     // 墨水屏」的用户先闪一整屏浅色。外观偏好只有几个键，读它比整包本地数据
@@ -188,12 +188,12 @@ Future<void> _prepareRuntime() async {
             try {
               await BossKeyService.instance.shutdown();
             } catch (error, stack) {
-              AppLog.w('exit', '退出前注销老板键失败', error: error, stack: stack);
+              AppLog.w('exit', 'Không hủy đăng ký phím ẩn nhanh trước khi thoát', error: error, stack: stack);
             }
             try {
               await PlaybackHotkeyService.instance.shutdown();
             } catch (error, stack) {
-              AppLog.w('exit', '退出前注销全局播放快捷键失败', error: error, stack: stack);
+              AppLog.w('exit', 'Không hủy đăng ký phím tắt phát toàn cục trước khi thoát', error: error, stack: stack);
             }
             DramaDownloader.instance.pauseAll();
             AudioDownloader.instance.pauseAll();
@@ -202,12 +202,12 @@ Future<void> _prepareRuntime() async {
               if (isMediaDesktop) await NativePlayer.pauseOthers();
             } catch (error, stack) {
               // 退出路径继续往下走，但失败要留痕：否则「关闭后还有声音」无从查起。
-              AppLog.w('exit', '退出前暂停播放器失败', error: error, stack: stack);
+              AppLog.w('exit', 'Không tạm dừng trình phát trước khi thoát', error: error, stack: stack);
             }
             try {
               await BackendService.instance.stop();
             } catch (error, stack) {
-              AppLog.w('exit', '退出前停止后端失败', error: error, stack: stack);
+              AppLog.w('exit', 'Không dừng backend trước khi thoát', error: error, stack: stack);
             }
             await MultiDeviceSyncService.instance.shutdown();
           } finally {
@@ -235,7 +235,7 @@ Future<void> _loadLocalData() async {
     } catch (error, stack) {
       // 可选项失败时启动照常继续，但必须留下可检索的记录，否则一个永远
       // 打不开的可选 box 会以「某功能默默不生效」的形式表现出来。
-      AppLog.w('startup', '可选本地数据初始化失败，已跳过', error: error, stack: stack);
+      AppLog.w('startup', 'Khởi tạo dữ liệu cục bộ tùy chọn thất bại, đã bỏ qua', error: error, stack: stack);
     }
   }
 
@@ -349,7 +349,7 @@ Future<void> _loadLocalData() async {
   } catch (_) {
     // 监听连通性只为自动暂停下载；拿不到不构成启动失败，但值得留一条记录，
     // 否则「断网没自动暂停」会被当成下载器自己的 bug。
-    AppLog.w('startup', '连通性监听注册失败，自动暂停下载不可用');
+    AppLog.w('startup', 'Đăng ký theo dõi kết nối thất bại, tự tạm dừng tải không khả dụng');
   }
   // 海报缓存的字节预算清扫：超额时删最旧的图。失败不影响任何页面。
   unawaited(PosterCache.instance.enforceBudget());
@@ -542,7 +542,7 @@ class _FqAppState extends State<FqApp> {
                           ),
                         );
                       },
-                      title: '什锦铺',
+                      title: 'Thập Cẩm Phố',
                       debugShowCheckedModeBanner: false,
                       // OLED 纯黑只在深色下生效（浅色时 createTheme 直接忽略）。
                       theme: _theme(
@@ -679,7 +679,7 @@ class _AppBootstrapState extends State<AppBootstrap> {
       final failure = error is StartupFailure ? error : null;
       AppLog.e(
         'startup',
-        '本地数据初始化失败，阶段：${failure?.stage.label ?? '未知'}',
+        '本地数据初始化失败，阶段：${failure?.stage.label ?? 'Không rõ'}',
         error: failure?.cause ?? error,
         stack: stack,
       );
@@ -714,12 +714,12 @@ class _AppBootstrapState extends State<AppBootstrap> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('已复制诊断，请粘贴到问题反馈中')));
+      ).showSnackBar(const SnackBar(content: Text('Đã sao chép chẩn đoán, hãy dán vào phản hồi sự cố')));
     } on PlatformException {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('复制失败，请重试或长按下方日志复制')));
+      ).showSnackBar(const SnackBar(content: Text('Sao chép thất bại, thử lại hoặc nhấn giữ nhật ký bên dưới để sao chép')));
     }
   }
 
@@ -742,10 +742,10 @@ class _AppBootstrapState extends State<AppBootstrap> {
                       color: Theme.of(context).colorScheme.error,
                     ),
                     const SizedBox(height: 16),
-                    const Text('无法读取本地数据'),
+                    const Text('Không đọc được dữ liệu cục bộ'),
                     const SizedBox(height: 8),
                     Text(
-                      _failedStage?.hint ?? '本地数据初始化失败，请重试；若仍失败，请提供应用日志。',
+                      _failedStage?.hint ?? 'Khởi tạo dữ liệu cục bộ thất bại, hãy thử lại; nếu vẫn lỗi vui lòng gửi nhật ký ứng dụng.',
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
@@ -755,16 +755,16 @@ class _AppBootstrapState extends State<AppBootstrap> {
                       children: [
                         OutlinedButton(
                           onPressed: _retry,
-                          child: const Text('重试'),
+                          child: const Text('Thử lại'),
                         ),
                         TextButton(
                           onPressed: _copyDiagnostics,
-                          child: const Text('复制诊断'),
+                          child: const Text('Sao chép chẩn đoán'),
                         ),
                       ],
                     ),
                     const SizedBox(height: 16),
-                    const Text('诊断日志（可长按复制）'),
+                    const Text('Nhật ký chẩn đoán (nhấn giữ để sao chép)'),
                     const SizedBox(height: 8),
                     Container(
                       width: double.infinity,
@@ -803,7 +803,7 @@ class _AppBootstrapState extends State<AppBootstrap> {
           // 骨架是纯形状，读屏用户拿不到任何加载提示：旧实现有一句
           // 「正在读取本地数据…」，这里把它降级成无障碍标签——文案不再占屏，
           // 但状态仍然说得出。
-          label: '正在读取本地数据…',
+          label: 'Đang đọc dữ liệu cục bộ…',
           liveRegion: true,
           child: ExcludeSemantics(
             child: CustomScrollView(
@@ -1002,8 +1002,8 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
             ? const DramaPage()
             : const UnsupportedFeaturePage(
                 icon: LucideIcons.clapperboard,
-                title: '短剧暂不支持',
-                description: '当前平台没有内置视频播放器。搜书、书架和阅读可以正常使用。',
+                title: 'Phim ngắn chưa được hỗ trợ',
+                description: 'Nền tảng hiện tại không có trình phát video tích hợp. Tìm sách, giá sách và đọc vẫn dùng bình thường.',
               );
       case 2:
         // 空书架上的「去书城找书」切回首页 tab；收藏空态的「找短剧」
@@ -1130,16 +1130,16 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
     final goToTheme = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('界面UI已升级'),
-        content: const Text('新版默认使用档案界面。想继续使用经典界面，可以到「设置 → 主题」切换。'),
+        title: const Text('Giao diện người dùng đã nâng cấp'),
+        content: const Text('Bản mới dùng giao diện hồ sơ mặc định. Muốn dùng giao diện cổ điển, hãy chuyển ở Cài đặt → Chủ đề.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('知道了'),
+            child: const Text('Đã hiểu'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('去设置'),
+            child: const Text('Tới cài đặt'),
           ),
         ],
       ),
@@ -1156,7 +1156,7 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
       await NetworkProxyPreferences.instance.save(const NetworkProxyConfig());
       if (mounted) await _startBackend();
     } catch (_) {
-      if (mounted) setState(() => _backendError = '代理配置保存失败，请重试。');
+      if (mounted) setState(() => _backendError = 'Lưu cấu hình proxy thất bại, thử lại.');
     }
   }
 
@@ -1368,14 +1368,14 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
                   color: Theme.of(context).colorScheme.error,
                 ),
                 const SizedBox(height: 16),
-                const Text('启动失败'),
+                const Text('Khởi động thất bại'),
                 TextButton.icon(
                   onPressed: () => Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => const CachedBooksPage()),
                   ),
                   icon: const Icon(LucideIcons.download),
-                  label: const Text('离线阅读'),
+                  label: const Text('Đọc ngoại tuyến'),
                 ),
                 const SizedBox(height: 8),
                 Padding(
@@ -1389,7 +1389,7 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
                 const SizedBox(height: 12),
                 OutlinedButton(
                   onPressed: _startBackend,
-                  child: const Text('重试'),
+                  child: const Text('Thử lại'),
                 ),
                 TextButton.icon(
                   onPressed: () => Navigator.push(
@@ -1397,12 +1397,12 @@ class _RootShellState extends State<RootShell> with TickerProviderStateMixin {
                     MaterialPageRoute(builder: (_) => const ApiServicePage()),
                   ),
                   icon: const Icon(LucideIcons.settings),
-                  label: const Text('服务面板'),
+                  label: const Text('Bảng dịch vụ'),
                 ),
                 if (isWindowsDesktop || isLinuxDesktop)
                   TextButton(
                     onPressed: _resetProxyAndRetry,
-                    child: Text(isLinuxDesktop ? '重置代理为默认连接并重试' : '重置代理为直连并重试'),
+                    child: Text(isLinuxDesktop ? '重置代理为默认连接并重试' : 'Đặt lại proxy về trực tiếp và thử lại'),
                   ),
               ],
             ),

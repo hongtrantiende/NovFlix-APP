@@ -17,7 +17,7 @@ class AudioPlaybackScope extends StatefulWidget {
 
   static Future<void> startSystemTts(BuildContext context, SystemTtsBook book) {
     final owner = context.findAncestorStateOfType<_AudioPlaybackScopeState>();
-    if (owner == null) throw StateError('当前阅读入口不支持持续朗读');
+    if (owner == null) throw StateError('Lối đọc hiện tại không hỗ trợ đọc liên tục');
     return owner.startSystemTts(book);
   }
 
@@ -360,7 +360,7 @@ class _AudioPlaybackScopeState extends State<AudioPlaybackScope> {
           if (aliased) {
             if (mounted) {
               ScaffoldMessenger.maybeOf(context)?.showSnackBar(
-                const SnackBar(content: Text('当前声音无法定位这一段，请从听书页选择章节')),
+                const SnackBar(content: Text('Giọng hiện tại không định vị được đoạn này, hãy chọn chương từ trang Nghe sách')),
               );
             }
             return current;

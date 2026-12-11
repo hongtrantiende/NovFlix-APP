@@ -33,7 +33,7 @@ class ReaderControls extends StatelessWidget {
     required this.onFind,
     required this.onNight,
     this.onAi,
-    this.aiLabel = 'AI 校对',
+    this.aiLabel = 'AI hiệu đính',
     this.onSearch,
     this.onAutoTurn,
     this.onReplace,
@@ -216,7 +216,7 @@ class ReaderControls extends StatelessWidget {
                                       'reader-full-search-entry',
                                     ),
                                     icon: CupertinoIcons.search,
-                                    label: '搜索',
+                                    label: 'Tìm kiếm',
                                     onPressed: onSearch ?? onFind,
                                   ),
                                   _DockAction(
@@ -226,13 +226,13 @@ class ReaderControls extends StatelessWidget {
                                     icon: autoTurnActive
                                         ? CupertinoIcons.pause_circle
                                         : CupertinoIcons.play_circle,
-                                    label: '自动',
+                                    label: 'Tự động',
                                     onPressed: onAutoTurn,
                                   ),
                                   _DockAction(
                                     key: const ValueKey('reader-replace-entry'),
                                     icon: CupertinoIcons.arrow_2_squarepath,
-                                    label: '替换',
+                                    label: 'Thay thế',
                                     onPressed: onReplace,
                                   ),
                                   _DockAction(

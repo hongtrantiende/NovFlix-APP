@@ -24,7 +24,7 @@ class ReaderStyleColorRow extends StatelessWidget {
       title: Text(label),
       subtitle: Text(
         color == null
-            ? '跟随正文'
+            ? 'Theo nội dung'
             : '#${color.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()}',
       ),
       trailing: Container(
@@ -50,18 +50,18 @@ class ReaderStyleColorRow extends StatelessWidget {
               controller: controller,
               autofocus: true,
               decoration: const InputDecoration(
-                hintText: '#RRGGBB 或 #AARRGGBB',
+                hintText: '#RRGGBB hoặc #AARRGGBB',
               ),
             ),
             actions: [
               if (allowFollow)
                 TextButton(
                   onPressed: () => Navigator.pop(context, 0),
-                  child: const Text('跟随正文'),
+                  child: const Text('Theo nội dung'),
                 ),
               TextButton(
                 onPressed: () => Navigator.pop(context),
-                child: const Text('取消'),
+                child: const Text('Hủy'),
               ),
               TextButton(
                 onPressed: () {
@@ -69,7 +69,7 @@ class ReaderStyleColorRow extends StatelessWidget {
                     Navigator.pop(context, controller.text.trim());
                   }
                 },
-                child: const Text('确定'),
+                child: const Text('Xác nhận'),
               ),
             ],
           ),
@@ -109,9 +109,9 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
           spacing: 8,
           children: [
             for (final mode in const {
-              '': '日间',
-              'Night': '夜间',
-              'EInk': '墨水屏',
+              '': 'Ban ngày',
+              'Night': 'Ban đêm',
+              'EInk': 'Màn hình mực điện tử',
             }.entries)
               ChoiceChip(
                 label: Text(mode.value),
@@ -121,21 +121,21 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
           ],
         ),
         ReaderStyleColorRow(
-          label: '正文颜色',
+          label: 'Màu nội dung',
           raw:
               style.values['textColor$_suffix'] ??
               widget.value.effectiveTextColor.toARGB32(),
           onChanged: (color) => _update({'textColor$_suffix': color}),
         ),
         ReaderStyleColorRow(
-          label: '强调颜色',
+          label: 'Màu nhấn',
           raw:
               style.values['textAccentColor$_suffix'] ??
               widget.value.themePreset.accentColor.toARGB32(),
           onChanged: (color) => _update({'textAccentColor$_suffix': color}),
         ),
         ReaderStyleColorRow(
-          label: '背景颜色',
+          label: 'Màu nền',
           raw: style.integer('bgType$_suffix', -1) == 0
               ? style.values['bgStr$_suffix']
               : widget.value.themePreset.backgroundColor.toARGB32(),
@@ -147,11 +147,11 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
           }),
         ),
         ListTile(
-          title: const Text('背景图片'),
+          title: const Text('Ảnh nền'),
           subtitle: Text(
             style.integer('bgType$_suffix') > 0
                 ? style.text('bgStr$_suffix')
-                : '未选择',
+                : 'Chưa chọn',
           ),
           trailing: TextButton(
             onPressed: () => _update({
@@ -159,7 +159,7 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
               'bgStr$_suffix':
                   '#${widget.value.themePreset.backgroundColor.toARGB32().toRadixString(16)}',
             }),
-            child: const Text('移除'),
+            child: const Text('Gỡ'),
           ),
           onTap: widget.onPickImage == null
               ? null
@@ -171,7 +171,7 @@ class _ReaderStyleColorsState extends State<ReaderStyleColors> {
                 },
         ),
         ReaderNumericControl(
-          label: '背景图片不透明度',
+          label: 'Độ đặc của ảnh nền',
           value: style.number('bgAlpha', 100),
           min: 0,
           max: 100,

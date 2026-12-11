@@ -1,16 +1,16 @@
 import 'package:flutter/widgets.dart';
 
 enum PerformanceEffect {
-  glass('performanceGlass', '液态玻璃折射', '关闭后使用奶白色轻量底板'),
-  blur('performanceBlur', '背景模糊', '玻璃底板和封面背景的实时模糊'),
-  edgeBlur('performanceEdgeBlur', '滚动边缘模糊', '页面顶部、底部和阅读器边缘的渐变模糊'),
-  motion('performanceMotion', '过渡动效', '页面切换、菜单伸展和内容切入动效'),
+  glass('performanceGlass', 'Khúc xạ kính lỏng', 'Khi tắt sẽ dùng nền trắng sữa nhẹ'),
+  blur('performanceBlur', 'Làm mờ nền', 'Làm mờ thời gian thực cho nền kính và ảnh bìa'),
+  edgeBlur('performanceEdgeBlur', 'Làm mờ mép khi cuộn', 'Làm mờ chuyển sắc ở đầu, cuối trang và mép trình đọc'),
+  motion('performanceMotion', 'Hiệu ứng chuyển động', 'Hiệu ứng đổi trang, mở menu và nội dung xuất hiện'),
   animatedIcons(
     'performanceAnimatedIcons',
-    '动态图标',
-    '图标入场、点按与状态变化的局部动作，可独立于过渡动效开启',
+    'Biểu tượng động',
+    'Chuyển động khi biểu tượng xuất hiện, nhấn và đổi trạng thái; bật riêng không phụ thuộc hiệu ứng chuyển',
   ),
-  shelf3d('performanceShelf3d', '立体书架', '关闭后改为平面封面轮播，保留书架浏览设置');
+  shelf3d('performanceShelf3d', 'Giá sách 3D', 'Khi tắt sẽ đổi sang xoay ảnh bìa phẳng, vẫn giữ thiết lập xem giá sách');
 
   const PerformanceEffect(this.preferenceKey, this.label, this.description);
   final String preferenceKey, label, description;

@@ -50,7 +50,7 @@ class ComicImage {
   final Map<String, String> headers;
 }
 
-const defaultAudioVoices = [AudioVoice(id: '0', label: '默认音色')];
+const defaultAudioVoices = [AudioVoice(id: '0', label: 'Giọng mặc định')];
 
 /// Parses the official playinfo response (GET /reading/reader/audio/playinfo):
 /// a flat array of streams with top-level `main_url` plus a nested
@@ -66,7 +66,7 @@ AudioSource parsePlayinfoSource(
   String toneId = '0',
 }) {
   final streams = _checkedMediaObjects(payload).last['data'];
-  if (streams is! List) throw const FormatException('未获取到音频地址');
+  if (streams is! List) throw const FormatException('Không lấy được địa chỉ âm thanh');
   for (final stream in streams) {
     if (stream is! Map) continue;
     final streamItemId = stream['item_id'];
@@ -78,7 +78,7 @@ AudioSource parsePlayinfoSource(
         stream['success'] == false) {
       final message = stream['message'];
       throw FormatException(
-        message is String && message.isNotEmpty ? message : '音频资源暂不可用',
+        message is String && message.isNotEmpty ? message : 'Tài nguyên âm thanh tạm không khả dụng',
       );
     }
     final rawModel = stream['video_model'];
@@ -103,7 +103,7 @@ AudioSource parsePlayinfoSource(
     if (model['status'] != null && model['status'] != 10) {
       final message = model['message'];
       throw FormatException(
-        message is String && message.isNotEmpty ? message : '音频资源暂不可用',
+        message is String && message.isNotEmpty ? message : 'Tài nguyên âm thanh tạm không khả dụng',
       );
     }
     final selected = _playinfoStream(stream, model, baseUrl);
@@ -118,7 +118,7 @@ AudioSource parsePlayinfoSource(
       keyHex: selected.keyHex,
     );
   }
-  throw const FormatException('未获取到音频地址');
+  throw const FormatException('Không lấy được địa chỉ âm thanh');
 }
 
 Map<String, dynamic>? _playinfoModel(dynamic raw) {
@@ -194,7 +194,7 @@ AudioSource parseAudioSource(
       return AudioSource(itemId: itemId, url: url, toneId: toneId);
     }
   }
-  throw const FormatException('未获取到音频地址');
+  throw const FormatException('Không lấy được địa chỉ âm thanh');
 }
 
 AudioSource _parseAudioPlayback(
@@ -210,7 +210,7 @@ AudioSource _parseAudioPlayback(
       if (row is! Map || row['item_id']?.toString() != itemId) continue;
       final itemStatus = row['item_status'];
       if (itemStatus != null && itemStatus != 0) {
-        throw const FormatException('该章节暂时无法播放');
+        throw const FormatException('Chương này tạm không phát được');
       }
       final rawModel = row['video_model'];
       if (rawModel is! String || rawModel.trim().isEmpty) continue;
@@ -219,7 +219,7 @@ AudioSource _parseAudioPlayback(
       if (model['status'] != null && model['status'] != 10) {
         final message = model['message'];
         throw FormatException(
-          message is String && message.isNotEmpty ? message : '音频资源暂不可用',
+          message is String && message.isNotEmpty ? message : 'Tài nguyên âm thanh tạm không khả dụng',
         );
       }
       final streams = model['video_list'];
@@ -253,7 +253,7 @@ AudioSource _parseAudioPlayback(
       }
     }
   }
-  throw const FormatException('未获取到音频地址');
+  throw const FormatException('Không lấy được địa chỉ âm thanh');
 }
 
 /// Ordinary book detail exposes voice IDs as a CSV string, without names.
@@ -270,7 +270,7 @@ List<AudioVoice> parseAudioVoices(Map<String, dynamic> payload) {
   }
   return List.unmodifiable([
     for (final id in ids)
-      AudioVoice(id: id, label: id == '0' ? '默认音色' : '音色 $id'),
+      AudioVoice(id: id, label: id == '0' ? '默认音色' : 'Giọng $id'),
   ]);
 }
 
@@ -304,7 +304,7 @@ List<ComicImage> parseComicImages(
       if (pages.isNotEmpty) return List.unmodifiable(pages);
     }
   }
-  throw const FormatException('未获取到漫画图片');
+  throw const FormatException('Không lấy được ảnh truyện tranh');
 }
 
 /// A web `code=200` envelope can contain an upstream business error. Check
@@ -318,7 +318,7 @@ List<Map<dynamic, dynamic>> _checkedMediaObjects(Map<String, dynamic> payload) {
         current['success'] == false) {
       final message = current['message'] ?? current['error'];
       throw FormatException(
-        message is String && message.trim().isNotEmpty ? message : '媒体请求失败',
+        message is String && message.trim().isNotEmpty ? message : 'Yêu cầu phương tiện thất bại',
       );
     }
     objects.add(current);
@@ -326,7 +326,7 @@ List<Map<dynamic, dynamic>> _checkedMediaObjects(Map<String, dynamic> payload) {
     if (next is! Map) return objects;
     current = next;
   }
-  throw const FormatException('媒体响应嵌套过深');
+  throw const FormatException('Phản hồi phương tiện lồng quá sâu');
 }
 
 final _contentKeyPattern = RegExp(r'^[0-9a-f]{32}$');

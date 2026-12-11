@@ -62,7 +62,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
 
   Future<void> _persist(
     Future<void> Function() action, {
-    String message = '设置已更新，但未能保存',
+    String message = 'Thiết lập đã cập nhật nhưng không lưu được',
   }) async {
     try {
       await action();
@@ -87,7 +87,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
             target: target,
             mode: view.mode,
             onModeChanged: (mode) =>
-                _persist(() => view.setMode(mode), message: '布局已更新，但未能保存'),
+                _persist(() => view.setMode(mode), message: 'Đã cập nhật bố cục nhưng không lưu được'),
             density: view.state.density,
             onDensityChanged: (density) =>
                 _persist(() => view.setGridDensity(density)),
@@ -145,7 +145,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     if (!mounted || result == null || !store.isReady) return;
     await _persist(
       () => ShelfViewStore.instance.setCategoryOf(scope, result),
-      message: '分类已更新，但未能保存',
+      message: 'Phân loại đã cập nhật nhưng không lưu được',
     );
   }
 
@@ -202,11 +202,11 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       await ShelfStore.instance.add(book.toMediaItem());
       if (!mounted) return;
       _load();
-      _showSnack('已导入《${book.title}》');
+      _showSnack('Đã nhập «${book.title}»');
     } catch (e) {
       if (mounted) {
-        final message = e is FormatException ? e.message : '请重试';
-        _showSnack('导入失败：$message');
+        final message = e is FormatException ? e.message : 'Hãy thử lại';
+        _showSnack('Nhập thất bại: $message');
       }
     } finally {
       if (mounted) setState(() => _importingBook = false);
@@ -296,7 +296,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     final book = await store.book(item.id);
     if (!mounted) return;
     if (book == null || book.chapters.isEmpty) {
-      _showSnack('本地书籍文件不可用');
+      _showSnack('Tệp sách cục bộ không khả dụng');
       return;
     }
     final readerStore = widget.readerStore ?? LibraryStore.instance;
@@ -518,7 +518,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     if (keys.isEmpty) return;
     final store = ShelfGroupStore.instance;
     if (!store.isReady) {
-      _showSnack('分类暂不可用，请稍后再试');
+      _showSnack('Phân loại tạm không khả dụng, thử lại sau');
       return;
     }
     final groups = {for (final key in keys) store.groupOfKey(key)};
@@ -537,10 +537,10 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       if (_scope == scope && _editing && setEquals(_selected, keys)) {
         _exitEdit();
       }
-      _showSnack('已移至「${store.nameOf(category)}」');
+      _showSnack('Đã chuyển vào "${store.nameOf(category)}"');
     } catch (error, stack) {
-      AppLog.w('shelf', '移动分类失败', error: error, stack: stack);
-      _showSnack(error is FormatException ? error.message : '移动分类失败，请重试');
+      AppLog.w('shelf', 'Chuyển phân loại thất bại', error: error, stack: stack);
+      _showSnack(error is FormatException ? error.message : 'Chuyển phân loại thất bại, hãy thử lại');
     } finally {
       if (mounted) setState(() => _assigningCategory = false);
     }
@@ -597,7 +597,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
             localEntries.map((entry) => entry.contentKey),
           );
         } catch (error, stack) {
-          AppLog.w('shelf', '清理本地书分组失败', error: error, stack: stack);
+          AppLog.w('shelf', 'Dọn nhóm sách cục bộ thất bại', error: error, stack: stack);
         }
       }
       for (final entry in localEntries) {
@@ -607,7 +607,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       }
     } catch (_) {
       if (mounted) {
-        _showSnack('移出书架失败，请重试');
+        _showSnack('Xóa khỏi giá sách thất bại, hãy thử lại');
         // A failed write means the optimistic list was wrong: reload it.
         _load();
       }
@@ -617,7 +617,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text(
-          '已移出 ${selected.length} ${fromCollection ? '部' : '本'}，阅读记录会保留',
+          '已移出 ${selected.length} ${fromCollection ? '部' : 'cuốn'}，阅读记录会保留',
         ),
         duration: const Duration(seconds: 4),
         // 带 action 的 SnackBar 默认 persist，duration 不生效，撤销条会挂在根
@@ -625,7 +625,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
         persist: MediaQuery.accessibleNavigationOf(context),
         action: SnackBarAction(
           key: const Key('shelf-undo-button'),
-          label: '撤销',
+          label: 'Hoàn tác',
           onPressed: () => _undoRemove(records),
         ),
       ),
@@ -639,7 +639,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       await ShelfStore.instance.restoreAll(records);
     } catch (_) {
       if (mounted) {
-        _showSnack('撤销失败，请重新添加');
+        _showSnack('Hoàn tác thất bại, hãy thêm lại');
         // 恢复失败意味着乐观列表可能与磁盘不一致：回真。
         _load();
       }
@@ -659,9 +659,9 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     if (selected.isEmpty) return;
     final confirmed = await confirmArchiveAction(
       context,
-      title: '删除历史记录',
-      message: '确定删除选中的 ${selected.length} 条记录吗？此操作无法撤销。',
-      confirmLabel: '删除',
+      title: 'Xóa lịch sử',
+      message: 'Xóa ${selected.length} bản ghi đã chọn? Không thể hoàn tác.',
+      confirmLabel: 'Xóa',
       reduceMotion: _reduceMotion,
       destructive: true,
       confirmKey: const Key('history-delete-confirm'),
@@ -690,7 +690,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
       await LibraryStore.instance.removeHistoryEntries(targets);
     } catch (_) {
       if (mounted) {
-        _showSnack('删除失败，请重试');
+        _showSnack('Xóa thất bại, hãy thử lại');
         // Restore the optimistic rows even if the failed operation did not
         // emit a history notification.
         _historyChanged();
@@ -701,9 +701,9 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
   Future<void> _confirmClear() async {
     final confirmed = await confirmArchiveAction(
       context,
-      title: '清空历史',
-      message: '确定清空全部阅读历史吗？',
-      confirmLabel: '清空',
+      title: 'Xóa lịch sử',
+      message: 'Xóa toàn bộ lịch sử đọc?',
+      confirmLabel: 'Xóa hết',
       reduceMotion: _reduceMotion,
       destructive: false,
       confirmKey: const Key('clear-history-confirm'),
@@ -713,7 +713,7 @@ mixin _LibraryPageActions on _LibraryPageStateBase {
     try {
       await LibraryStore.instance.clearHistory();
     } catch (_) {
-      if (mounted) _showSnack('清空失败，请重试');
+      if (mounted) _showSnack('Xóa hết thất bại, thử lại');
     }
   }
 }

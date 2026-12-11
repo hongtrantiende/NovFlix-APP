@@ -54,7 +54,7 @@ class HomeStreamFooter extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 10),
                 child: Text(
-                  '已经到底了',
+                  'Đã hết danh sách',
                   style: TextStyle(
                     fontSize: 12,
                     height: 1.2,
@@ -77,7 +77,7 @@ class HomeStreamFooter extends StatelessWidget {
               constraints: const BoxConstraints(minHeight: 44),
               child: Center(
                 child: Text(
-                  '加载失败，点击重试',
+                  'Tải thất bại, chạm để thử lại',
                   style: TextStyle(fontSize: 12, height: 1.2, color: color),
                 ),
               ),
@@ -89,7 +89,7 @@ class HomeStreamFooter extends StatelessWidget {
           padding: EdgeInsets.only(top: 16, bottom: 24 + safeBottom),
           child: Center(
             child: Text(
-              '加载中...',
+              'Đang tải...',
               style: TextStyle(fontSize: 12, height: 1.2, color: color),
             ),
           ),

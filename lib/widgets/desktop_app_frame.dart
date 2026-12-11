@@ -15,10 +15,10 @@ class DesktopAppFrame extends StatefulWidget {
   final Widget child;
 
   static const _destinations = <({IconData icon, String label})>[
-    (icon: LucideIcons.house, label: '首页'),
-    (icon: LucideIcons.clapperboard, label: '短剧'),
-    (icon: LucideIcons.library_big, label: '书架'),
-    (icon: LucideIcons.circle_user_round, label: '我的'),
+    (icon: LucideIcons.house, label: 'Trang chủ'),
+    (icon: LucideIcons.clapperboard, label: 'Phim ngắn'),
+    (icon: LucideIcons.library_big, label: 'Giá sách'),
+    (icon: LucideIcons.circle_user_round, label: 'Của tôi'),
   ];
 
   @override
@@ -301,7 +301,7 @@ class _DesktopNavPane extends StatelessWidget {
                                       _FluentNavItem(
                                         key: const Key('desktop-settings'),
                                         icon: LucideIcons.settings,
-                                        label: '设置',
+                                        label: 'Cài đặt',
                                         selected: inSettings,
                                         expanded: visualExpanded,
                                         palette: palette,

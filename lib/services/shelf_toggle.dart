@@ -20,18 +20,18 @@ Future<void> toggleShelf(
   if (!ShelfStore.instance.isReady) {
     if (context.mounted) {
       if (onMessage != null) {
-        onMessage('本地书架暂不可用，请重试');
+        onMessage('Giá sách cục bộ tạm không khả dụng, thử lại');
       } else {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('本地书架暂不可用，请重试')));
+        ).showSnackBar(const SnackBar(content: Text('Giá sách cục bộ tạm không khả dụng, thử lại')));
       }
     }
     return;
   }
   final added = await ShelfStore.instance.toggle(item);
   if (!context.mounted) return;
-  final message = added ? '已加入书架' : '已移出书架';
+  final message = added ? '已加入书架' : 'Đã gỡ khỏi giá sách';
   if (onMessage != null) {
     onMessage(message);
     return;

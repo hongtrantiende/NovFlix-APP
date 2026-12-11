@@ -10,11 +10,11 @@ import '../models/shuqi_book.dart' show isShuqiItem;
 /// detail page's tab label and the search row's length caption, which are
 /// outside this change.
 const kindLabels = {
-  'book': '小说',
-  'video': '短剧',
-  'manju': '漫剧',
-  'manga': '漫画',
-  'audio': '听书',
+  'book': 'Tiểu thuyết',
+  'video': 'Phim ngắn',
+  'manju': 'Truyện động',
+  'manga': 'Truyện tranh',
+  'audio': 'Nghe sách',
 };
 
 /// Compact length caption for a search card: 「共93集」 for dramas/manju,
@@ -33,7 +33,7 @@ String mediaLengthLabel(MediaItem item) {
     case 'video':
     case 'manju':
       final episodes = int.tryParse(item.ep.trim());
-      if (episodes != null && episodes > 0) return '共$episodes集';
+      if (episodes != null && episodes > 0) return 'Tổng $episodes tập';
   }
   return '';
 }

@@ -151,7 +151,7 @@ class AiCoordinator {
         ok: false,
         runId: '',
         snapshot: snapshot,
-        error: '还没有选择可用的提供商和模型',
+        error: 'Chưa chọn nhà cung cấp và mô hình khả dụng',
         errorCodes: const ['PROVIDER_MISSING'],
       );
     }
@@ -162,7 +162,7 @@ class AiCoordinator {
         ok: false,
         runId: '',
         snapshot: snapshot,
-        error: '还没有填写 API Key',
+        error: 'Chưa nhập API Key',
         errorCodes: const ['MISSING_KEY'],
       );
     }
@@ -179,7 +179,7 @@ class AiCoordinator {
           ok: false,
           runId: '',
           snapshot: snapshot,
-          error: '当前端点/模型还没有通过 JSON Schema 能力测试，请先在提供商里测试连接',
+          error: 'Endpoint/mô hình này chưa vượt kiểm tra JSON Schema, hãy kiểm tra kết nối trong phần nhà cung cấp',
           errorCodes: const ['SCHEMA_UNVERIFIED'],
         );
       }
@@ -330,7 +330,7 @@ class AiCoordinator {
               attemptCount: requestCount,
               finishedAt: DateTime.now(),
               errorCodes: [blockedCode],
-              detail: reserved.reason ?? '预算已达上限',
+              detail: reserved.reason ?? 'Đã đạt trần ngân sách',
             ),
           );
           onState?.call(blockedState);
@@ -338,7 +338,7 @@ class AiCoordinator {
             ok: false,
             runId: runId,
             snapshot: snapshot,
-            error: reserved.reason ?? '预算已达上限',
+            error: reserved.reason ?? 'Đã đạt trần ngân sách',
             errorCodes: [blockedCode],
             needsBudgetConfirmation: reserved.needsConfirmation,
             budgetMessage: reserved.needsConfirmation ? reserved.reason : null,
@@ -453,7 +453,7 @@ class AiCoordinator {
                 attemptCount: requestCount,
                 finishedAt: DateTime.now(),
                 errorCodes: const ['REQUEST_ABORTED'],
-                detail: '用户停止了本次校对',
+                detail: 'Người dùng đã dừng lần hiệu đính này',
               ),
             );
             onState?.call(AiRunState.cancelled);
@@ -461,7 +461,7 @@ class AiCoordinator {
               ok: false,
               runId: runId,
               snapshot: snapshot,
-              error: '已停止本次校对',
+              error: 'Đã dừng hiệu đính lần này',
               errorCodes: const ['REQUEST_ABORTED'],
               requestCount: requestCount,
               rawResponse: lastRawResponse,
@@ -483,7 +483,7 @@ class AiCoordinator {
             requestProfile = provider.copyWith(
               reasoningEffort: AiReasoningEffort.off,
             );
-            onNotice?.call('本次思考用尽输出，已切换为关闭思考重试');
+            onNotice?.call('Lần này phần suy nghĩ chiếm hết đầu ra, đã thử lại với suy nghĩ tắt');
             debugPrint(
               '[AI] thinking exhausted output; retrying with thinking disabled',
             );
@@ -502,7 +502,7 @@ class AiCoordinator {
                   attemptCount: requestCount,
                   finishedAt: DateTime.now(),
                   errorCodes: const ['REQUEST_ABORTED'],
-                  detail: '用户停止或前台服务已结束',
+                  detail: 'Người dùng dừng hoặc dịch vụ nền đã kết thúc',
                 ),
               );
               onState?.call(AiRunState.cancelled);
@@ -510,7 +510,7 @@ class AiCoordinator {
                 ok: false,
                 runId: runId,
                 snapshot: snapshot,
-                error: '校对已停止',
+                error: 'Đã dừng hiệu đính',
                 errorCodes: const ['REQUEST_ABORTED'],
                 requestCount: requestCount,
                 rawResponse: lastRawResponse,
@@ -552,7 +552,7 @@ class AiCoordinator {
               attemptCount: requestCount,
               finishedAt: DateTime.now(),
               errorCodes: const ['RETRY_CONTEXT_EXCEEDED'],
-              detail: '模型响应过大',
+              detail: 'Phản hồi mô hình quá lớn',
             ),
           );
           onState?.call(AiRunState.failed);
@@ -560,7 +560,7 @@ class AiCoordinator {
             ok: false,
             runId: runId,
             snapshot: snapshot,
-            error: '模型响应过大，已停止纠错',
+            error: 'Phản hồi mô hình quá lớn, đã dừng sửa lỗi',
             errorCodes: const ['RETRY_CONTEXT_EXCEEDED'],
             requestCount: requestCount,
             rawResponse: lastRawResponse,
@@ -603,7 +603,7 @@ class AiCoordinator {
               ok: false,
               runId: runId,
               snapshot: snapshot,
-              error: '这次结果已被更新的刷新取代',
+              error: 'Kết quả này đã được bản làm mới mới hơn thay thế',
               errorCodes: const ['STALE_GENERATION'],
               requestCount: requestCount,
               rawResponse: lastRawResponse,
@@ -665,7 +665,7 @@ class AiCoordinator {
               ok: false,
               runId: runId,
               snapshot: snapshot,
-              error: '校对结果写入失败，已保留旧缓存',
+              error: 'Ghi kết quả hiệu đính thất bại, đã giữ bộ nhớ đệm cũ',
               errorCodes: const ['STORAGE_FAILED'],
               requestCount: requestCount,
               rawResponse: lastRawResponse,
@@ -707,7 +707,7 @@ class AiCoordinator {
               attemptCount: requestCount,
               finishedAt: DateTime.now(),
               errorCodes: codes,
-              detail: '内容纠错次数已用完',
+              detail: 'Đã dùng hết lượt sửa lỗi nội dung',
             ),
           );
           onState?.call(AiRunState.failed);
@@ -716,7 +716,7 @@ class AiCoordinator {
             runId: runId,
             snapshot: snapshot,
             validation: lastValidation,
-            error: '校对结果没有通过校验，已显示原文',
+            error: 'Kết quả hiệu đính không qua kiểm tra, đã hiển thị bản gốc',
             errorCodes: codes,
             requestCount: requestCount,
             rawResponse: lastRawResponse,
@@ -740,7 +740,7 @@ class AiCoordinator {
             runId: runId,
             snapshot: snapshot,
             validation: lastValidation,
-            error: '纠错上下文过长，已停止',
+            error: 'Ngữ cảnh hiệu đính quá dài, đã dừng',
             errorCodes: const ['RETRY_CONTEXT_EXCEEDED'],
             requestCount: requestCount,
             rawResponse: lastRawResponse,
@@ -786,25 +786,25 @@ class AiCoordinator {
     // Settings can change between retry attempts; always read the live view.
     final live = _settings.resolve(bookId);
     if (!live.enabled) {
-      return const _Gate('DISABLED', 'AI 阅读优化未开启');
+      return const _Gate('DISABLED', 'Chưa bật tối ưu đọc bằng AI');
     }
     if (_settings.device.deviceDisabled) {
-      return const _Gate('DEVICE_DISABLED', '本机已停用 AI 请求');
+      return const _Gate('DEVICE_DISABLED', 'Máy này đã tắt yêu cầu AI');
     }
     if (!_settings.device.cloudConsent) {
-      return const _Gate('CONSENT_REQUIRED', '还没有同意把章节正文发送给第三方');
+      return const _Gate('CONSENT_REQUIRED', 'Bạn chưa đồng ý gửi nội dung chương cho bên thứ ba');
     }
     final decision = await _budget.check(bookId: bookId, automatic: automatic);
     if (!decision.allowed) {
       return _Gate(
         decision.code ?? 'BUDGET_EXCEEDED',
-        decision.reason ?? '预算已达上限',
+        decision.reason ?? 'Đã đạt trần ngân sách',
       );
     }
     if (decision.needsConfirmation && !confirmedOverBudget) {
       return _Gate(
         'BUDGET_CONFIRM',
-        decision.reason ?? '本次请求将超出预算',
+        decision.reason ?? 'Yêu cầu này sẽ vượt ngân sách',
         needsBudgetConfirmation: true,
       );
     }

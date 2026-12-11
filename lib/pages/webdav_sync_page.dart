@@ -24,13 +24,13 @@ class WebDavSyncPage extends StatelessWidget {
                 : featurePadding(context),
             children: [
               const Text(
-                '旧版 WebDAV 直接同步已停用',
+                'Đồng bộ WebDAV trực tiếp kiểu cũ đã ngưng',
                 style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 12),
               const Text(
-                '旧流程会在每次同步时用云端记录覆盖本机，可能把较新的阅读进度恢复成旧进度。'
-                '升级后必须先预览本机与云端的合并结果，再保存并启用自动同步。',
+                'Quy trình cũ mỗi lần đồng bộ sẽ lấy bản ghi đám mây đè lên máy, có thể kéo tiến độ đọc mới về cũ.'
+                'Sau khi nâng cấp phải xem trước kết quả gộp giữa máy và đám mây, rồi mới lưu và bật tự đồng bộ.',
               ),
               const SizedBox(height: 20),
               FilledButton(
@@ -40,12 +40,12 @@ class WebDavSyncPage extends StatelessWidget {
                     builder: (_) => const MultiDeviceSyncPage(),
                   ),
                 ),
-                child: const Text('打开多端同步设置'),
+                child: const Text('Mở cài đặt đồng bộ đa thiết bị'),
               ),
               const SizedBox(height: 16),
               const Text(
-                '原有 WebDAV 地址和账号会预填到新设置。请重新连接、选择同步目录并预览；'
-                '只有预览内容未变化时才能保存启用。本迁移入口不会写入账号、云端或本机书架。',
+                'Địa chỉ WebDAV và tài khoản cũ sẽ được điền sẵn vào cài đặt mới. Hãy kết nối lại, chọn thư mục đồng bộ và xem trước;'
+                'chỉ lưu và bật khi nội dung xem trước không đổi.Cổng nâng cấp này không ghi vào tài khoản, đám mây hay giá sách.',
               ),
             ],
           ),
@@ -53,9 +53,9 @@ class WebDavSyncPage extends StatelessWidget {
       ),
     );
     return classic
-        ? SettingsScaffold(title: 'WebDAV 安全升级', body: body)
+        ? SettingsScaffold(title: 'Nâng cấp bảo mật WebDAV', body: body)
         : ArchiveFeaturePage(
-            title: 'WebDAV 安全升级',
+            title: 'Nâng cấp bảo mật WebDAV',
             code: 'SYNC / WEBDAV',
             child: body,
           );

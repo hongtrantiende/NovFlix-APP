@@ -96,9 +96,9 @@ bool _isVideoKind(String kind) => kind == 'video' || kind == 'manju';
 /// 「更多」菜单只保留 fqapp 有数据源的入口。版式已移进视图弹层
 /// （design §1.3 #10），菜单不再承载 switchGrid/switchDouble/switchList。
 enum _MenuAction {
-  importBook('导入图书', CupertinoIcons.arrow_down_doc),
-  cachedBooks('离线缓存', CupertinoIcons.tray_arrow_down),
-  clearHistory('清空历史', CupertinoIcons.trash);
+  importBook('Nhập sách', CupertinoIcons.arrow_down_doc),
+  cachedBooks('Bộ nhớ ngoại tuyến', CupertinoIcons.tray_arrow_down),
+  clearHistory('Xóa lịch sử', CupertinoIcons.trash);
 
   const _MenuAction(this.label, this.icon);
 
@@ -166,8 +166,8 @@ class LibraryPage extends StatefulWidget {
 /// library_shelf_views.dart）都 `on` 这个 mixin，从而共用同一份状态。
 mixin _LibraryPageStateBase on State<LibraryPage>, WidgetsBindingObserver {
   List<String> get _tabTitles => DramaFeaturePreferences.visible
-      ? const ['书架', '浏览历史', '收藏', '已缓存']
-      : const ['书架', '浏览历史', '已缓存'];
+      ? const ['Giá sách', 'Lịch sử xem', 'Yêu thích', 'Đã tải']
+      : const ['Giá sách', 'Lịch sử xem', 'Đã tải'];
 
   int get _cachedTabIndex => _tabTitles.length - 1;
   late final CachedLibrary _cachedLibrary =
@@ -187,9 +187,9 @@ mixin _LibraryPageStateBase on State<LibraryPage>, WidgetsBindingObserver {
     emptyBuilder: AppStyleTokens.of(context).isClassic
         ? (_) => _ClassicEmptyNotice(
             icon: LucideIcons.book_open,
-            title: '暂无已缓存内容',
-            message: '去书城发现故事，缓存后可离线阅读或收听',
-            actionLabel: '去书城找书',
+            title: 'Chưa có nội dung đã lưu',
+            message: 'Tìm truyện trong cửa hàng; lưu xong có thể đọc hoặc nghe ngoại tuyến',
+            actionLabel: 'Tìm sách trong cửa hàng',
             actionKey: const Key('cached-browse-button'),
             onAction: widget.onBrowse,
           )
@@ -523,7 +523,7 @@ mixin _LibraryPageStateBase on State<LibraryPage>, WidgetsBindingObserver {
       // Rebuild the rows: `cached` is folded into each entry at load time.
       _load();
     } catch (error, stack) {
-      AppLog.w('shelf', '离线缓存扫描失败', error: error, stack: stack);
+      AppLog.w('shelf', 'Quét bộ nhớ ngoại tuyến thất bại', error: error, stack: stack);
       if (mounted) setState(() => _cacheScanFailed = true);
     }
   }

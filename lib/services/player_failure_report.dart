@@ -73,8 +73,8 @@ class PlayerFailureReport {
     stageLabel,
     issue.name,
     if (httpStatusCode != null) 'HTTP $httpStatusCode',
-    if (errorCode != null) '播放器 $errorCode',
-    if (upstreamCode != null) '上游 $upstreamCode',
+    if (errorCode != null) 'Trình phát $errorCode',
+    if (upstreamCode != null) 'Nguồn $upstreamCode',
   ].join(' · ');
 
   Future<String> text() async {
@@ -95,23 +95,23 @@ class PlayerFailureReport {
       }
     }
     return [
-      '什锦铺播放诊断',
-      '应用版本：$version',
+      'Chẩn đoán phát — Thập Cẩm Phố',
+      'Phiên bản ứng dụng: $version',
       if (Platform.isAndroid)
-        '设备：${_safeText(environment['model'] as String? ?? '未获取')}',
+        '设备：${_safeText(environment['model'] as String? ?? 'Chưa lấy')}',
       '系统：${_safeText(environment['system'] as String? ?? '${Platform.operatingSystem} ${Platform.operatingSystemVersion}')}',
-      '失败时间：${time.toIso8601String()}',
-      '作品：$title',
-      '作品 ID：$bookId',
-      '集数：第 $episode 集',
-      '剧集 ID：$episodeId',
-      '播放尝试：$attempt',
-      '错误分类：${issue.name}',
-      '失败阶段：$stageLabel ($stage)',
-      if (httpStatusCode != null) 'HTTP 状态：$httpStatusCode',
-      if (errorCode != null) '播放器错误码：$errorCode',
-      if (upstreamCode != null) '上游错误码：$upstreamCode',
-      if (sample != null) '加载记录：${jsonEncode(sample!.toJson())}',
+      'Thời điểm lỗi: ${time.toIso8601String()}',
+      'Tác phẩm: $title',
+      'ID tác phẩm: $bookId',
+      'Tập số: $episode',
+      'ID tập: $episodeId',
+      'Lượt phát thử: $attempt',
+      'Nhóm lỗi: ${issue.name}',
+      'Giai đoạn lỗi: $stageLabel ($stage)',
+      if (httpStatusCode != null) 'Trạng thái HTTP: $httpStatusCode',
+      if (errorCode != null) 'Mã lỗi trình phát: $errorCode',
+      if (upstreamCode != null) 'Mã lỗi nguồn: $upstreamCode',
+      if (sample != null) 'Bản ghi tải: ${jsonEncode(sample!.toJson())}',
     ].join('\n');
   }
 

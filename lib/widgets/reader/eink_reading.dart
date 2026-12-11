@@ -6,7 +6,7 @@ import '../../services/reader_preferences.dart';
 ///
 /// 背景：墨水屏上任何动画帧都会留残影，所以墨水屏模式必须：
 /// - 翻页零动画（翻页方式强制“无”+ 滑动直翻，章节边界动画也随之跳过，
-///   因为 ReaderPagedView 在 turnStyle == none 时不播章节转场）；
+/// 因为 ReaderPagedView 在 turnStyle == none 时不播章节转场）；
 /// - 正文最低 500 字重（Flutter 没有开关亚像素抗锯齿的 API，加粗是唯一
 ///   能用的笔画加深手段；用户自选更高字重时保留）。
 ReaderPageTurnStyle einkEffectiveTurnStyle({

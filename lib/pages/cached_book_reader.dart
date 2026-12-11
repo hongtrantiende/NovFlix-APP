@@ -229,7 +229,7 @@ Future<bool> openCachedBook(
   final store = cache ?? ChapterCacheStore.instance;
   final shuqiId = shuqiBookIdFromReaderId(book.id);
   if (book.id.startsWith('shuqi:') && shuqiId == null) {
-    throw StateError('书旗缓存标识无效，请删除后重新缓存');
+    throw StateError('Định danh cache Shuqi không hợp lệ, hãy xóa rồi cache lại');
   }
   final historyStore = readerStore ?? LibraryStore.instance;
   final sourceItem = shuqiId == null
@@ -282,7 +282,7 @@ Future<bool> openCachedBook(
         // to the default Fanqie loader or silently become a network request.
         chapterLoader: shuqiId == null
             ? null
-            : (_) => Future<String>.error(StateError('此书旗章节未缓存，请联网后从书旗详情打开')),
+            : (_) => Future<String>.error(StateError('Chương Shuqi này chưa được lưu, hãy mở từ chi tiết sách Shuqi khi có mạng')),
       ),
     ),
   );

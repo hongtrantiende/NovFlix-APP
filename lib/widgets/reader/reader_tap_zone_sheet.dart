@@ -74,7 +74,7 @@ class _ReaderTapZoneEditorState extends State<_ReaderTapZoneEditor> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const ListTile(title: Text('选择动作'), enabled: false),
+              const ListTile(title: Text('Chọn thao tác'), enabled: false),
               for (final action in ReaderTapZoneAction.values)
                 ListTile(
                   title: Text(action.label),
@@ -119,7 +119,7 @@ class _ReaderTapZoneEditorState extends State<_ReaderTapZoneEditor> {
                   const SizedBox(width: 4),
                   Expanded(
                     child: Text(
-                      '点击区域设置',
+                      'Thiết lập vùng chạm',
                       style: TextStyle(
                         color: preset.paletteOf(context).textColor,
                         fontSize: 18,
@@ -129,7 +129,7 @@ class _ReaderTapZoneEditorState extends State<_ReaderTapZoneEditor> {
                   ),
                   GlassIconButton(
                     icon: CupertinoIcons.xmark,
-                    label: '关闭',
+                    label: 'Đóng',
                     onPressed: () => Navigator.pop(context),
                   ),
                 ],
@@ -160,7 +160,7 @@ class _ReaderTapZoneEditorState extends State<_ReaderTapZoneEditor> {
               _PresetButtons(onApplyPreset: _applyPreset),
               const SizedBox(height: 8),
               Text(
-                hasMenu ? '点九宫格换动作；至少保留一个菜单区域' : '没有菜单区域，完成时中间自动恢复为菜单',
+                hasMenu ? '点九宫格换动作；至少保留一个菜单区域' : 'Không còn vùng menu, khi xong ô giữa sẽ tự trở lại thành menu',
                 style: TextStyle(
                   color: preset.paletteOf(context).mutedTextColor,
                   fontSize: 13,
@@ -174,7 +174,7 @@ class _ReaderTapZoneEditorState extends State<_ReaderTapZoneEditor> {
                     context,
                     ensureReaderTapZonesHaveMenu(_zones),
                   ),
-                  child: const Text('完成'),
+                  child: const Text('Hoàn tất'),
                 ),
               ),
             ],
@@ -205,11 +205,11 @@ class _PresetButtons extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        _button('默认', defaultReaderTapZones),
+        _button('Mặc định', defaultReaderTapZones),
         const SizedBox(width: 12),
-        _button('单手模式', oneHandReaderTapZones),
+        _button('Chế độ một tay', oneHandReaderTapZones),
         const SizedBox(width: 12),
-        _button('全屏翻页', fullscreenReaderTapZones),
+        _button('Lật toàn màn hình', fullscreenReaderTapZones),
       ],
     );
   }

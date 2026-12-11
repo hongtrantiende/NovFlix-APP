@@ -78,7 +78,7 @@ class AiChatCompletionsClient {
   static void validateBaseUrl(String baseUrl, {bool allowLocalhost = false}) {
     final uri = Uri.tryParse(baseUrl.trim());
     if (uri == null || !uri.hasScheme || uri.host.isEmpty) {
-      throw const AiNetworkException('INVALID_BASE_URL', 'Base URL 无效');
+      throw const AiNetworkException('INVALID_BASE_URL', 'Base URL không hợp lệ');
     }
     if (uri.scheme == 'https') return;
     final local =
@@ -86,7 +86,7 @@ class AiChatCompletionsClient {
     if (uri.scheme == 'http' && allowLocalhost && local) return;
     throw const AiNetworkException(
       'INSECURE_BASE_URL',
-      '仅允许 HTTPS；本机 localhost 调试地址需要显式开启',
+      'Chỉ cho phép HTTPS; địa chỉ debug localhost trên máy cần được bật rõ ràng',
     );
   }
 
@@ -128,7 +128,7 @@ class AiChatCompletionsClient {
     validateBaseUrl(profile.baseUrl);
     final trimmedApiKey = apiKey.trim();
     if (trimmedApiKey.isEmpty) {
-      throw const AiNetworkException('MISSING_KEY', '还没有填写 API Key');
+      throw const AiNetworkException('MISSING_KEY', 'Chưa nhập API Key');
     }
     // Keep credentials request-local, including while concurrent streams run.
     // Redact the raw value first so surrounding whitespace cannot hide a key.
@@ -136,7 +136,7 @@ class AiChatCompletionsClient {
         .replaceAll(apiKey, '[REDACTED]')
         .replaceAll(trimmedApiKey, '[REDACTED]');
     if (model.trim().isEmpty) {
-      throw const AiNetworkException('MISSING_MODEL', '还没有选择模型');
+      throw const AiNetworkException('MISSING_MODEL', 'Chưa chọn mô hình');
     }
     final uri = endpoint(profile.baseUrl);
     final body = <String, dynamic>{
@@ -182,25 +182,25 @@ class AiChatCompletionsClient {
       if (!localAbort.isCompleted) localAbort.complete();
       throw const AiNetworkException(
         'TIMEOUT',
-        '请求超时。请求可能已经到达服务商，未自动重发',
+        'Hết thời gian yêu cầu. Có thể máy chủ đã nhận nên không tự gửi lại',
         retryable: false,
       );
     } on http.RequestAbortedException {
       throw const AiNetworkException(
         'REQUEST_ABORTED',
-        '请求已停止。请求可能已经到达服务商，未自动重发',
+        'Yêu cầu đã dừng. Có thể máy chủ đã nhận nên không tự gửi lại',
         retryable: false,
       );
     } on http.ClientException catch (error) {
       throw AiNetworkException(
         'NETWORK_ERROR',
-        redact('网络请求失败：${error.message}'),
+        redact('Yêu cầu mạng thất bại: ${error.message}'),
         retryable: true,
       );
     } catch (error) {
       throw AiNetworkException(
         'NETWORK_ERROR',
-        redact('网络请求失败：$error'),
+        redact('Yêu cầu mạng thất bại: $error'),
         retryable: true,
       );
     }
@@ -222,25 +222,25 @@ class AiChatCompletionsClient {
       if (!localAbort.isCompleted) localAbort.complete();
       throw const AiNetworkException(
         'TIMEOUT',
-        '请求超时。请求可能已经到达服务商，未自动重发',
+        'Hết thời gian yêu cầu. Có thể máy chủ đã nhận nên không tự gửi lại',
         retryable: false,
       );
     } on http.RequestAbortedException {
       throw const AiNetworkException(
         'REQUEST_ABORTED',
-        '请求已停止。请求可能已经到达服务商，未自动重发',
+        'Yêu cầu đã dừng. Có thể máy chủ đã nhận nên không tự gửi lại',
         retryable: false,
       );
     } on http.ClientException catch (error) {
       throw AiNetworkException(
         'NETWORK_ERROR',
-        redact('网络请求失败：${error.message}'),
+        redact('Yêu cầu mạng thất bại: ${error.message}'),
         retryable: true,
       );
     } catch (error) {
       throw AiNetworkException(
         'NETWORK_ERROR',
-        redact('网络请求失败：$error'),
+        redact('Yêu cầu mạng thất bại: $error'),
         retryable: true,
       );
     }
@@ -249,7 +249,7 @@ class AiChatCompletionsClient {
     if (response.statusCode >= 300 && response.statusCode < 400) {
       throw const AiNetworkException(
         'REDIRECT_BLOCKED',
-        '服务商返回重定向，已阻止携带凭据跟随',
+        'Máy chủ trả về chuyển hướng, đã chặn gửi kèm thông tin đăng nhập',
         retryable: false,
       );
     }
@@ -273,17 +273,17 @@ class AiChatCompletionsClient {
     } on FormatException {
       throw const AiNetworkException(
         'API_ERROR',
-        '服务商返回了非 JSON 响应',
+        'Máy chủ trả về nội dung không phải JSON',
         retryable: false,
       );
     }
     final map = _map(raw);
     if (map == null) {
-      throw const AiNetworkException('API_ERROR', '服务商响应结构无效');
+      throw const AiNetworkException('API_ERROR', 'Cấu trúc phản hồi không hợp lệ');
     }
     final choices = map['choices'];
     if (choices is! List || choices.isEmpty) {
-      throw const AiNetworkException('RESPONSE_EMPTY', '服务商没有返回 choices');
+      throw const AiNetworkException('RESPONSE_EMPTY', 'Máy chủ không trả về choices');
     }
     final first = _map(choices.first);
     final message = _map(first?['message']);
@@ -292,7 +292,7 @@ class AiChatCompletionsClient {
         : null;
     final refusal = message?['refusal'];
     if (refusal is String && refusal.trim().isNotEmpty) {
-      throw AiNetworkException('REFUSAL', redact('模型拒绝了本次请求：$refusal'));
+      throw AiNetworkException('REFUSAL', redact('Mô hình từ chối yêu cầu này: $refusal'));
     }
     final content = message?['content'];
     final usage = _usage(map['usage']);
@@ -307,21 +307,21 @@ class AiChatCompletionsClient {
     if (content is! String || content.trim().isEmpty) {
       throw AiNetworkException(
         'RESPONSE_EMPTY',
-        finishReason == 'length' ? '模型输出被长度限制截断' : '模型返回了空内容',
+        finishReason == 'length' ? '模型输出被长度限制截断' : 'Mô hình trả về nội dung trống',
         usage: usage,
       );
     }
     if (finishReason == 'length') {
       throw AiNetworkException(
         'FINISH_REASON_LENGTH',
-        '模型输出被长度限制截断',
+        'Đầu ra mô hình bị cắt vì giới hạn độ dài',
         usage: usage,
       );
     }
     if (finishReason == 'content_filter') {
       throw const AiNetworkException(
         'FINISH_REASON_CONTENT_FILTER',
-        '模型输出被内容过滤',
+        'Đầu ra mô hình bị bộ lọc nội dung chặn',
       );
     }
     return AiProviderResponse(
@@ -345,7 +345,7 @@ class AiChatCompletionsClient {
     if (streamed.statusCode >= 300 && streamed.statusCode < 400) {
       throw const AiNetworkException(
         'REDIRECT_BLOCKED',
-        '服务商返回重定向，已阻止携带凭据跟随',
+        'Máy chủ trả về chuyển hướng, đã chặn gửi kèm thông tin đăng nhập',
         retryable: false,
       );
     }
@@ -360,25 +360,25 @@ class AiChatCompletionsClient {
         if (!localAbort.isCompleted) localAbort.complete();
         throw const AiNetworkException(
           'TIMEOUT',
-          '读取错误响应超时。请求可能已经到达服务商，未自动重发',
+          'Đọc phản hồi lỗi quá thời gian. Có thể máy chủ đã nhận nên không tự gửi lại',
           retryable: false,
         );
       } on http.RequestAbortedException {
         throw const AiNetworkException(
           'REQUEST_ABORTED',
-          '请求已停止。请求可能已经到达服务商，未自动重发',
+          'Yêu cầu đã dừng. Có thể máy chủ đã nhận nên không tự gửi lại',
           retryable: false,
         );
       } on http.ClientException catch (error) {
         throw AiNetworkException(
           'NETWORK_ERROR',
-          redact('网络请求失败：${error.message}'),
+          redact('Yêu cầu mạng thất bại: ${error.message}'),
           retryable: true,
         );
       } catch (error) {
         throw AiNetworkException(
           'NETWORK_ERROR',
-          redact('网络请求失败：$error'),
+          redact('Yêu cầu mạng thất bại: $error'),
           retryable: true,
         );
       }
@@ -470,7 +470,7 @@ class AiChatCompletionsClient {
       if (!localAbort.isCompleted) localAbort.complete();
       throw AiNetworkException(
         'STREAM_TIMEOUT',
-        '输出中断：60 秒没有收到新内容。请求可能已经到达服务商，未自动重发',
+        'Đầu ra bị gián đoạn: 60 giây không nhận thêm nội dung. Có thể máy chủ đã nhận nên không tự gửi lại',
         retryable: false,
         usage: usage,
         rawContent: content.toString(),
@@ -478,7 +478,7 @@ class AiChatCompletionsClient {
     } on http.RequestAbortedException {
       throw AiNetworkException(
         'REQUEST_ABORTED',
-        '请求已停止。请求可能已经到达服务商，未自动重发',
+        'Yêu cầu đã dừng. Có thể máy chủ đã nhận nên không tự gửi lại',
         retryable: false,
         usage: usage,
         rawContent: content.toString(),
@@ -486,7 +486,7 @@ class AiChatCompletionsClient {
     } on http.ClientException catch (error) {
       throw AiNetworkException(
         'NETWORK_ERROR',
-        redact('网络请求失败：${error.message}'),
+        redact('Yêu cầu mạng thất bại: ${error.message}'),
         retryable: true,
         usage: usage,
         rawContent: content.toString(),
@@ -504,7 +504,7 @@ class AiChatCompletionsClient {
     } catch (error) {
       throw AiNetworkException(
         'NETWORK_ERROR',
-        redact('网络请求失败：$error'),
+        redact('Yêu cầu mạng thất bại: $error'),
         retryable: true,
         usage: usage,
         rawContent: content.toString(),
@@ -523,7 +523,7 @@ class AiChatCompletionsClient {
     if (text.trim().isEmpty) {
       throw AiNetworkException(
         'RESPONSE_EMPTY',
-        finishReason == 'length' ? '模型输出被长度限制截断' : '模型返回了空内容',
+        finishReason == 'length' ? '模型输出被长度限制截断' : 'Mô hình trả về nội dung trống',
         usage: usage,
         rawContent: content.toString(),
       );
@@ -531,7 +531,7 @@ class AiChatCompletionsClient {
     if (finishReason == 'length') {
       throw AiNetworkException(
         'FINISH_REASON_LENGTH',
-        '模型输出被长度限制截断',
+        'Đầu ra mô hình bị cắt vì giới hạn độ dài',
         usage: usage,
         rawContent: content.toString(),
       );
@@ -539,7 +539,7 @@ class AiChatCompletionsClient {
     if (finishReason == 'content_filter') {
       throw AiNetworkException(
         'FINISH_REASON_CONTENT_FILTER',
-        '模型输出被内容过滤',
+        'Đầu ra mô hình bị bộ lọc nội dung chặn',
         usage: usage,
         rawContent: content.toString(),
       );
@@ -682,7 +682,7 @@ class AiChatCompletionsClient {
             : safeMessage;
       }
     } catch (_) {}
-    return text.trim().isEmpty ? '服务商请求失败' : '服务商请求失败（${text.length} 字节）';
+    return text.trim().isEmpty ? '服务商请求失败' : 'Yêu cầu tới máy chủ thất bại (${text.length} byte)';
   }
 
   static String _statusCode(int status) => switch (status) {

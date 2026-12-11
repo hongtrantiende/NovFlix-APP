@@ -16,7 +16,7 @@ class ReaderScrollModeSetting extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ReaderSettingsRow(
     key: const ValueKey('reader-scroll-chapter-mode'),
-    label: '跨章',
+    label: 'Xuyên chương',
     child: ReaderSettingsChipRow(
       children: [
         for (final mode in const [
@@ -25,7 +25,7 @@ class ReaderScrollModeSetting extends StatelessWidget {
         ])
           ReaderSettingsChip(
             key: ValueKey('reader-cross-chapter-${mode.name}'),
-            label: mode == ReaderScrollChapterMode.joined ? '分割线拼接' : '直接切换',
+            label: mode == ReaderScrollChapterMode.joined ? '分割线拼接' : 'Chuyển trực tiếp',
             selected: value == mode,
             onTap: () => onChanged(mode),
           ),

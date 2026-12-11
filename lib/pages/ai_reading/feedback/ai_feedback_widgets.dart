@@ -38,7 +38,7 @@ String aiFeedbackStatusLabel(
   bool relocated = false,
 }) {
   if (feedback.status == AiFeedbackStatus.active && relocated) {
-    return '待重新定位';
+    return 'Cần định vị lại';
   }
   return aiFeedbackStatusText(feedback.status);
 }
@@ -57,12 +57,12 @@ AiStatusTone aiFeedbackStatusTone(
 
 /// 两类持久保护的固定文案，和阅读器里的提示保持一致。
 String aiFeedbackPolicyLabel(AiProtectionPolicy policy) =>
-    policy == AiProtectionPolicy.keepApprovedEdit ? '已锁定认可改法' : '已锁定原文';
+    policy == AiProtectionPolicy.keepApprovedEdit ? '已锁定认可改法' : 'Đã khóa văn bản gốc';
 
 String aiFeedbackPolicyEffect(AiProtectionPolicy policy) =>
     policy == AiProtectionPolicy.keepApprovedEdit
-    ? '此处已锁定认可改法，与它重叠的新修改会整条跳过'
-    : '此处已锁定原文，与它重叠的新修改会整条跳过';
+    ? 'Chỗ này đã khóa cách sửa được duyệt; chỗ sửa mới trùng lên sẽ bị bỏ qua cả dòng'
+    : 'Chỗ này đã khóa văn gốc; chỗ sửa mới trùng lên sẽ bị bỏ qua cả dòng';
 
 /// 一条反馈是否会产生显示保护。
 bool aiFeedbackProtects(AiFeedbackCase feedback) =>
@@ -72,15 +72,15 @@ bool aiFeedbackProtects(AiFeedbackCase feedback) =>
 /// 卡片上的一句话保护说明。
 String aiFeedbackProtectionSummary(AiFeedbackCase feedback) {
   if (feedback.kind == AiFeedbackKind.good) {
-    return feedback.protectionEnabled ? '已锁定认可改法' : '保护已停用';
+    return feedback.protectionEnabled ? '已锁定认可改法' : 'Bảo vệ đã tắt';
   }
   if (feedback.kind == AiFeedbackKind.shouldNotChange) {
-    return feedback.protectionEnabled ? '已锁定原文' : '保护已停用';
+    return feedback.protectionEnabled ? '已锁定原文' : 'Bảo vệ đã tắt';
   }
   if (feedback.kind == AiFeedbackKind.wrongChange) {
-    return '不产生显示保护，保留为错误改法反例';
+    return 'Không tạo bảo vệ hiển thị, giữ làm ví dụ cách sửa sai';
   }
-  return '不产生显示保护，等待人工确认';
+  return 'Không tạo bảo vệ hiển thị, chờ người xác nhận';
 }
 
 String aiFeedbackKindDescription(AiFeedbackKind kind) => switch (kind) {

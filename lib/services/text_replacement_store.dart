@@ -35,7 +35,7 @@ class TextReplacementStore extends ChangeNotifier {
           raw['schemaVersion'] != 1 ||
           raw['enabled'] is! bool ||
           raw['rules'] is! List) {
-        throw const FormatException('替换规则存储格式无效');
+        throw const FormatException('Định dạng lưu quy tắc thay thế không hợp lệ');
       }
       final rules = <TextReplacementRule>[];
       final ids = <String>{};
@@ -47,7 +47,7 @@ class TextReplacementStore extends ChangeNotifier {
           }
           rules.add(rule);
         } catch (_) {
-          warning = '部分替换规则损坏，已跳过';
+          warning = 'Một số quy tắc thay thế bị hỏng, đã bỏ qua';
         }
       }
       _snapshot = TextReplacementSnapshot(
@@ -55,7 +55,7 @@ class TextReplacementStore extends ChangeNotifier {
         rules: rules,
       );
     } catch (_) {
-      warning = '无法读取替换规则，已使用默认设置';
+      warning = 'Không đọc được quy tắc thay thế, đã dùng cài đặt mặc định';
     }
   }
 
@@ -76,7 +76,7 @@ class TextReplacementStore extends ChangeNotifier {
           'rules': immutable.map((r) => r.toJson()).toList(),
         }),
       );
-      if (!saved) throw StateError('替换规则保存失败');
+      if (!saved) throw StateError('Lưu quy tắc thay thế thất bại');
       _snapshot = TextReplacementSnapshot(
         enabled: enabled,
         rules: immutable,

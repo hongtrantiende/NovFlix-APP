@@ -42,7 +42,7 @@ extension _ReaderPageAutoRead on _ReaderPageState {
   void _stopAutoReadAtBookEnd() {
     if (!_autoRead.isActive) return;
     _stopAutoTurn();
-    _showMessage('没有下一页');
+    _showMessage('Không có trang sau');
   }
 
   void _pauseAutoTurn() => _autoRead.pause();
@@ -260,7 +260,7 @@ extension _ReaderPageAutoRead on _ReaderPageState {
       } catch (_) {
         if (mounted && revision == _autoReadRevision) {
           _stopAutoTurn();
-          _showMessage('下一章暂时无法读取，自动阅读已停止');
+          _showMessage('Không đọc được chương sau, tự đọc đã dừng');
         }
       } finally {
         if (revision == _autoReadRevision) _autoReadNextRequest = null;
@@ -296,7 +296,7 @@ extension _ReaderPageAutoRead on _ReaderPageState {
         if (_joined) {
           if (_joinedKey.currentState?.nextChapterLoadFailed == true) {
             _stopAutoTurn();
-            _showMessage('下一章暂时无法读取，自动阅读已停止');
+            _showMessage('Không đọc được chương sau, tự đọc đã dừng');
             return false;
           }
           return true;

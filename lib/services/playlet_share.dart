@@ -92,8 +92,8 @@ class PlayletShareInfo {
 /// （`m0.java:1751-1753`，右书名号 U+300B）。
 String shareTitle(String seriesName) {
   final name = seriesName.trim();
-  if (name.isEmpty) return '跟我一起免费看';
-  return '跟我一起免费看《$name》';
+  if (name.isEmpty) return 'Cùng xem miễn phí nhé';
+  return 'Cùng xem miễn phí "$name" nhé';
 }
 
 /// 写入剪贴板的内容：官方是 **title + 链接** 直接拼接

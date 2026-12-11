@@ -109,7 +109,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
 
   void updateConnectivity({required bool online, bool metered = false}) {
     if (online && !metered) return;
-    pauseAll(reason: online ? null : '网络已断开，下载已暂停');
+    pauseAll(reason: online ? null : 'Đã ngắt mạng, tạm dừng tải');
   }
 
   Future<void> enqueue({
@@ -384,7 +384,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
       status: task.snapshot.status == DramaDownloadStatus.paused
           ? DramaDownloadStatus.paused
           : DramaDownloadStatus.failed,
-      error: '清理失败：$error',
+      error: 'Dọn thất bại: $error',
     );
   }
 
@@ -531,7 +531,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
             if (uri == null ||
                 (uri.scheme != 'https' && uri.scheme != 'http') ||
                 uri.host.isEmpty) {
-              throw const DownloadTransferFailure.permanent('该集没有可下载的播放地址');
+              throw const DownloadTransferFailure.permanent('Tập này không có địa chỉ phát để tải');
             }
             await transferDownload(
               run: run,
@@ -678,7 +678,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
             finalLength != cached.bytes ||
             cached.bytes <= 0 ||
             partLength != null) {
-          throw const DownloadTransferFailure.permanent('已下载记录与文件冲突');
+          throw const DownloadTransferFailure.permanent('Bản ghi đã tải xung đột với tệp');
         }
         run.completedBytes = cached.bytes;
         run.existingCached = cached;
@@ -687,25 +687,25 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
         return true;
       }
       if (finalLength != null) {
-        throw const DownloadTransferFailure.permanent('未登记的终稿文件冲突');
+        throw const DownloadTransferFailure.permanent('Tệp bản cuối chưa đăng ký bị xung đột');
       }
       return false;
     }
     final identity = entry.identity!;
     if (identity.containerId != run.task!.snapshot.seriesId) {
-      throw const DownloadTransferFailure.permanent('断点记录与目录不匹配');
+      throw const DownloadTransferFailure.permanent('Bản ghi tải dở không khớp mục lục');
     }
     final full = entry.stage != DownloadResumeStage.receiving;
     if (!full) {
       if (cached != null || finalLength != null) {
-        throw const DownloadTransferFailure.permanent('断点记录与已下载文件冲突');
+        throw const DownloadTransferFailure.permanent('Bản ghi tải dở xung đột với tệp đã tải');
       }
       return false;
     }
     if ((partLength == null) == (finalLength == null) ||
         (partLength ?? finalLength) != identity.total ||
         (cached != null && !entry.matchesDrama(cached, files.finalFile.path))) {
-      throw const DownloadTransferFailure.permanent('断点恢复文件或记录冲突');
+      throw const DownloadTransferFailure.permanent('Tệp hoặc bản ghi khôi phục xung đột');
     }
     run.ownsFinal = finalLength != null;
     if (cached != null && finalLength != null) {
@@ -716,7 +716,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
       return true;
     }
     if (cached != null) {
-      throw const DownloadTransferFailure.permanent('已登记记录缺少终稿');
+      throw const DownloadTransferFailure.permanent('Bản ghi đã đăng ký thiếu bản cuối');
     }
     await _commit(key, run);
     return true;
@@ -746,7 +746,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
       run.ownsFinal = true;
     }
     if (await files.length(files.finalFile) != ready.identity!.total) {
-      throw const DownloadTransferFailure.permanent('提交终稿文件长度冲突');
+      throw const DownloadTransferFailure.permanent('Xung đột độ dài tệp bản cuối khi hoàn tất');
     }
     final promoted = ready.at(DownloadResumeStage.promoted);
     await _journal.write(promoted);
@@ -754,7 +754,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
     final existing = await _store.episode(run.key.itemId);
     if (existing != null &&
         !promoted.matchesDrama(existing, files.finalFile.path)) {
-      throw const DownloadTransferFailure.permanent('提交遇到其他下载记录，已保留');
+      throw const DownloadTransferFailure.permanent('Khi hoàn tất gặp bản ghi tải khác, đã giữ lại');
     }
     await _store.saveEpisode(promoted.dramaEpisode(files.finalFile.path));
     run.completedBytes = promoted.identity!.total;
@@ -800,7 +800,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
     if (marker.record != null &&
         cached != null &&
         !marker.matchesDrama(cached, files.finalFile.path)) {
-      throw const DownloadTransferFailure.permanent('放弃清理遇到其他下载记录，已保留');
+      throw const DownloadTransferFailure.permanent('Dọn bỏ gặp bản ghi tải khác, đã giữ lại');
     }
     if ((finalOwned &&
             finalLength != null &&
@@ -808,16 +808,16 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
         (partLength != null &&
             finalLength != null &&
             marker.identity != null)) {
-      throw const DownloadTransferFailure.permanent('放弃清理遇到冲突文件，已保留');
+      throw const DownloadTransferFailure.permanent('Dọn bỏ gặp tệp xung đột, đã giữ lại');
     }
     if (!finalOwned && finalLength != null && marker.identity != null) {
-      throw const DownloadTransferFailure.permanent('放弃清理遇到不属于本轮的终稿，已保留');
+      throw const DownloadTransferFailure.permanent('Dọn bỏ gặp bản cuối không thuộc lượt này, đã giữ lại');
     }
     if (marker.record != null || cached == null) {
       await _store.removeEpisode(run.key.itemId);
       final remaining = await _store.episode(run.key.itemId);
       if (remaining != null) {
-        throw const DownloadTransferFailure.permanent('下载记录未清除');
+        throw const DownloadTransferFailure.permanent('Chưa xóa được bản ghi tải');
       }
     }
     if (finalOwned) await files.delete(files.finalFile);
@@ -866,7 +866,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
   static Future<EpisodeSource> _defaultResolve(Chapter episode) async {
     final response = await ApiClient.instance.content(
       episode.itemId,
-      tab: '短剧',
+      tab: 'Phim ngắn',
       mode: 'stream',
       purpose: PlaybackPurpose.other,
     );

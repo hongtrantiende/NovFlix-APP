@@ -110,7 +110,7 @@ class AuthorProfile {
   String get followerLabel {
     if (followerCount <= 0) return '';
     final formatted = formatCounter('$followerCount');
-    return formatted.isEmpty || formatted == '0' ? '' : '$formatted粉丝';
+    return formatted.isEmpty || formatted == '0' ? '' : '$formatted người theo dõi';
   }
 
   String get workCountLabel => workCount > 0 ? '$workCount 部作品' : '';

@@ -111,7 +111,7 @@ extension _ReaderPageListeningLaunch on _ReaderPageState {
       final replacement = _replacement;
       if (replacement == null ||
           replacement.snapshotRevision != snapshot.revision) {
-        _showMessage('正文替换正在更新，请稍后重试');
+        _showMessage('Đang cập nhật thay nội dung, hãy thử lại sau');
         return;
       }
       final content = _chapterContent;
@@ -201,13 +201,13 @@ extension _ReaderPageListeningLaunch on _ReaderPageState {
     if (_readerAudioUnavailable) {
       _showMessage(
         supportsSystemTts
-            ? '本书暂无可用听书资源，可在更多阅读操作 → 阅读设置 → 听书 → 听书方式中选择系统朗读'
-            : '本书暂无可用智能朗读资源',
+            ? 'Sách này chưa có nguồn nghe sách, có thể chọn Đọc bằng giọng hệ thống trong Thêm thao tác đọc → Thiết lập đọc → Nghe sách → Kiểu nghe'
+            : 'Sách này chưa có nguồn đọc thông minh',
       );
       return;
     }
     _setState(() => _openingListening = true);
-    _showMessage('正在开始播放…');
+    _showMessage('Đang bắt đầu phát…');
     final chapter = _chapter;
     final chapterIndex = ReaderChapterOrder.instance.indexOfChapter(
       widget.chapters,
@@ -225,7 +225,7 @@ extension _ReaderPageListeningLaunch on _ReaderPageState {
       ({int? paraIndex, int ordinal})? paragraph;
       if (startMs == null && paragraphAnchored) {
         if (!_chapterContent.timelineChecked) {
-          _showMessage('正在获取本段音频…');
+          _showMessage('Đang lấy âm thanh đoạn này…');
           await _refreshCachedChapter(
             chapter,
           ).timeout(const Duration(seconds: 12), onTimeout: () {});
@@ -269,7 +269,7 @@ extension _ReaderPageListeningLaunch on _ReaderPageState {
         }
         if (!mounted) return;
         if (!jumped) {
-          _showMessage('当前音频没有这一章，继续播放原进度');
+          _showMessage('Âm thanh hiện tại không có chương này, tiếp tục phát theo tiến độ cũ');
         }
         if (!openPage) {
           return;
@@ -325,12 +325,12 @@ extension _ReaderPageListeningLaunch on _ReaderPageState {
         request,
       );
       if (!accepted && mounted) {
-        _showMessage('无法开始播放，请检查网络');
+        _showMessage('Không phát được, hãy kiểm tra mạng');
       } else if (accepted && mounted) {
-        _showMessage('已提交播放请求，可从底部胶囊查看状态');
+        _showMessage('Đã gửi yêu cầu phát, xem trạng thái ở viên thuốc phía dưới');
       }
     } catch (_) {
-      if (mounted) _showMessage('无法开始播放，请检查网络后重试');
+      if (mounted) _showMessage('Không phát được, hãy kiểm tra mạng rồi thử lại');
     } finally {
       if (mounted) _setState(() => _openingListening = false);
     }
@@ -474,30 +474,30 @@ class _ListeningSourceSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ReaderSettingsSheetFrame(
     preset: preset,
-    title: '听书方式',
-    closeTooltip: '关闭',
+    title: 'Cách nghe sách',
+    closeTooltip: 'Đóng',
     scrollKey: const ValueKey('reader-listening-source-scroll'),
     children: [
       _row(
         context,
         icon: LucideIcons.headphones,
-        title: '智能朗读',
-        subtitle: '作品自带朗读音频，音色可换，需要联网',
+        title: 'Đọc thông minh',
+        subtitle: 'Tác phẩm có sẵn âm thanh đọc, đổi giọng được, cần mạng',
         value: 0,
       ),
       _row(
         context,
         icon: LucideIcons.locate_fixed,
-        title: '从本页播放',
-        subtitle: '从当前页第一段开始听',
+        title: 'Phát từ trang này',
+        subtitle: 'Nghe từ đoạn đầu của trang hiện tại',
         value: 1,
       ),
       if (supportsSystemTts)
         _row(
           context,
           icon: LucideIcons.mic,
-          title: '系统朗读',
-          subtitle: '手机已装的 TTS 引擎，离线可用，音色由系统决定',
+          title: 'Đọc bằng hệ thống',
+          subtitle: 'Engine TTS đã cài trên máy, dùng được ngoại tuyến, giọng do hệ thống quyết định',
           value: 2,
         ),
     ],

@@ -35,7 +35,7 @@ extension _PlayerPageOverlays on _PlayerPageState {
       _seriesTitle = series.title;
       _seriesCover = series.cover;
       _episodeLabel = !hasCompleteEpisodeCatalogue(widget.eps)
-          ? '完整目录暂不可用'
+          ? 'Chưa có mục lục đầy đủ'
           : seriesEpisodeLabel(
               status: series.status,
               count: episodes,
@@ -49,7 +49,7 @@ extension _PlayerPageOverlays on _PlayerPageState {
               id: book.id,
               title: book.title,
               cover: book.cover,
-              label: '原著小说',
+              label: 'Tiểu thuyết gốc',
             );
     });
   }

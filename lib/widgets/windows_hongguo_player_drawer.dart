@@ -64,7 +64,7 @@ class _WindowsHongguoPlayerDrawerState
                 ),
               ),
               IconButton(
-                tooltip: '收起面板',
+                tooltip: 'Thu bảng điều khiển',
                 onPressed: widget.onClose,
                 icon: const Icon(Icons.close, size: 18),
               ),
@@ -75,7 +75,7 @@ class _WindowsHongguoPlayerDrawerState
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 6),
           child: Text(
             c.episodeLabel.isEmpty
-                ? '共 ${c.episodes.length} 集'
+                ? 'Tổng ${c.episodes.length} tập'
                 : c.episodeLabel,
             style: const TextStyle(fontSize: 12, color: Colors.white54),
           ),
@@ -100,9 +100,9 @@ class _WindowsHongguoPlayerDrawerState
                     ),
                     child: Text(
                       [
-                        '选集',
-                        c.commentCount > 0 ? '评论 ${c.commentCount}' : '评论',
-                        '弹幕',
+                        'Chọn tập',
+                        c.commentCount > 0 ? '评论 ${c.commentCount}' : 'Bình luận',
+                        'Bình luận chạy',
                       ][i],
                       textAlign: TextAlign.center,
                       style: TextStyle(
@@ -125,7 +125,7 @@ class _WindowsHongguoPlayerDrawerState
               c.seriesId.isEmpty
                   ? const Center(
                       child: Text(
-                        '评论暂不可用',
+                        'Bình luận tạm không khả dụng',
                         style: TextStyle(color: Colors.white54),
                       ),
                     )
@@ -148,22 +148,22 @@ class _WindowsHongguoPlayerDrawerState
               if (c.onOpenSeriesDetail != null)
                 TextButton(
                   onPressed: c.onOpenSeriesDetail,
-                  child: const Text('作品详情'),
+                  child: const Text('Chi tiết tác phẩm'),
                 ),
               if (c.onOpenOfflineCache != null)
                 TextButton(
                   onPressed: c.onOpenOfflineCache,
-                  child: const Text('下载'),
+                  child: const Text('Tải xuống'),
                 ),
               if (c.onOpenListenMode != null)
                 TextButton(
                   onPressed: c.onOpenListenMode,
-                  child: const Text('听剧'),
+                  child: const Text('Nghe phim'),
                 ),
               if (c.onOpenRelatedSeries != null)
                 TextButton(
                   onPressed: c.onOpenRelatedSeries,
-                  child: const Text('同系列'),
+                  child: const Text('Cùng loạt'),
                 ),
             ],
           ),
@@ -176,7 +176,7 @@ class _WindowsHongguoPlayerDrawerState
     padding: const EdgeInsets.all(14),
     children: [
       if (c.episodes.isEmpty)
-        const Padding(padding: EdgeInsets.all(20), child: Text('暂无剧集')),
+        const Padding(padding: EdgeInsets.all(20), child: Text('Chưa có tập nào')),
       Wrap(
         spacing: 6,
         runSpacing: 6,
@@ -234,7 +234,7 @@ class _WindowsHongguoPlayerDrawerState
                   onPressed: c.episodes[i].disabled
                       ? null
                       : () => c.onSelectEpisode(i),
-                  child: Text(c.episodes[i].hasKnownIndex ? '${i + 1}' : '当前'),
+                  child: Text(c.episodes[i].hasKnownIndex ? '${i + 1}' : 'Hiện tại'),
                 ),
             ],
           );
@@ -248,7 +248,7 @@ class _WindowsHongguoPlayerDrawerState
     children: [
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('显示弹幕'),
+        title: const Text('Hiện bình luận chạy'),
         value: c.danmakuEnabled,
         onChanged: c.onToggleDanmaku == null
             ? null
@@ -262,13 +262,13 @@ class _WindowsHongguoPlayerDrawerState
         ),
       const Divider(),
       const Text(
-        '当前已加载弹幕',
+        'Bình luận chạy đã tải',
         style: TextStyle(color: Colors.white54, fontSize: 12),
       ),
       if (c.danmaku.isEmpty)
         const Padding(
           padding: EdgeInsets.symmetric(vertical: 24),
-          child: Text('暂无已加载弹幕', style: TextStyle(color: Colors.white54)),
+          child: Text('Chưa có bình luận chạy nào', style: TextStyle(color: Colors.white54)),
         ),
       for (final entry in c.danmaku)
         ListTile(

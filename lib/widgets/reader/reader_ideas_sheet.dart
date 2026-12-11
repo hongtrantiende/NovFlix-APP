@@ -250,7 +250,7 @@ class _ReaderIdeasSheetState extends State<ReaderIdeasSheet> {
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 56),
                   child: Text(
-                    '$total条评论',
+                    'Tổng $total bình luận',
                     key: const Key('reader-ideas-title'),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -267,7 +267,7 @@ class _ReaderIdeasSheetState extends State<ReaderIdeasSheet> {
                     padding: const EdgeInsets.only(left: 4),
                     child: IconButton(
                       key: const Key('reader-ideas-close'),
-                      tooltip: '收起评论',
+                      tooltip: 'Thu bình luận',
                       onPressed: () => Navigator.pop(context),
                       color: _textColor,
                       iconSize: 26,
@@ -294,10 +294,10 @@ class _ReaderIdeasSheetState extends State<ReaderIdeasSheet> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('评论加载失败', style: TextStyle(color: _mutedColor, fontSize: 13)),
+            Text('Tải bình luận thất bại', style: TextStyle(color: _mutedColor, fontSize: 13)),
             TextButton(
               onPressed: _load,
-              child: Text('重试', style: TextStyle(color: _textColor)),
+              child: Text('Thử lại', style: TextStyle(color: _textColor)),
             ),
           ],
         ),
@@ -369,14 +369,14 @@ class _ReaderIdeasSheetState extends State<ReaderIdeasSheet> {
       return Center(
         child: TextButton(
           onPressed: () => unawaited(_fetchNextPage()),
-          child: Text('加载失败，点击重试', style: TextStyle(color: _textColor)),
+          child: Text('Tải thất bại, chạm để thử lại', style: TextStyle(color: _textColor)),
         ),
       );
     }
     return Center(
       child: TextButton(
         onPressed: () => unawaited(_fetchNextPage()),
-        child: Text('加载更多评论', style: TextStyle(color: _textColor)),
+        child: Text('Tải thêm bình luận', style: TextStyle(color: _textColor)),
       ),
     );
   }
@@ -605,18 +605,18 @@ class _CommentRowState extends State<_CommentRow>
     final labelText = formatCount(comment.replyCount);
     // 不可展开时保留原来的只读计数，不冒充「展开 N 条回复」。
     if (!canOpen) {
-      return Text('回复 $labelText', style: metaStyle);
+      return Text('Trả lời $labelText', style: metaStyle);
     }
     final String text;
     if (_loading && !open) {
-      text = '加载中';
+      text = 'Đang tải';
     } else if (!open && _empty) {
       // 上游确实没有回复：直说，而不是让用户反复点「展开 N 条回复」。
-      text = '暂无回复';
+      text = 'Chưa có phản hồi';
     } else if (!open) {
-      text = '展开 $labelText 条回复';
+      text = 'Mở $labelText phản hồi';
     } else {
-      text = '收起';
+      text = 'Thu gọn';
     }
     // 「暂无回复」是终态：不挂点击、不画箭头，避免用户反复点一个只会再空一次的入口。
     final inert = !open && _empty;
@@ -690,7 +690,7 @@ class _CommentRowState extends State<_CommentRow>
                   ),
                   const SizedBox(height: 6),
                   Text(
-                    '已为你隐藏不可见评论',
+                    'Đã ẩn các bình luận không khả kiến cho bạn',
                     style: TextStyle(color: mutedColor, fontSize: 14),
                   ),
                 ],
@@ -735,7 +735,7 @@ class _CommentRowState extends State<_CommentRow>
                       Padding(
                         padding: EdgeInsets.only(left: 5),
                         child: Text(
-                          '作者',
+                          'Tác giả',
                           style: TextStyle(
                             color: HomePalette.accentOf(context),
                             fontSize: 11,
@@ -760,7 +760,7 @@ class _CommentRowState extends State<_CommentRow>
                   Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
-                      '已为你折叠该评论',
+                      'Đã thu gọn bình luận này',
                       style: TextStyle(color: mutedColor, fontSize: 12.5),
                     ),
                   ),
@@ -788,7 +788,7 @@ class _CommentRowState extends State<_CommentRow>
                     child: Padding(
                       padding: const EdgeInsets.only(top: 3),
                       child: Text(
-                        _bodyExpanded ? '收起' : '展开',
+                        _bodyExpanded ? '收起' : 'Mở rộng',
                         style: TextStyle(color: mutedColor, fontSize: 12.5),
                       ),
                     ),
@@ -810,7 +810,7 @@ class _CommentRowState extends State<_CommentRow>
                       tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                     ),
                     child: Text(
-                      '回复加载失败，点击重试',
+                      'Tải phản hồi thất bại, chạm để thử lại',
                       style: TextStyle(color: mutedColor, fontSize: 12.5),
                     ),
                   ),
@@ -843,7 +843,7 @@ class _CommentRowState extends State<_CommentRow>
                       // 不喜欢不做装饰画：「不喜欢」是官方更多菜单里的可执行项
                       // （`IParaCommentExposeDislikeReason`），画在这里只能是个死控件。
                       Semantics(
-                        label: '${comment.diggCount}人点赞',
+                        label: '${comment.diggCount} người thích',
                         excludeSemantics: true,
                         child: Row(
                           mainAxisSize: MainAxisSize.min,
@@ -857,7 +857,7 @@ class _CommentRowState extends State<_CommentRow>
                             Text(
                               comment.diggCount > 0
                                   ? formatCount(comment.diggCount)
-                                  : '点赞',
+                                  : 'Thích',
                               style: metaStyle,
                             ),
                           ],
@@ -882,7 +882,7 @@ class _CommentRowState extends State<_CommentRow>
                           LucideIcons.ellipsis,
                           size: 18,
                           color: mutedColor,
-                          semanticLabel: '更多',
+                          semanticLabel: 'Thêm',
                         ),
                       ),
                     ],
@@ -905,10 +905,10 @@ class _CommentRowState extends State<_CommentRow>
                     TextButton(
                       key: ValueKey('reader_reply_more_${comment.id}'),
                       onPressed: _loading ? null : _loadReplies,
-                      child: Text(_loading ? '加载中' : '继续展开', style: metaStyle),
+                      child: Text(_loading ? '加载中' : 'Tiếp tục mở', style: metaStyle),
                     ),
                   if (loaded.hasMore && widget.pagedReplyLoader == null)
-                    Text('仅显示部分回复', style: metaStyle),
+                    Text('Chỉ hiển thị một phần phản hồi', style: metaStyle),
                 ],
                 if (bodyVisible && _hasReplies) ...[
                   const SizedBox(height: 4),
@@ -933,7 +933,7 @@ class _CommentRowState extends State<_CommentRow>
             ListTile(
               key: const Key('reader_ideas_more_copy'),
               leading: const Icon(LucideIcons.copy, size: 20),
-              title: const Text('复制'),
+              title: const Text('Sao chép'),
               onTap: () => Navigator.pop(sheetContext, 'copy'),
             ),
           ],
@@ -944,7 +944,7 @@ class _CommentRowState extends State<_CommentRow>
     await Clipboard.setData(ClipboardData(text: widget.comment.text));
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('已复制'), behavior: SnackBarBehavior.floating),
+      const SnackBar(content: Text('Đã sao chép'), behavior: SnackBarBehavior.floating),
     );
   }
 }
@@ -1225,10 +1225,10 @@ class _EmptyIdeas extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 10),
-          Text('这里缺个灵魂评论', style: TextStyle(color: mutedColor, fontSize: 13.5)),
+          Text('Chỗ này thiếu một bình luận chất lượng', style: TextStyle(color: mutedColor, fontSize: 13.5)),
           const SizedBox(height: 4),
           Text(
-            '发条评论，和大家一起讨论',
+            'Viết bình luận để cùng bàn luận với mọi người',
             style: TextStyle(
               color: mutedColor.withValues(alpha: 0.75),
               fontSize: 12,

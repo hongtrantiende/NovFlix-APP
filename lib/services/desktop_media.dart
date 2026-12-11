@@ -92,7 +92,7 @@ Map<String, Object> desktopOpenFailure(int playerId, Object error) {
         'error=${error.runtimeType}: $error',
   );
   return {
-    'message': '媒体加载失败，请检查网络或重试',
+    'message': 'Tải phương tiện thất bại, hãy kiểm tra mạng hoặc thử lại',
     'errorCode': ?failure?.errorCode,
     'httpStatusCode': ?failure?.httpStatus,
   };
@@ -118,7 +118,7 @@ class DesktopMedia {
       final request = jsonEncode({'url': url, 'key': key}).toNativeUtf8();
       try {
         final response = open(request);
-        if (response == nullptr) throw StateError('无法创建媒体会话');
+        if (response == nullptr) throw StateError('Không tạo được phiên phương tiện');
         try {
           return jsonDecode(response.toDartString()) as Map<String, dynamic>;
         } finally {

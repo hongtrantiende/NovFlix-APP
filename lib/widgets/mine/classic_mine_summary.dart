@@ -24,11 +24,11 @@ class ClassicMineSummary extends StatelessWidget {
     final week = stats.weekMinutes(today);
     final streak = stats.streakDays(today);
     final detail = stats.isEmpty
-        ? '读书、听书、看剧的时长都会记在这里'
+        ? 'Mọi thời lượng đọc, nghe và xem đều được ghi ở đây'
         : [
-            '本周 ${formatReadingDuration(week)}',
-            '累计 ${formatReadingDuration(stats.totalMinutes)}',
-            if (streak > 0) '连续 $streak 天',
+            'Tuần này ${formatReadingDuration(week)}',
+            'Tổng ${formatReadingDuration(stats.totalMinutes)}',
+            if (streak > 0) 'Liên tục $streak ngày',
           ].join(' · ');
     return Padding(
       padding: const EdgeInsets.fromLTRB(homeGutter, 8, homeGutter, 0),
@@ -36,12 +36,12 @@ class ClassicMineSummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '今日阅读',
+            'Đọc hôm nay',
             style: TextStyle(fontSize: 13, height: 1.3, color: palette.muted),
           ),
           const SizedBox(height: 4),
           Text(
-            todayMinutes > 0 ? formatReadingDuration(todayMinutes) : '还没开始',
+            todayMinutes > 0 ? formatReadingDuration(todayMinutes) : 'Chưa bắt đầu',
             key: const ValueKey('mine-today-minutes'),
             style: TextStyle(
               fontSize: 30,

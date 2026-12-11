@@ -141,7 +141,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                       children: [
                         Expanded(
                           child: Text(
-                            '目录',
+                            'Mục lục',
                             style: TextStyle(
                               color: palette.ink,
                               fontSize: 25,
@@ -151,7 +151,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                         ),
                         IconButton(
                           key: const Key('detail_directory_close'),
-                          tooltip: '关闭目录',
+                          tooltip: 'Đóng danh mục',
                           onPressed: () => Navigator.pop(context),
                           style: IconButton.styleFrom(
                             backgroundColor: palette.soft,
@@ -164,8 +164,8 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                     const SizedBox(height: 3),
                     Text(
                       hasCompleteEpisodeCatalogue(widget.chapters)
-                          ? '共 ${widget.chapters.length} ${widget.chapterUnit}'
-                          : '完整目录暂不可用',
+                          ? 'Tổng ${widget.chapters.length} ${widget.chapterUnit}'
+                          : 'Chưa có mục lục đầy đủ',
                       style: TextStyle(color: palette.muted, fontSize: 12),
                     ),
                     const SizedBox(height: 20),
@@ -177,7 +177,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                       textInputAction: TextInputAction.search,
                       style: TextStyle(color: palette.ink, fontSize: 14),
                       decoration: InputDecoration(
-                        hintText: '搜索章节名称或序号',
+                        hintText: 'Tìm tên chương hoặc số thứ tự',
                         hintStyle: TextStyle(color: palette.muted),
                         filled: true,
                         fillColor:
@@ -198,7 +198,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                         suffixIcon: _search.text.isEmpty
                             ? null
                             : IconButton(
-                                tooltip: '清空搜索',
+                                tooltip: 'Xóa từ khóa',
                                 onPressed: _clearSearch,
                                 icon: Icon(
                                   LucideIcons.x,
@@ -258,8 +258,8 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                         Expanded(
                           child: Text(
                             _search.text.trim().isEmpty
-                                ? '全部章节'
-                                : '找到 ${_visible.length} ${widget.chapterUnit}',
+                                ? 'Mọi chương'
+                                : 'Tìm thấy ${_visible.length} ${widget.chapterUnit}',
                             style: TextStyle(
                               color: palette.muted,
                               fontSize: 12,
@@ -283,7 +283,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                             size: 16,
                           ),
                           label: Text(
-                            _reversed ? '倒序' : '正序',
+                            _reversed ? '倒序' : 'Theo thứ tự',
                             style: const TextStyle(fontSize: 12),
                           ),
                         ),
@@ -305,13 +305,13 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                       Icon(LucideIcons.search, color: palette.muted, size: 30),
                       const SizedBox(height: 14),
                       Text(
-                        '没有找到匹配章节',
+                        'Không tìm thấy chương khớp',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: palette.ink, fontSize: 16),
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        '换个名称，或输入章节序号',
+                        'Thử tên khác, hoặc nhập số thứ tự chương',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: palette.muted, fontSize: 12),
                       ),
@@ -320,7 +320,7 @@ class _DetailDirectorySheetState extends State<DetailDirectorySheet> {
                         style: TextButton.styleFrom(
                           foregroundColor: palette.accentText,
                         ),
-                        child: const Text('清空搜索'),
+                        child: const Text('Xóa từ khóa'),
                       ),
                     ],
                   ),

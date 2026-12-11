@@ -230,9 +230,9 @@ mixin _LibraryClassicViews on _LibraryClassicChrome {
     if (tab == 0 && _shelf.isEmpty && !groupEmpty) {
       return _ClassicEmptyNotice(
         icon: LucideIcons.book_open,
-        title: '书架暂无书籍',
-        message: '去书城发现海量故事，随时随地畅读',
-        actionLabel: '去书城找书',
+        title: 'Giá sách chưa có truyện nào',
+        message: 'Khám phá kho truyện khổng lồ trong Hiệu sách, đọc mọi lúc mọi nơi',
+        actionLabel: 'Tìm sách trong cửa hàng',
         actionKey: const Key('shelf-browse-button'),
         onAction: widget.onBrowse,
         onCachedBooks: _openCachedBooks,
@@ -253,8 +253,8 @@ mixin _LibraryClassicViews on _LibraryClassicChrome {
         actionLabel: widget.onFindDrama == null
             ? null
             : _collectionFilter == 'manju'
-            ? '找漫剧'
-            : '找短剧',
+            ? 'Tìm truyện động'
+            : 'Tìm phim ngắn',
         actionKey: const Key('collection-find-drama-button'),
         onAction: widget.onFindDrama,
         headerHeight: headerHeight,
@@ -262,14 +262,14 @@ mixin _LibraryClassicViews on _LibraryClassicChrome {
     }
     final filtered = _classicHasFiltersForTab(tab);
     final groupEmptyTitle = groupEmpty
-        ? '「${ShelfGroupStore.instance.nameOf(category)}」暂无书籍'
+        ? 'Chưa có sách trong "${ShelfGroupStore.instance.nameOf(category)}"'
         : null;
     return _ClassicEmptyNotice(
       icon: LucideIcons.search_x,
       title:
           groupEmptyTitle ??
           (!filtered
-              ? '未找到相关内容'
+              ? 'Không tìm thấy nội dung liên quan'
               : switch (tab) {
                   0 => '没有符合筛选的书籍',
                   2 => '没有符合筛选的收藏',

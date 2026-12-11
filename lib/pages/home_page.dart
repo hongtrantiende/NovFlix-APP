@@ -475,7 +475,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 color: palette.ink,
                               ),
                               label: const Text(
-                                '分类',
+                                'Thể loại',
                                 style: TextStyle(
                                   fontSize: 13,
                                   fontWeight: FontWeight.w500,
@@ -645,14 +645,14 @@ class _HomePageState extends ConsumerState<HomePage> {
         SliverToBoxAdapter(
           child: classic
               ? ClassicHomeFeedError(
-                  headline: '故事还在路上',
-                  message: '暂时无法加载推荐，稍后再试一次。',
+                  headline: 'Truyện đang trên đường tới',
+                  message: 'Tạm không tải được đề xuất, thử lại sau.',
                   detail: state.error!,
                   onRetry: _refresh,
                 )
               : HomeFeedError(
-                  headline: '故事还在路上',
-                  message: '暂时无法加载推荐，稍后再试一次。',
+                  headline: 'Truyện đang trên đường tới',
+                  message: 'Tạm không tải được đề xuất, thử lại sau.',
                   detail: state.error!,
                   onRetry: _refresh,
                 ),
@@ -711,15 +711,15 @@ class _HomePageState extends ConsumerState<HomePage> {
         hasScrollBody: false,
         child: classic
             ? ClassicHomeFeedEmpty(
-                title: '暂无内容',
-                message: '换个分类，或刷新发现新故事',
-                actionLabel: '刷新推荐',
+                title: 'Chưa có nội dung',
+                message: 'Đổi phân loại, hoặc làm mới để tìm truyện mới',
+                actionLabel: 'Làm mới đề xuất',
                 onRefresh: _refresh,
               )
             : HomeFeedEmpty(
-                title: '暂无内容',
-                message: '换个分类，或刷新发现新故事',
-                actionLabel: '刷新推荐',
+                title: 'Chưa có nội dung',
+                message: 'Đổi phân loại, hoặc làm mới để tìm truyện mới',
+                actionLabel: 'Làm mới đề xuất',
                 onRefresh: _refresh,
               ),
       ),
@@ -751,7 +751,7 @@ class _HomePageState extends ConsumerState<HomePage> {
         : 'grid tab=${state.tabIndex} items=${_visibleItems(state).length}';
     if (shape == _loggedShape) return;
     _loggedShape = shape;
-    AppLog.d('home', '渲染 $shape');
+    AppLog.d('home', 'Kết xuất $shape');
   }
 
   /// The block pipeline's content slivers, reused verbatim while they still
@@ -944,7 +944,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   }
 
   String _gridTitle(HomeState state) {
-    if (state.tabIndex == 0) return '为你推荐';
+    if (state.tabIndex == 0) return 'Gợi ý cho bạn';
     return ref.read(homeProvider.notifier).identityOf(state.tabIndex).name;
   }
 

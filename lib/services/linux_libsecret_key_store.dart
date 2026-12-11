@@ -101,7 +101,7 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
         if (text.isEmpty) return <String, String>{};
         final decoded = jsonDecode(text);
         if (decoded is! Map) {
-          throw const LinuxKeyringException('密钥条目不是对象');
+          throw const LinuxKeyringException('Mục khóa không phải đối tượng');
         }
         return {
           for (final entry in decoded.entries)
@@ -141,7 +141,7 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
         error,
       );
       _throwOnError(api, error, 'store');
-      if (ok == 0) throw const LinuxKeyringException('密钥写入被拒绝');
+      if (ok == 0) throw const LinuxKeyringException('Ghi khóa bị từ chối');
     } finally {
       malloc.free(label);
       malloc.free(password);
@@ -156,7 +156,7 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
     try {
       final ok = api.clearv(schema.pointer, attributes, nullptr, error);
       _throwOnError(api, error, 'clear');
-      if (ok == 0) throw const LinuxKeyringException('密钥删除被拒绝');
+      if (ok == 0) throw const LinuxKeyringException('Xóa khóa bị từ chối');
     } finally {
       api.hashTableDestroy(attributes);
       calloc.free(error);
@@ -168,7 +168,7 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
     final service = api.serviceGetSync(0x2 | 0x4, nullptr, error);
     _throwOnError(api, error, 'service');
     if (service == nullptr) {
-      throw const LinuxKeyringException('密钥服务不可用');
+      throw const LinuxKeyringException('Dịch vụ khóa không khả dụng');
     }
     api.objectUnref(service);
   }
@@ -204,7 +204,7 @@ class LinuxLibsecretKeyStore implements SecureKeyStorage {
     final errorPointer = error.value;
     if (errorPointer == nullptr) return;
     final message = errorPointer.ref.message == nullptr
-        ? '未知错误'
+        ? 'Lỗi không rõ'
         : errorPointer.ref.message.toDartString();
     api.gErrorFree(errorPointer);
     error.value = nullptr;

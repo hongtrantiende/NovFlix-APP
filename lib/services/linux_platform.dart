@@ -108,7 +108,7 @@ class LinuxPlatform with WindowListener {
       }
       throw PlatformException(
         code: 'unsupported_platform',
-        message: 'Linux 实验版暂不支持此平台功能',
+        message: 'Bản Linux thử nghiệm chưa hỗ trợ tính năng này',
       );
     };
   }
@@ -267,7 +267,7 @@ class LinuxPlatform with WindowListener {
     final requestedAt = _exitRequestedAt;
     if (requestedAt == null) return;
     if (DateTime.now().difference(requestedAt) < exitRetryDelay) return;
-    AppLog.w('exit', '上次应用退出请求未生效，重试退出');
+    AppLog.w('exit', 'Yêu cầu thoát lần trước không có hiệu lực, thử thoát lại');
     _closing = false;
     _exitRequestedAt = null;
   }
@@ -281,7 +281,7 @@ class LinuxPlatform with WindowListener {
       try {
         await action();
       } catch (error, stack) {
-        AppLog.w('exit', 'Linux 关窗清理失败', error: error, stack: stack);
+        AppLog.w('exit', 'Dọn khi đóng cửa sổ trên Linux thất bại', error: error, stack: stack);
       }
     }
 
@@ -324,7 +324,7 @@ class LinuxPlatform with WindowListener {
     } catch (error, stack) {
       _closing = false;
       _exitRequestedAt = null;
-      AppLog.w('exit', 'Linux 应用退出失败', error: error, stack: stack);
+      AppLog.w('exit', 'Thoát ứng dụng trên Linux thất bại', error: error, stack: stack);
     }
   }
 }

@@ -147,11 +147,11 @@ class TextReplacementEngine {
   Future<void> validateRule(TextReplacementRule rule) => validateRules([rule]);
 
   Future<void> validateRules(List<TextReplacementRule> rules) async {
-    if (rules.length > 50) throw const FormatException('最多添加 50 条规则');
+    if (rules.length > 50) throw const FormatException('Thêm tối đa 50 quy tắc');
     final ids = <String>{};
     for (final rule in rules) {
       rule.validateStructure();
-      if (!ids.add(rule.id)) throw const FormatException('规则标识重复');
+      if (!ids.add(rule.id)) throw const FormatException('Trùng định danh quy tắc');
     }
     if (!rules.any((rule) => rule.isRegex)) return;
     await _run(null, '', rules, null);
@@ -245,16 +245,16 @@ class TextReplacementEngine {
     final subscription = port.listen((message) {
       if (done.isCompleted) return;
       if (message is Map && message['ready'] == true) {
-        timer = Timer(timeout, () => fail(const FormatException('替换规则执行超时')));
+        timer = Timer(timeout, () => fail(const FormatException('Thực thi quy tắc thay thế hết thời gian')));
       } else if (message is Map && message['error'] is String) {
         fail(FormatException(message['error'] as String));
       } else if (message is Map && message.containsKey('result')) {
         done.complete(message['result']);
       } else {
-        fail(const FormatException('替换任务异常退出'));
+        fail(const FormatException('Tác vụ thay thế thoát bất thường'));
       }
     });
-    cancellation?._onCancel = () => fail(const FormatException('替换任务已取消'));
+    cancellation?._onCancel = () => fail(const FormatException('Đã hủy tác vụ thay thế'));
     try {
       worker = await Isolate.spawn(
         _replacementWorker,
@@ -263,7 +263,7 @@ class TextReplacementEngine {
         onExit: port.sendPort,
       );
       if (cancellation?.cancelled == true) {
-        fail(const FormatException('替换任务已取消'));
+        fail(const FormatException('Đã hủy tác vụ thay thế'));
       }
       return await done.future;
     } finally {
@@ -299,7 +299,7 @@ String _expandTemplate(
   final out = StringBuffer();
   void append(String value) {
     if (maxLength != null && out.length + value.length > maxLength) {
-      throw const FormatException('替换结果超过大小限制');
+      throw const FormatException('Kết quả thay thế vượt giới hạn dung lượng');
     }
     out.write(value);
   }
@@ -323,7 +323,7 @@ String _expandTemplate(
       number = number * 10 + next;
       i++;
     }
-    if (number > groups) throw const FormatException('替换模板引用了不存在的捕获组');
+    if (number > groups) throw const FormatException('Mẫu thay thế tham chiếu nhóm không tồn tại');
     append(group(number));
   }
   return out.toString();
@@ -335,7 +335,7 @@ void _replacementWorker(
   final (port, source, title, rules) = args;
   port.send({'ready': true});
   try {
-    if (rules.length > 50) throw const FormatException('最多添加 50 条规则');
+    if (rules.length > 50) throw const FormatException('Thêm tối đa 50 quy tắc');
     final compiled = [for (final rule in rules) (rule, _compile(rule))];
     if (source == null) {
       port.send({'result': null});
@@ -383,7 +383,7 @@ void _replacementWorker(
                           match.end),
                 );
           if (RegExp(r'[\r\n\u0085\u2028\u2029]').hasMatch(replacement)) {
-            throw const FormatException('替换结果不能包含换行');
+            throw const FormatException('Kết quả thay thế không được chứa xuống dòng');
           }
           final projected =
               chapterLength -
@@ -395,7 +395,7 @@ void _replacementWorker(
               text.length -
               match.end;
           if (projected > limit || ++editCount > 200000) {
-            throw const FormatException('替换结果超过大小限制');
+            throw const FormatException('Kết quả thay thế vượt giới hạn dung lượng');
           }
           buffer.write(text.substring(cursor, match.start));
           final start = buffer.length;
@@ -419,7 +419,7 @@ void _replacementWorker(
     port.send({'result': changes});
   } catch (error) {
     port.send({
-      'error': error is FormatException ? error.message : '替换规则无效：$error',
+      'error': error is FormatException ? error.message : 'Quy tắc thay thế không hợp lệ: $error',
     });
   }
 }

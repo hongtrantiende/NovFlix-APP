@@ -43,16 +43,16 @@ class TaskTrailing extends StatelessWidget {
       DramaDownloadStatus.failed => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('失败', style: TextStyle(color: _deleteColor(palette))),
+          Text('Thất bại', style: TextStyle(color: _deleteColor(palette))),
           IconButton(
-            tooltip: '重试',
+            tooltip: 'Thử lại',
             onPressed: onRetry,
             icon: Icon(LucideIcons.rotate_cw, size: 20, color: palette.ink),
           ),
         ],
       ),
       DramaDownloadStatus.paused => IconButton(
-        tooltip: '继续下载',
+        tooltip: 'Tiếp tục tải',
         onPressed: onRetry,
         icon: Icon(LucideIcons.play, size: 20, color: palette.ink),
       ),
@@ -155,14 +155,14 @@ class _CachedDramaCardState extends State<CachedDramaCard> {
       key: ValueKey('drama-episode-${episode.itemId}'),
       icon: LucideIcons.play,
       title:
-          '${position == null ? '集号未知' : '第 ${position + 1} 集'}'
+          '${position == null ? '集号未知' : 'Tập ${position + 1}'}'
           '${episode.title.isEmpty ? '' : ' · ${episode.title}'}',
       subtitle:
           '${formatCacheBytes(episode.bytes)} · '
           '${episode.variantName.isEmpty ? '默认画质' : episode.variantName}',
       trailing: IconButton(
         key: ValueKey('drama-episode-delete-${episode.itemId}'),
-        tooltip: '删除该集',
+        tooltip: 'Xóa tập này',
         onPressed: () => widget.onDeleteEpisode(episode),
         icon: Icon(LucideIcons.trash, size: 20, color: _deleteColor(palette)),
       ),
@@ -201,14 +201,14 @@ class _CachedDramaCardState extends State<CachedDramaCard> {
             iconTile: true,
             title: summary.drama.title,
             subtitle:
-                '${summary.episodes.length} 集'
+                '${summary.episodes.length} tập'
                 ' · ${formatCacheBytes(summary.bytes)}',
             onTap: () => setState(() => _expanded = !_expanded),
             trailing: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  tooltip: '删除《${summary.drama.title}》缓存',
+                  tooltip: 'Xóa cache của «${summary.drama.title}»',
                   onPressed: widget.onDeleteDrama,
                   icon: Icon(
                     LucideIcons.trash,

@@ -328,7 +328,7 @@ extension _ReaderPageSelection on _ReaderPageState {
             } on Exception {
               if (action != ReaderParagraphAction.copy) rethrow;
               if (mounted && identical(_selection, selection)) {
-                _showMessage('复制失败，请重试');
+                _showMessage('Sao chép thất bại, thử lại');
               }
               return;
             }
@@ -437,7 +437,7 @@ extension _ReaderPageSelection on _ReaderPageState {
     switch (action) {
       case ReaderParagraphAction.copy:
         await Clipboard.setData(ClipboardData(text: selectedText));
-        if (mounted) _showMessage('已复制');
+        if (mounted) _showMessage('Đã sao chép');
       case ReaderParagraphAction.listen:
         final block = layout.blockAtOffset(selection.start);
         final textId = block?.textId;
@@ -456,9 +456,9 @@ extension _ReaderPageSelection on _ReaderPageState {
       case ReaderParagraphAction.bookmark:
         try {
           final bookmark = await _addBookmark(selection: selection);
-          if (mounted) _showMessage(bookmark == null ? '阅读位置尚未就绪' : '已保存书签');
+          if (mounted) _showMessage(bookmark == null ? '阅读位置尚未就绪' : 'Đã lưu thẻ đánh dấu');
         } catch (_) {
-          if (mounted) _showMessage('书签保存失败，请重试');
+          if (mounted) _showMessage('Lưu đánh dấu thất bại, thử lại');
         }
       case ReaderParagraphAction.underline:
       case ReaderParagraphAction.removeUnderline:
@@ -484,7 +484,7 @@ extension _ReaderPageSelection on _ReaderPageState {
           },
         );
       case ReaderParagraphAction.dictionary:
-        _showMessage('当前版本暂不支持字典查询');
+        _showMessage('Phiên bản này chưa hỗ trợ tra từ điển');
       case ReaderParagraphAction.browser:
         await openAppLink(context, selectedText);
       case ReaderParagraphAction.share:
@@ -493,7 +493,7 @@ extension _ReaderPageSelection on _ReaderPageState {
           text: selectedText,
         );
         if (mounted && outcome == ShareLaunchOutcome.unavailable) {
-          _showMessage('暂时无法打开系统分享面板');
+          _showMessage('Tạm không mở được bảng chia sẻ của hệ thống');
         }
       case ReaderParagraphAction.edit:
         await _editReaderContent();
@@ -506,13 +506,13 @@ extension _ReaderPageSelection on _ReaderPageState {
   ) async {
     final source = _selectionReplacementSource(selection, layout);
     if (source == null) {
-      _showMessage('快捷替换仅支持单段内不超过 2048 个字符的未改写原文');
+      _showMessage('Thay nhanh chỉ áp dụng cho văn gốc chưa viết lại, dài tối đa 2048 ký tự trong một đoạn');
       return;
     }
     await _replacementStore.load();
     if (!mounted) return;
     if (_replacementStore.snapshot.rules.length >= 50) {
-      _showMessage('替换规则已达 50 条，请先在正文替换设置中整理');
+      _showMessage('Đã đạt 50 quy tắc thay, hãy dọn trong thiết lập thay nội dung trước');
       return;
     }
     _readerPanelOpen = true;
@@ -525,7 +525,7 @@ extension _ReaderPageSelection on _ReaderPageState {
         barrierDismissible: false,
         builder: (dialogContext) => StatefulBuilder(
           builder: (context, setDialogState) => AlertDialog(
-            title: const Text('替换选中文字'),
+            title: const Text('Thay chữ đã chọn'),
             content: SizedBox(
               width: 460,
               child: SingleChildScrollView(
@@ -533,7 +533,7 @@ extension _ReaderPageSelection on _ReaderPageState {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text('原文匹配内容'),
+                    const Text('Nội dung khớp văn gốc'),
                     const SizedBox(height: 8),
                     SelectableText(source),
                     const SizedBox(height: 16),
@@ -543,8 +543,8 @@ extension _ReaderPageSelection on _ReaderPageState {
                       autofocus: true,
                       maxLength: 2048,
                       decoration: const InputDecoration(
-                        labelText: '替换内容',
-                        helperText: '留空会删除匹配文字；新规则优先应用于所有小说',
+                        labelText: 'Nội dung thay thế',
+                        helperText: 'Để trống sẽ xóa chữ khớp; quy tắc mới được áp dụng trước cho mọi tiểu thuyết',
                         helperMaxLines: 2,
                       ),
                     ),
@@ -562,7 +562,7 @@ extension _ReaderPageSelection on _ReaderPageState {
             actions: [
               TextButton(
                 onPressed: saving ? null : () => Navigator.pop(dialogContext),
-                child: const Text('取消'),
+                child: const Text('Hủy'),
               ),
               FilledButton(
                 onPressed: saving
@@ -587,19 +587,19 @@ extension _ReaderPageSelection on _ReaderPageState {
                           if (dialogContext.mounted) {
                             Navigator.pop(dialogContext);
                           }
-                          if (mounted) _showMessage('已保存并启用替换规则');
+                          if (mounted) _showMessage('Đã lưu và bật quy tắc thay');
                         } catch (failure) {
                           if (dialogContext.mounted) {
                             setDialogState(() {
                               saving = false;
                               error = failure is FormatException
                                   ? failure.message
-                                  : '替换规则保存失败，请重试';
+                                  : 'Lưu quy tắc thay thế thất bại, thử lại';
                             });
                           }
                         }
                       },
-                child: const Text('保存并启用'),
+                child: const Text('Lưu và bật'),
               ),
             ],
           ),
@@ -628,14 +628,14 @@ extension _ReaderPageSelection on _ReaderPageState {
     if (startLocation == null ||
         endLocation == null ||
         startLocation.paragraph != endLocation.paragraph) {
-      _showMessage('漏改了只能标在单个段落内');
+      _showMessage('Mục sửa sót chỉ có thể đánh dấu trong một đoạn');
       return;
     }
     final start = startLocation.offset;
     final end = endLocation.offset;
     final paragraph = startLocation.paragraph;
     if (end <= start || end > snapshot.paragraphEnd(paragraph)) {
-      _showMessage('漏改了只能标在单个段落内');
+      _showMessage('Mục sửa sót chỉ có thể đánh dấu trong một đoạn');
       return;
     }
     final created = await showAiMissedSheet(
@@ -650,7 +650,7 @@ extension _ReaderPageSelection on _ReaderPageState {
         unawaited(_onAiChanged());
       },
     );
-    if (created && mounted) _showMessage('已记录漏改了');
+    if (created && mounted) _showMessage('Đã ghi nhận chỗ sót sửa');
   }
 
   /// 划线 on the current selection. A whole-paragraph selection keeps the
@@ -707,7 +707,7 @@ extension _ReaderPageSelection on _ReaderPageState {
         }
       }
     } catch (_) {
-      if (mounted) _showMessage(add ? '划线保存失败，请重试' : '删除划线失败，请重试');
+      if (mounted) _showMessage(add ? '划线保存失败，请重试' : 'Xóa vạch gạch thất bại, hãy thử lại');
       return;
     }
     // The await can span a chapter switch; appending a record that belongs to
@@ -730,7 +730,7 @@ extension _ReaderPageSelection on _ReaderPageState {
             .toList();
       }
     });
-    _showMessage(add ? '已划线' : '已删除划线');
+    _showMessage(add ? '已划线' : 'Đã xóa vạch gạch');
   }
 
   Future<void> _toggleUnderline(
@@ -772,7 +772,7 @@ extension _ReaderPageSelection on _ReaderPageState {
         );
       }
     } catch (_) {
-      if (mounted) _showMessage(add ? '划线保存失败，请重试' : '取消划线失败，请重试');
+      if (mounted) _showMessage(add ? '划线保存失败，请重试' : 'Hủy gạch chân thất bại, hãy thử lại');
       return;
     }
     // The await can span a chapter switch; the ids belong to the chapter the
@@ -792,7 +792,7 @@ extension _ReaderPageSelection on _ReaderPageState {
       _underlines = next;
       ++_underlineRevision;
     });
-    _showMessage(add ? '已划线' : '已取消划线');
+    _showMessage(add ? '已划线' : 'Đã hủy gạch chân');
   }
 
   /// Loads the saved 划线 of this chapter: paragraph ids for the layout and

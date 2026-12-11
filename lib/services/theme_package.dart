@@ -20,10 +20,10 @@ class ThemeContrastIssue {
   final String textLabel;
   final double ratio;
 
-  String get brightnessLabel => brightness == Brightness.light ? '白天' : '夜间';
+  String get brightnessLabel => brightness == Brightness.light ? '白天' : 'Ban đêm';
 
   String get description =>
-      '$brightnessLabel · $surfaceLabel与$textLabel ${ratio.toStringAsFixed(2)}:1';
+      '$brightnessLabel · $surfaceLabel và $textLabel ${ratio.toStringAsFixed(2)}:1';
 }
 
 class ThemePackage {
@@ -123,10 +123,10 @@ class ThemePackage {
   List<ThemeContrastIssue> get contrastIssues => [
     for (final entry in [(Brightness.light, light), (Brightness.dark, dark)])
       for (final surface in [
-        ('背景', entry.$2.background),
-        ('卡片', entry.$2.card),
+        ('Nền', entry.$2.background),
+        ('Thẻ', entry.$2.card),
       ])
-        for (final text in [('正文', entry.$2.text), ('次要文字', entry.$2.muted)])
+        for (final text in [('Nội dung', entry.$2.text), ('Chữ phụ', entry.$2.muted)])
           if (ThemeColors.contrast(surface.$2, text.$2) < 4.5)
             ThemeContrastIssue(
               brightness: entry.$1,
@@ -265,23 +265,23 @@ class ThemeSeedSpec {
   static String paletteStyleLabel(String style) {
     switch (style) {
       case 'fidelity':
-        return '忠实';
+        return 'Tuyệt đối giữ nguyên';
       case 'vibrant':
-        return '鲜明';
+        return 'Rực rỡ';
       case 'expressive':
-        return '表现';
+        return 'Thể hiện';
       case 'neutral':
-        return '中性';
+        return 'Trung tính';
       case 'monochrome':
-        return '单色';
+        return 'Đơn sắc';
       case 'content':
-        return '内容';
+        return 'Nội dung';
       case 'rainbow':
-        return '彩虹';
+        return 'Cầu vồng';
       case 'fruitSalad':
-        return '果盘';
+        return 'Hoa quả';
       default:
-        return '柔和';
+        return 'Dịu nhẹ';
     }
   }
 

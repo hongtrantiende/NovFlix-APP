@@ -41,7 +41,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
   }
 
   Future<void> _pickAndImportZip() async {
-    const group = XTypeGroup(label: 'ZIP 插件包', extensions: ['zip']);
+    const group = XTypeGroup(label: 'Gói plugin ZIP', extensions: ['zip']);
     final file = await openFile(acceptedTypeGroups: [group]);
     if (file == null || !mounted) return;
     await _inspectAndConfirmInstall(file.path);
@@ -62,7 +62,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('读取内置示例插件失败：$e')));
+      ).showSnackBar(SnackBar(content: Text('Đọc plugin mẫu tích hợp thất bại: $e')));
     }
   }
 
@@ -73,8 +73,8 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
     } catch (e) {
       if (!mounted) return;
       final msg = e.toString().contains('Permission denied')
-          ? '无法读取该路径（系统存储权限受限），请通过系统文件选择器「导入 ZIP」选择文件。'
-          : 'ZIP 校验失败：$e';
+          ? 'Không đọc được đường dẫn này (quyền lưu trữ hệ thống bị hạn chế), hãy dùng trình chọn tệp của hệ thống ở mục "Nhập ZIP".'
+          : 'Kiểm tra ZIP thất bại: $e';
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
       return;
     }
@@ -83,7 +83,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(inspection.isOfficial ? '安装官方书源插件' : '安装第三方书源插件警告'),
+        title: Text(inspection.isOfficial ? '安装官方书源插件' : 'Cảnh báo khi cài plugin nguồn truyện bên thứ ba'),
         content: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -92,7 +92,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
               Text('${inspection.name}  v${inspection.version}'),
               const SizedBox(height: 4),
               Text(
-                'ID：${inspection.id}\n作者：${inspection.author}\n出品标识：${inspection.isOfficial ? "官方出品" : "第三方插件（非官方签名）"}',
+                'ID：${inspection.id}\n作者：${inspection.author}\n出品标识：${inspection.isOfficial ? "官方出品" : "Plugin bên thứ ba (không ký chính thức)"}',
                 style: Theme.of(ctx).textTheme.bodySmall,
               ),
               const SizedBox(height: 12),
@@ -105,7 +105,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: const Text(
-                    '该插件来自第三方，未持有官方出品签名。请确认来源可信后再安装。',
+                    'Plugin này từ bên thứ ba, không có chữ ký chính thức. Hãy xác nhận nguồn đáng tin trước khi cài.',
                     style: TextStyle(fontSize: 12),
                   ),
                 ),
@@ -130,7 +130,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
               ],
               const SizedBox(height: 10),
               Text(
-                '声明能力：${inspection.capabilities.join(", ")}\n普通网络域名：${inspection.httpHosts.isEmpty ? "无" : inspection.httpHosts.join(", ")}\n私有存储：${inspection.storage ? "是" : "否"}',
+                '声明能力：${inspection.capabilities.join(", ")}\n普通网络域名：${inspection.httpHosts.isEmpty ? "无" : inspection.httpHosts.join(", ")}\n私有存储：${inspection.storage ? "是" : "Không"}',
                 style: Theme.of(ctx).textTheme.bodySmall,
               ),
             ],
@@ -139,11 +139,11 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: const Text('已知晓风险，确认安装'),
+            child: const Text('Tôi đã hiểu rủi ro, xác nhận cài'),
           ),
         ],
       ),
@@ -160,7 +160,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text('安装失败：$e')));
+      ).showSnackBar(SnackBar(content: Text('Cài thất bại: $e')));
     }
   }
 
@@ -169,11 +169,11 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text('${plugin.name} 运行日志'),
+        title: Text('Nhật ký chạy ${plugin.name}'),
         content: SizedBox(
           width: double.maxFinite,
           child: logs.isEmpty
-              ? const Text('暂无日志（调用一次发现页后会记录）')
+              ? const Text('Chưa có nhật ký (sẽ ghi sau khi mở trang khám phá một lần)')
               : SingleChildScrollView(
                   child: Text(
                     logs.join('\n'),
@@ -187,7 +187,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('关闭'),
+            child: const Text('Đóng'),
           ),
         ],
       ),
@@ -199,7 +199,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
     final plugins = _manager.plugins;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('书源插件'),
+        title: const Text('Plugin nguồn truyện'),
         actions: [
           TextButton.icon(
             onPressed: () {
@@ -211,12 +211,12 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
               );
             },
             icon: const Icon(Icons.storefront),
-            label: const Text('插件商店'),
+            label: const Text('Cửa hàng plugin'),
           ),
           TextButton.icon(
             onPressed: _pickAndImportZip,
             icon: const Icon(Icons.add),
-            label: const Text('导入 ZIP'),
+            label: const Text('Nhập ZIP'),
           ),
         ],
       ),
@@ -228,7 +228,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
               actions: [
                 TextButton(
                   onPressed: () => setState(() => _statusMessage = null),
-                  child: const Text('知道了'),
+                  child: const Text('Đã hiểu'),
                 ),
               ],
             ),
@@ -241,14 +241,14 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           const Text(
-                            '尚未安装书源插件\n点击右上角「导入 ZIP」选择本地插件包，或一键体验内置示例',
+                            'Chưa cài plugin nguồn truyện\nNhấn "Nhập ZIP" ở góc trên bên phải để chọn gói plugin trên máy, hoặc dùng thử plugin mẫu tích hợp',
                             textAlign: TextAlign.center,
                           ),
                           const SizedBox(height: 16),
                           FilledButton.tonalIcon(
                             onPressed: _importBundledSample,
                             icon: const Icon(Icons.extension),
-                            label: const Text('安装内置示例插件'),
+                            label: const Text('Cài plugin mẫu tích hợp'),
                           ),
                         ],
                       ),
@@ -277,7 +277,7 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                     ),
                                   ),
                                   Chip(
-                                    label: Text(item.isOfficial ? '官方' : '第三方'),
+                                    label: Text(item.isOfficial ? '官方' : 'Bên thứ ba'),
                                     visualDensity: VisualDensity.compact,
                                   ),
                                   Switch(
@@ -316,11 +316,11 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                           ),
                                         );
                                       },
-                                      child: const Text('打开题材发现'),
+                                      child: const Text('Mở khám phá chủ đề'),
                                     ),
                                   const SizedBox(width: 4),
                                   PopupMenuButton<String>(
-                                    tooltip: '更多操作',
+                                    tooltip: 'Thao tác khác',
                                     onSelected: (action) {
                                       if (action == 'logs') {
                                         _showLogs(item);
@@ -334,15 +334,15 @@ class _PluginManagerPageState extends State<PluginManagerPage> {
                                     itemBuilder: (_) => const [
                                       PopupMenuItem(
                                         value: 'logs',
-                                        child: Text('查看运行日志'),
+                                        child: Text('Xem nhật ký chạy'),
                                       ),
                                       PopupMenuItem(
                                         value: 'sandbox_check',
-                                        child: Text('调试：运行沙箱拦截自检'),
+                                        child: Text('Gỡ lỗi: tự kiểm tra chặn sandbox'),
                                       ),
                                       PopupMenuItem(
                                         value: 'uninstall',
-                                        child: Text('卸载插件'),
+                                        child: Text('Gỡ cài đặt plugin'),
                                       ),
                                     ],
                                   ),

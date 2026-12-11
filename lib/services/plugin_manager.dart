@@ -254,11 +254,11 @@ class PluginManager extends ChangeNotifier {
   PluginInspection inspectZip(String zipPath) {
     final host = PluginHostFfi.tryOpen();
     if (host == null) {
-      throw StateError('WASM 插件宿主库（fq_plugin_host）未加载');
+      throw StateError('Chưa nạp thư viện host plugin WASM (fq_plugin_host)');
     }
     final res = host.inspectZip(zipPath);
     if (res['ok'] != true) {
-      throw StateError((res['error'] ?? 'ZIP 校验失败').toString());
+      throw StateError((res['error'] ?? 'Kiểm tra ZIP thất bại').toString());
     }
     return PluginInspection.fromNative(res);
   }
@@ -322,12 +322,12 @@ class PluginManager extends ChangeNotifier {
 
   Future<PluginDiscoverResult> discover(
     InstalledPlugin plugin, {
-    String genre = '全部',
+    String genre = 'Tất cả',
     int limit = 20,
   }) async {
     final host = PluginHostFfi.tryOpen();
     if (host == null) {
-      throw StateError('WASM 插件宿主库未加载');
+      throw StateError('Chưa nạp thư viện host plugin WASM');
     }
     final baseUrl = BackendService.instance.baseUrl;
     if (baseUrl.isNotEmpty) {
@@ -335,13 +335,13 @@ class PluginManager extends ChangeNotifier {
     }
     final loaded = host.loadPlugin(plugin.zipPath);
     if (loaded['ok'] != true) {
-      throw StateError((loaded['error'] ?? '插件加载失败').toString());
+      throw StateError((loaded['error'] ?? 'Nạp plugin thất bại').toString());
     }
     final res = host.invoke(plugin.id, 'discover', {
       'channel': 'short_drama',
       'category': 'all',
       'filters': {
-        'genre': genre == '全部' ? '0' : genre,
+        'genre': (genre == '全部' || genre == 'Tất cả') ? '0' : genre,
         'region': '0',
         'year': '0',
         'status': '0',
@@ -352,11 +352,11 @@ class PluginManager extends ChangeNotifier {
       'limit': limit,
     });
     if (res['ok'] != true) {
-      throw StateError((res['error'] ?? '插件调用失败').toString());
+      throw StateError((res['error'] ?? 'Gọi plugin thất bại').toString());
     }
     final envelope = jsonDecode((res['response'] ?? '{}').toString()) as Map;
     if (envelope['ok'] != true) {
-      throw StateError((envelope['error'] ?? '插件返回错误').toString());
+      throw StateError((envelope['error'] ?? 'Plugin trả về lỗi').toString());
     }
     final data = (envelope['data'] as Map).cast<String, dynamic>();
     final rawItems = (data['items'] as List?) ?? const [];

@@ -73,13 +73,13 @@ class EpisodeSource {
         .toString()
         .trim();
     if (rawUrl.isEmpty) rawUrl = _extractVideoUrl(response);
-    if (rawUrl.isEmpty) throw ApiException('获取播放地址失败');
+    if (rawUrl.isEmpty) throw ApiException('Không lấy được địa chỉ phát');
     final url = ApiClient.instance.absoluteUrl(rawUrl);
     final uri = Uri.tryParse(url);
     if (uri == null ||
         (uri.scheme != 'http' && uri.scheme != 'https') ||
         uri.host.isEmpty) {
-      throw ApiException('获取播放地址失败');
+      throw ApiException('Không lấy được địa chỉ phát');
     }
     final variants = <EpisodeVariant>[];
     final rawVariants = data['variants'];

@@ -240,12 +240,12 @@ class BookGridGeometry {
     responsiveColumns,
   );
   String get status => requested.size != null
-      ? '${requested.label}封面'
+      ? 'Ảnh bìa ${requested.label}'
       : adjusted
       ? effective == null
-            ? '已设 ${requested.label}；当前自动布局（窗口或字号限制）'
-            : '已设 ${requested.label}；当前 ${effective!.label}（窗口或字号限制）'
-      : '每屏 ${effective!.columns} 列 × ${effective!.rows} 行';
+            ? 'Đã đặt ${requested.label}; bố cục tự động hiện tại (do cửa sổ hoặc cỡ chữ giới hạn)'
+            : 'Đã đặt ${requested.label}; hiện là ${effective!.label} (do cửa sổ hoặc cỡ chữ giới hạn)'
+      : 'Mỗi màn ${effective!.columns} cột × ${effective!.rows} hàng';
 }
 
 class BookGridScope extends InheritedWidget {

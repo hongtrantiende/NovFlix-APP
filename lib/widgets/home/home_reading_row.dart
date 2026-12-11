@@ -47,16 +47,16 @@ class ReadingNow {
         (entry['lastChapterTitle'] ?? entry['chapterTitle'])?.toString() ?? '';
     final String detail;
     if (chapter.isNotEmpty) {
-      detail = '${audio ? '听到' : '读到'} $chapter';
+      detail = '${audio ? '听到' : 'Đã đọc'} $chapter';
     } else if (value > 0) {
-      detail = '${audio ? '已听' : '已读'} ${(value * 100).toInt()}%';
+      detail = '${audio ? '已听' : 'Đã đọc'} ${(value * 100).toInt()}%';
     } else {
-      detail = audio ? '上次收听' : '上次阅读';
+      detail = audio ? '上次收听' : 'Lần đọc trước';
     }
     return ReadingNow(
       item: MediaItem(
         id: historyContentId(entry),
-        title: entry['title']?.toString() ?? '未知作品',
+        title: entry['title']?.toString() ?? 'Tác phẩm không rõ',
         cover: entry['cover']?.toString() ?? '',
         author: entry['author']?.toString() ?? '',
         badge: '',
@@ -66,7 +66,7 @@ class ReadingNow {
         seriesId: entry['seriesId']?.toString(),
         episodeId: entry['episodeId']?.toString(),
       ),
-      verb: audio ? '继续收听' : '继续阅读',
+      verb: audio ? '继续收听' : 'Tiếp tục đọc',
       detail: detail,
       progress: value,
       detailIsProgress: chapter.isEmpty && value > 0,
@@ -239,7 +239,7 @@ class HomeContinueRow extends StatelessWidget {
                   LucideIcons.x,
                   size: 15,
                   color: palette.muted,
-                  semanticLabel: '隐藏继续阅读',
+                  semanticLabel: 'Ẩn "Tiếp tục đọc"',
                 ),
               ),
             ),

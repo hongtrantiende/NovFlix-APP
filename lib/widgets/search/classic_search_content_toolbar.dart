@@ -54,7 +54,7 @@ class ClassicSearchContentToolbar extends StatelessWidget {
               children: [
                 if (shuqi)
                   Text(
-                    '书旗来源暂不提供评分',
+                    'Nguồn Shuqi chưa cung cấp điểm đánh giá',
                     style: TextStyle(
                       fontSize: 12,
                       height: 1.2,
@@ -66,7 +66,7 @@ class ClassicSearchContentToolbar extends StatelessWidget {
                 const Spacer(),
                 IconButton(
                   key: const Key('search-layout-toggle'),
-                  tooltip: listView ? '切换为封面视图' : '切换为无封面列表',
+                  tooltip: listView ? '切换为封面视图' : 'Chuyển sang danh sách không ảnh bìa',
                   onPressed: onToggleLayout,
                   padding: EdgeInsets.zero,
                   iconSize: 19,
@@ -97,7 +97,7 @@ class ClassicSearchContentToolbar extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(left: homeGutter, bottom: 8),
             child: Text(
-              '筛选已加载结果，未评分作品不计入；可继续加载更多。',
+              'Lọc trong kết quả đã tải, tác phẩm chưa được chấm sẽ không tính; có thể tải thêm.',
               style: TextStyle(fontSize: 11.5, color: palette.muted),
             ),
           ),
@@ -129,9 +129,9 @@ class ClassicSearchContentToolbar extends StatelessWidget {
           color: active ? palette.accentText : palette.muted,
         ),
         items: const [
-          DropdownMenuItem(value: 0, child: Text('评分不限')),
-          DropdownMenuItem(value: 8, child: Text('8 分及以上')),
-          DropdownMenuItem(value: 9, child: Text('9 分及以上')),
+          DropdownMenuItem(value: 0, child: Text('Không lọc điểm')),
+          DropdownMenuItem(value: 8, child: Text('Từ 8 điểm trở lên')),
+          DropdownMenuItem(value: 9, child: Text('Từ 9 điểm trở lên')),
         ],
         onChanged: scoreEnabled
             ? (value) {
@@ -159,7 +159,7 @@ class ClassicSearchIdLookupHint extends StatelessWidget {
         children: [
           Expanded(
             child: Text(
-              '按作品 ID 查找',
+              'Tìm theo ID tác phẩm',
               style: TextStyle(fontSize: 12, height: 1.2, color: palette.muted),
             ),
           ),
@@ -172,7 +172,7 @@ class ClassicSearchIdLookupHint extends StatelessWidget {
               tapTargetSize: MaterialTapTargetSize.shrinkWrap,
             ),
             child: const Text(
-              '按关键词搜索',
+              'Tìm theo từ khóa',
               style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600),
             ),
           ),

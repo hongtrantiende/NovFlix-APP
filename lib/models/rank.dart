@@ -34,7 +34,8 @@ class RankTab {
   bool get isDrama => isDramaName(name);
 
   static bool isDramaName(String name) =>
-      name.contains('短剧') || name.contains('漫剧');
+      (name.contains('短剧') || name.contains('Phim ngắn')) ||
+      (name.contains('漫剧') || name.contains('Truyện động'));
 }
 
 /// A rank sub-category, e.g. 全部 / 穿越 / 系统.

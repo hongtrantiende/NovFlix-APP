@@ -64,16 +64,16 @@ extension _ReaderPageVideo on _ReaderPageState {
       final api = ApiClient.instance;
       final (directory, detail) = await api.withCancellation(request, () async {
         return (
-          await api.directory(seriesId, tab: '短剧'),
+          await api.directory(seriesId, tab: 'Phim ngắn'),
           await api.seriesDetail(seriesId),
         );
       });
       final episodes = await loadVideoCatalogue(
         seriesId: seriesId,
-        tab: '短剧',
+        tab: 'Phim ngắn',
         loader: () => parseDirectoryAsync(directory),
       );
-      if (episodes.isEmpty) throw const ApiException('暂无可播放的改编剧集');
+      if (episodes.isEmpty) throw const ApiException('Chưa có tập chuyển thể để phát');
       Map<String, dynamic>? saved;
       try {
         saved = await PlayerHistory(_readerStore).load(seriesId);
@@ -93,7 +93,7 @@ extension _ReaderPageVideo on _ReaderPageState {
       final resumeIndex = resumeEpisodeIndex(saved, episodes);
       final index = mappedIndex >= 0 ? mappedIndex : resumeIndex ?? 0;
       if (episodes[index].disabled) {
-        throw const ApiException('该剧集暂不可播放');
+        throw const ApiException('Tập này tạm không phát được');
       }
       String? message;
       if (sync) {
@@ -101,14 +101,14 @@ extension _ReaderPageVideo on _ReaderPageState {
           (chapter) => chapter.itemId == match.lastMatchedChapterId,
         );
         message = mappedIndex >= 0
-            ? '已定位在读章节剧情'
+            ? 'Đã nhảy đến nội dung truyện của chương đang đọc'
             : resumeIndex == null
-            ? '暂无本章剧情，将从首集播放'
+            ? 'Chưa có tập cho chương này, sẽ phát từ tập đầu'
             : maxIndex >= 0 &&
                   widget.chapters.indexWhere((c) => c.itemId == chapterId) >
                       maxIndex
-            ? '暂无后续章节剧情，已定位上次在看'
-            : '暂无本章剧情，已定位上次在看';
+            ? 'Chưa có nội dung truyện các chương sau, đã nhảy đến chỗ đang xem'
+            : 'Chưa có nội dung truyện chương này, đã nhảy đến chỗ đang xem';
       }
       _captureScrollProgress();
       await _persistProgress();
@@ -152,7 +152,7 @@ extension _ReaderPageVideo on _ReaderPageState {
       );
     } catch (_) {
       if (mounted && !request.isCancelled) {
-        _showMessage('改编剧暂时无法打开，请稍后重试');
+        _showMessage('Không mở được bản chuyển thể, hãy thử lại sau');
       }
     } finally {
       if (mounted && identical(_videoOpenRequest, request)) {

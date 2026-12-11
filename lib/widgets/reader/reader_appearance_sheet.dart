@@ -328,7 +328,7 @@ class _ReaderAppearanceSheetState
       if (mounted && !_closing) {
         ScaffoldMessenger.maybeOf(
           context,
-        )?.showSnackBar(const SnackBar(content: Text('图片导入失败')));
+        )?.showSnackBar(const SnackBar(content: Text('Nhập ảnh thất bại')));
       }
     }
   }
@@ -408,8 +408,8 @@ class _ReaderAppearanceSheetState
           ),
           child: ReaderSettingsSheetFrame(
             preset: preset,
-            title: '阅读设置',
-            closeTooltip: '关闭排版设置',
+            title: 'Cài đặt đọc',
+            closeTooltip: 'Đóng thiết lập trình bày',
             scrollKey: const ValueKey('reader-appearance-scroll'),
             maxHeightFactor: .82,
             onClose: _flushAll,
@@ -425,8 +425,8 @@ class _ReaderAppearanceSheetState
               const ReaderSettingsDivider(),
               ReaderTurnSettings(value: value, onChanged: _apply),
               _spacingRow(),
-              ReaderSettingsNavRow(label: '详细排版与标题', onTap: _openTypography),
-              ReaderSettingsNavRow(label: '三模式颜色与背景', onTap: _openColors),
+              ReaderSettingsNavRow(label: 'Chi tiết kiểu chữ và tiêu đề', onTap: _openTypography),
+              ReaderSettingsNavRow(label: 'Màu và nền cho ba chế độ', onTap: _openColors),
               ..._styleEntries(),
               const ReaderSettingsDivider(),
               _classicActionsRow(),
@@ -479,7 +479,7 @@ class _ReaderAppearanceSheetState
     }
 
     return ReaderSettingsRow(
-      label: '亮度',
+      label: 'Độ sáng',
       child: LayoutBuilder(
         builder: (context, constraints) {
           final slider = Slider(
@@ -498,7 +498,7 @@ class _ReaderAppearanceSheetState
               flushPreferences();
             },
             semanticFormatterCallback: (level) =>
-                '亮度 ${(level * 100).round()}%',
+                'Độ sáng ${(level * 100).round()}%',
           );
           final follow = TextButton(
             key: const ValueKey('reader-follow-system'),
@@ -508,7 +508,7 @@ class _ReaderAppearanceSheetState
                   : _displayPreset.mutedTextColor,
             ),
             onPressed: _toggleFollowSystem,
-            child: const Text('跟随系统', style: TextStyle(fontSize: 12)),
+            child: const Text('Theo hệ thống', style: TextStyle(fontSize: 12)),
           );
           if (constraints.maxWidth < 220) {
             return Column(
@@ -537,7 +537,7 @@ class _ReaderAppearanceSheetState
     }
 
     return ReaderSettingsRow(
-      label: '正文压暗',
+      label: 'Làm mờ nội dung',
       child: Slider(
         key: key,
         value: value.negativeBrightness,
@@ -552,7 +552,7 @@ class _ReaderAppearanceSheetState
   }
 
   Widget _classicFontSizeRow() => ReaderSettingsRow(
-    label: '字号',
+    label: 'Cỡ chữ',
     child: _ClassicFontSizeStepper(
       value: value.fontSize,
       onChanged: (size) => _apply(value.copyWith(fontSize: size)),
@@ -560,7 +560,7 @@ class _ReaderAppearanceSheetState
   );
 
   Widget _classicBackgroundRow(ReaderThemePreset preset) => ReaderSettingsRow(
-    label: '背景',
+    label: 'Nền',
     child: LayoutBuilder(
       builder: (context, constraints) {
         final count = ReaderThemePreset.values.length + 1;
@@ -582,7 +582,7 @@ class _ReaderAppearanceSheetState
   Widget _classicBackgroundLockNotice(ReaderThemePreset preset) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
     child: Text(
-      widget.einkOverride ? '全局墨水屏模式已开启，背景跟随全局设置' : '全局 OLED 纯黑已开启，背景跟随全局设置',
+      widget.einkOverride ? '全局墨水屏模式已开启，背景跟随全局设置' : 'Đang bật đen tuyệt đối OLED toàn cục, nền theo cài đặt chung',
       style: TextStyle(
         color: preset.paletteOf(context).mutedTextColor,
         fontSize: 12,
@@ -604,7 +604,7 @@ class _ReaderAppearanceSheetState
     return Semantics(
       selected: selected,
       button: true,
-      label: '${choice.label}阅读背景',
+      label: 'Nền đọc ${choice.label}',
       child: InkWell(
         key: ValueKey('reader-theme-${choice.name}'),
         onTap: _backgroundLocked
@@ -642,7 +642,7 @@ class _ReaderAppearanceSheetState
             ),
             alignment: Alignment.center,
             child: Text(
-              '阅',
+              'Đọc',
               style: TextStyle(
                 color: choice.textColor,
                 fontSize: diameter * 13 / 38,
@@ -659,7 +659,7 @@ class _ReaderAppearanceSheetState
     return Semantics(
       selected: selected,
       button: true,
-      label: '自定义图片阅读背景',
+      label: 'Ảnh nền đọc tùy chỉnh',
       child: InkWell(
         key: const ValueKey('reader-theme-customImage'),
         onTap: _backgroundLocked
@@ -705,7 +705,7 @@ class _ReaderAppearanceSheetState
     children: [
       if (classic)
         ReaderSettingsRow(
-          label: '遮罩浓度',
+          label: 'Độ mờ lớp phủ',
           child: Slider(
             key: const ValueKey('reader-custom-image-overlay-opacity'),
             value: value.customImageOverlayOpacity,
@@ -716,13 +716,13 @@ class _ReaderAppearanceSheetState
                 _apply(value.copyWith(customImageOverlayOpacity: opacity)),
             onChangeEnd: (_) => flushPreferences(),
             semanticFormatterCallback: (opacity) =>
-                '遮罩浓度 ${(opacity * 100).round()}%',
+                'Độ đậm lớp phủ ${(opacity * 100).round()}%',
           ),
         )
       else
         _slider(
           id: 'reader-custom-image-overlay-opacity',
-          label: '遮罩浓度',
+          label: 'Độ mờ lớp phủ',
           current: value.customImageOverlayOpacity,
           min: 0,
           max: .8,
@@ -746,13 +746,13 @@ class _ReaderAppearanceSheetState
         children: [
           ReaderSettingsChip(
             key: const ValueKey('reader-image-text-dark'),
-            label: '深色文字',
+            label: 'Chữ màu tối',
             selected: !value.customImageLightText,
             onTap: () => _apply(value.copyWith(customImageLightText: false)),
           ),
           ReaderSettingsChip(
             key: const ValueKey('reader-image-text-light'),
-            label: '浅色文字',
+            label: 'Chữ màu sáng',
             selected: value.customImageLightText,
             onTap: () => _apply(value.copyWith(customImageLightText: true)),
           ),
@@ -767,7 +767,7 @@ class _ReaderAppearanceSheetState
                 key: const ValueKey('reader-custom-image-replace'),
                 onPressed: _openBackgroundImagePicker,
                 icon: const Icon(LucideIcons.replace, size: 16),
-                label: const Text('更换图片'),
+                label: const Text('Đổi ảnh'),
               ),
             ),
             Expanded(
@@ -775,7 +775,7 @@ class _ReaderAppearanceSheetState
                 key: const ValueKey('reader-custom-image-delete'),
                 onPressed: _deleteBackgroundImage,
                 icon: const Icon(LucideIcons.trash, size: 16),
-                label: const Text('删除图片'),
+                label: const Text('Xóa ảnh'),
               ),
             ),
           ],
@@ -803,7 +803,7 @@ class _ReaderAppearanceSheetState
           icon: widget.autoTurnActive
               ? LucideIcons.sliders_horizontal
               : LucideIcons.circle_play,
-          label: widget.autoTurnActive ? '管理自动阅读' : '自动翻页',
+          label: widget.autoTurnActive ? '管理自动阅读' : 'Tự lật trang',
           onTap: widget.onAutoTurn == null
               ? null
               : () => _close(widget.onAutoTurn),
@@ -811,13 +811,13 @@ class _ReaderAppearanceSheetState
         _classicActionButton(
           key: const ValueKey('reader-font-picker'),
           icon: LucideIcons.type,
-          label: '字体',
+          label: 'Phông chữ',
           onTap: _openFontPicker,
         ),
         _classicActionButton(
           key: const ValueKey('reader-more-appearance'),
           icon: LucideIcons.sliders_horizontal,
-          label: '更多设置',
+          label: 'Cài đặt khác',
           trailing: true,
           onTap: _openMore,
         ),
@@ -825,7 +825,7 @@ class _ReaderAppearanceSheetState
           _classicActionButton(
             key: const ValueKey('reader-settings-marks'),
             icon: LucideIcons.bookmark,
-            label: '书签',
+            label: 'Đánh dấu',
             onTap: () => _close(widget.onMarks),
           ),
       ],
@@ -891,12 +891,12 @@ class _ReaderAppearanceSheetState
   List<Widget> _styleEntries() => [
     if (widget.onPresets != null)
       ReaderSettingsNavRow(
-        label: '阅读预设',
+        label: 'Cấu hình đọc',
         onTap: () => _close(widget.onPresets),
       ),
     if (widget.onAdvanced != null)
       ReaderSettingsNavRow(
-        label: '高级样式',
+        label: 'Kiểu nâng cao',
         onTap: () => _close(widget.onAdvanced),
       ),
   ];
@@ -912,8 +912,8 @@ class _ReaderAppearanceSheetState
           preset: _displayPreset,
           child: ReaderSettingsSheetFrame(
             preset: _displayPreset,
-            title: '详细排版与标题',
-            closeTooltip: '关闭排版',
+            title: 'Chi tiết kiểu chữ và tiêu đề',
+            closeTooltip: 'Đóng trình bày',
             scrollKey: const ValueKey('reader-full-typography'),
             onClose: _flushAll,
             children: [
@@ -944,8 +944,8 @@ class _ReaderAppearanceSheetState
           preset: _displayPreset,
           child: ReaderSettingsSheetFrame(
             preset: _displayPreset,
-            title: '三模式颜色与背景',
-            closeTooltip: '关闭颜色',
+            title: 'Màu và nền cho ba chế độ',
+            closeTooltip: 'Đóng màu sắc',
             scrollKey: const ValueKey('reader-full-colors'),
             onClose: _flushAll,
             children: [
@@ -1006,25 +1006,25 @@ class _ReaderAppearanceSheetState
   List<ReaderSettingsCategory> get _categories => [
     ReaderSettingsCategory(
       'font',
-      '字体',
+      'Phông chữ',
       CupertinoIcons.textformat,
-      '${value.fontSize.round()} pt · ${value.fontWeight} 字重',
+      '${value.fontSize.round()} pt · nặng ${value.fontWeight}',
     ),
     ReaderSettingsCategory(
       'paragraph',
-      '段落',
+      'Đoạn văn',
       CupertinoIcons.text_alignleft,
-      '${value.lineHeight.toStringAsFixed(1)} 倍行距',
+      'Giãn dòng ${value.lineHeight.toStringAsFixed(1)}',
     ),
     const ReaderSettingsCategory(
       'page',
-      '屏幕',
+      'Màn hình',
       CupertinoIcons.rectangle,
-      '页边距 · 状态栏 · 阅读信息',
+      'Lề trang · thanh trạng thái · thông tin đọc',
     ),
     ReaderSettingsCategory(
       'theme',
-      '主题',
+      'Chủ đề',
       CupertinoIcons.paintbrush,
       _displayPreset.label,
     ),
@@ -1032,39 +1032,39 @@ class _ReaderAppearanceSheetState
     // 外观网格里，否则页面模式与翻页动画没有入口。
     ReaderSettingsCategory(
       'turn',
-      '翻页',
+      'Lật trang',
       CupertinoIcons.arrow_left_right,
-      value.pageMode == ReaderPageMode.scroll ? '滚动 · 跨章设置' : '翻页动画 · 页面模式',
+      value.pageMode == ReaderPageMode.scroll ? '滚动 · 跨章设置' : 'Hiệu ứng lật · kiểu trang',
     ),
     if (widget.initialSection != ReaderSettingsSection.appearance) ...[
       const ReaderSettingsCategory(
         'listening',
-        '听书',
+        'Nghe sách',
         CupertinoIcons.headphones,
-        '跟随翻页 · 朗读高亮',
+        'Theo lật trang · tô sáng khi đọc',
       ),
       ReaderSettingsCategory(
         'operations',
-        '操作',
+        'Thao tác',
         CupertinoIcons.hand_draw,
-        isLinuxDesktop ? '点击区域 · 正文替换' : '点击区域 · 音量键 · 正文替换',
+        isLinuxDesktop ? '点击区域 · 正文替换' : 'Vùng chạm · phím âm lượng · thay nội dung',
       ),
       if (widget.onMarks != null)
         const ReaderSettingsCategory(
           'bookmarks',
-          '书签',
+          'Đánh dấu',
           CupertinoIcons.bookmark,
-          '保存阅读位置与摘录',
+          'Lưu vị trí đọc và trích dẫn',
         ),
     ],
   ];
 
   String get _title => _category == null
       ? widget.initialSection == ReaderSettingsSection.appearance
-            ? '外观'
-            : '阅读设置'
+            ? 'Giao diện'
+            : 'Cài đặt đọc'
       : _categories.where((item) => item.id == _category).firstOrNull?.title ??
-            '阅读设置';
+            'Cài đặt đọc';
 
   Widget _typography(ReaderTypographyCategory category) =>
       ReaderTypographySettings(
@@ -1109,10 +1109,10 @@ class _ReaderAppearanceSheetState
         ReaderSettingsNavRow(
           key: const ValueKey('reader-font-picker'),
           label: value.builtinSerifFont
-              ? '字体 · 宋体'
+              ? 'Phông · Tống thể'
               : value.fontName.isEmpty
-              ? '字体'
-              : '字体 · ${value.fontName}',
+              ? 'Phông chữ'
+              : 'Phông · ${value.fontName}',
           onTap: _openFontPicker,
         ),
       ),
@@ -1143,8 +1143,8 @@ class _ReaderAppearanceSheetState
         _adjustment(
           Text(
             widget.einkOverride
-                ? '全局墨水屏模式已开启，背景跟随全局设置'
-                : '全局 OLED 纯黑已开启，背景跟随全局设置',
+                ? 'Đang bật màn hình mực toàn cục, nền theo cài đặt chung'
+                : 'Đang bật đen tuyệt đối OLED toàn cục, nền theo cài đặt chung',
             style: TextStyle(
               color: _displayPreset.mutedTextColor,
               fontSize: 12,
@@ -1222,8 +1222,8 @@ class _ReaderAppearanceSheetState
                               label:
                                   widget.initialSection ==
                                       ReaderSettingsSection.appearance
-                                  ? '返回外观分类'
-                                  : '返回阅读设置分类',
+                                  ? 'Về nhóm diện mạo'
+                                  : 'Về nhóm thiết lập đọc',
                               onPressed: _returnCategories,
                             )
                           else
@@ -1240,7 +1240,7 @@ class _ReaderAppearanceSheetState
                           GlassIconButton(
                             key: const ValueKey('reader-settings-close'),
                             icon: CupertinoIcons.xmark,
-                            label: '关闭$_title',
+                            label: 'Đóng $_title',
                             onPressed: _close,
                           ),
                         ],
@@ -1359,7 +1359,7 @@ class _ReaderAppearanceSheetState
     return _adjustment(
       ReaderValueSlider(
         sliderKey: key,
-        label: '亮度',
+        label: 'Độ sáng',
         value: value.followSystemBrightness
             ? widget.systemBrightness ?? value.brightness
             : value.brightness,
@@ -1382,7 +1382,7 @@ class _ReaderAppearanceSheetState
 
   Widget _negativeBrightnessSlider() => _slider(
     id: 'reader-negative-brightness',
-    label: '正文压暗',
+    label: 'Làm mờ nội dung',
     current: value.negativeBrightness,
     min: ReaderPreferences.minNegativeBrightness,
     max: ReaderPreferences.maxNegativeBrightness,
@@ -1414,14 +1414,14 @@ class _ReaderAppearanceSheetState
       compact: true,
       selected: value.followSystemBrightness,
       onPressed: _toggleFollowSystem,
-      child: const Text('跟随系统', style: TextStyle(fontSize: 12)),
+      child: const Text('Theo hệ thống', style: TextStyle(fontSize: 12)),
     ),
   );
 
   Widget _autoTurn() => _adjustment(
     ReaderSettingsNavRow(
       key: const ValueKey('reader-auto-turn'),
-      label: widget.autoTurnActive ? '管理自动阅读' : '自动翻页',
+      label: widget.autoTurnActive ? '管理自动阅读' : 'Tự lật trang',
       icon: widget.autoTurnActive
           ? LucideIcons.sliders_horizontal
           : LucideIcons.circle_play,
@@ -1430,13 +1430,13 @@ class _ReaderAppearanceSheetState
   );
 
   Widget _spacingRow() => ReaderSettingsRow(
-    label: '间距',
+    label: 'Khoảng cách',
     child: ReaderSettingsChipRow(
       children: [
         for (final option in const [
-          ('compact', '紧凑', 1.5, 6.0, 12.0, 8.0),
-          ('standard', '标准', 1.2, 2.0, 20.0, 16.0),
-          ('loose', '宽松', 1.6, 20.0, 32.0, 28.0),
+          ('compact', 'Chặt', 1.5, 6.0, 12.0, 8.0),
+          ('standard', 'Chuẩn', 1.2, 2.0, 20.0, 16.0),
+          ('loose', 'Lỏng', 1.6, 20.0, 32.0, 28.0),
         ])
           ReaderSettingsChip(
             key: ValueKey('reader-spacing-${option.$1}'),
@@ -1479,7 +1479,7 @@ class _ReaderAppearanceSheetState
                     (!value.useCustomImage &&
                         value.customBackgroundColor == null)),
             button: true,
-            label: '${choice.label}阅读背景',
+            label: 'Nền đọc ${choice.label}',
             child: GlassTextButton(
               key: ValueKey('reader-theme-${choice.name}'),
               selected:
@@ -1526,7 +1526,7 @@ class _ReaderAppearanceSheetState
       selected: selected,
       button: !_backgroundLocked,
       enabled: !_backgroundLocked,
-      label: '自定义图片阅读背景',
+      label: 'Ảnh nền đọc tùy chỉnh',
       child: GlassTextButton(
         key: const ValueKey('reader-theme-customImage'),
         selected: selected,
@@ -1553,7 +1553,7 @@ class _ReaderAppearanceSheetState
           children: [
             const Icon(LucideIcons.image, size: 18),
             const SizedBox(width: 6),
-            const Text('自定义图片'),
+            const Text('Ảnh tùy chỉnh'),
           ],
         ),
       ),
@@ -1622,7 +1622,7 @@ class _ClassicFontSizeStepper extends StatelessWidget {
             glyph: 'A−',
             fontSize: 14,
             target: previous,
-            tooltip: '减小字号',
+            tooltip: 'Giảm cỡ chữ',
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -1639,7 +1639,7 @@ class _ClassicFontSizeStepper extends StatelessWidget {
             glyph: 'A+',
             fontSize: 20,
             target: next,
-            tooltip: '增大字号',
+            tooltip: 'Tăng cỡ chữ',
           ),
         ],
       ),

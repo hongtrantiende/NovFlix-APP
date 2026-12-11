@@ -4,16 +4,16 @@ const double _classicTouchTarget = 48;
 
 /// Three-layout controls ported from f329399's library_shelf_widgets.dart.
 enum _ClassicMenuAction {
-  importBook('导入图书', LucideIcons.plus),
-  cachedBooks('离线缓存', LucideIcons.download),
-  switchGrid('切换为宫格', LucideIcons.layout_grid, BookshelfLayout.grid),
-  switchDouble('切换为双列', LucideIcons.columns_2, BookshelfLayout.doubleColumn),
-  switchList('切换为列表', LucideIcons.list, BookshelfLayout.list),
-  filter('排序与筛选', Icons.filter_list),
-  categories('分类与分组', LucideIcons.folder),
-  clearFilters('清除筛选', Icons.filter_alt_off_outlined),
-  edit('编辑书架', LucideIcons.pencil),
-  clearHistory('清空历史', LucideIcons.trash);
+  importBook('Nhập sách', LucideIcons.plus),
+  cachedBooks('Bộ nhớ ngoại tuyến', LucideIcons.download),
+  switchGrid('Chuyển sang lưới', LucideIcons.layout_grid, BookshelfLayout.grid),
+  switchDouble('Chuyển sang hai cột', LucideIcons.columns_2, BookshelfLayout.doubleColumn),
+  switchList('Chuyển sang danh sách', LucideIcons.list, BookshelfLayout.list),
+  filter('Sắp xếp và lọc', Icons.filter_list),
+  categories('Phân loại và nhóm', LucideIcons.folder),
+  clearFilters('Xóa bộ lọc', Icons.filter_alt_off_outlined),
+  edit('Sửa giá sách', LucideIcons.pencil),
+  clearHistory('Xóa lịch sử', LucideIcons.trash);
 
   const _ClassicMenuAction(this.label, this.icon, [this.layout]);
   final String label;
@@ -241,7 +241,7 @@ class _ClassicLayoutPicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Tooltip(
-    message: '切换版式',
+    message: 'Đổi kiểu bố cục',
     child: _ClassicToolbarPill(
       key: const Key('shelf-layout-picker'),
       palette: palette,
@@ -297,11 +297,11 @@ class _ClassicGroupChip extends StatelessWidget {
     return Semantics(
       button: true,
       selected: active,
-      label: '书架分组：$label',
+      label: 'Nhóm giá sách: $label',
       onTap: onTap,
       excludeSemantics: true,
       child: Tooltip(
-        message: '书架分组：$label',
+        message: 'Nhóm giá sách: $label',
         triggerMode: TooltipTriggerMode.manual,
         child: _ClassicToolbarPill(
           palette: palette,
@@ -505,7 +505,7 @@ class _ClassicEmptyNotice extends StatelessWidget {
                 onPressed: onCachedBooks,
                 style: TextButton.styleFrom(foregroundColor: palette.muted),
                 icon: const Icon(LucideIcons.download, size: 16),
-                label: const Text('查看已缓存'),
+                label: const Text('Xem đã lưu'),
               ),
             ],
           ],

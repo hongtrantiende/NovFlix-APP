@@ -80,10 +80,10 @@ class _ClassicShellDockState extends State<ClassicShellDock> {
   static const _dockMaxWidth = _itemIdealWidth * 4 + _innerInset * 2;
 
   static const _allItems = [
-    (LucideIcons.house, '首页'),
-    (LucideIcons.clapperboard, '短剧'),
-    (LucideIcons.library_big, '书架'),
-    (LucideIcons.circle_user_round, '我的'),
+    (LucideIcons.house, 'Trang chủ'),
+    (LucideIcons.clapperboard, 'Phim ngắn'),
+    (LucideIcons.library_big, 'Giá sách'),
+    (LucideIcons.circle_user_round, 'Của tôi'),
   ];
 
   List<(IconData, String)> get _items =>

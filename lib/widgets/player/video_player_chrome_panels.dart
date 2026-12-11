@@ -28,7 +28,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
       ]);
     } catch (_) {
       if (mounted && generation == _rateGeneration) {
-        PlayerToast.show(context, '倍速已生效，但未能保存设置');
+        PlayerToast.show(context, 'Đã áp dụng tốc độ nhưng không lưu được thiết lập');
       }
     }
   }
@@ -59,7 +59,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
             widget.onDanmakuSettingsChanged!.call(settings);
             unawaited(DanmakuSettings.save(settings));
           },
-          onDanmakuReset: () => PlayerToast.show(context, '设置成功'),
+          onDanmakuReset: () => PlayerToast.show(context, 'Cài đặt thành công'),
           fontScaleLabel: ShortSeriesFontScale.label,
           fontScale: widget.shortSeries,
           onFontScaleSelected: () {
@@ -100,7 +100,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
         background: const Color(0xFF141414),
         builder: (panelContext) => PlayerSidePanelOptionList<double>(
           key: const ValueKey('player-side-rates'),
-          title: '倍速',
+          title: 'Tốc độ',
           panelKey: 'player-side-rates',
           isSelected: (rate) => rate == _rate,
           onBack: () => Navigator.pop(panelContext),
@@ -133,7 +133,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
         background: const Color(0xFF141414),
         builder: (panelContext) => PlayerSidePanelOptionList<EpisodeVariant>(
           key: const ValueKey('player-side-quality'),
-          title: '清晰度',
+          title: 'Độ phân giải',
           panelKey: 'player-side-quality',
           isSelected: (variant) => variant.url == widget.currentQualityUrl,
           onBack: () => Navigator.pop(panelContext),
@@ -236,7 +236,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
         onSettings(settings);
         unawaited(DanmakuSettings.save(settings));
       },
-      onReset: () => PlayerToast.show(context, '设置成功'),
+      onReset: () => PlayerToast.show(context, 'Cài đặt thành công'),
     );
     try {
       if (landscape) {
@@ -410,7 +410,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
                           child: Row(
                             children: [
                               const Text(
-                                '倍速',
+                                'Tốc độ',
                                 style: TextStyle(
                                   fontSize: 14,
                                   color: Color(0xFF1B1B1B),
@@ -450,7 +450,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
                           key: const ValueKey('player-more-danmaku-row'),
                           children: [
                             const Text(
-                              '弹幕',
+                              'Bình luận chạy',
                               style: TextStyle(
                                 fontSize: 14,
                                 color: Color(0xFF1B1B1B),
@@ -476,7 +476,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
                         _sheetSwitch(
                           'player-more-mute-row',
                           'player-more-mute-switch',
-                          '默认静音',
+                          'Mặc định tắt tiếng',
                           sheetMute,
                           onChanged: (value) {
                             widget.onDefaultMuteChanged!.call(value);
@@ -490,7 +490,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
                         _sheetSwitch(
                           'player-more-fill-row',
                           'player-more-fill-switch',
-                          '画面撑满',
+                          'Phóng đầy màn hình',
                           sheetFill,
                           onChanged: (value) {
                             widget.onFillScreenChanged!.call(value);
@@ -522,7 +522,7 @@ extension _VideoPlayerChromePanels on _VideoPlayerChromeState {
                               const SizedBox(width: 8),
                               const Expanded(
                                 child: Text(
-                                  '详细统计信息',
+                                  'Thống kê chi tiết',
                                   style: TextStyle(
                                     fontSize: 14,
                                     color: Color(0xFF1B1B1B),

@@ -77,7 +77,7 @@ class RevokedPluginEntry {
   static RevokedPluginEntry fromJson(Map<String, dynamic> j) =>
       RevokedPluginEntry(
         id: (j['id'] ?? '').toString(),
-        reason: (j['reason'] ?? '该插件已被维护者吊销').toString(),
+        reason: (j['reason'] ?? 'Plugin này đã bị nhà phát hành thu hồi').toString(),
         revokedAt: (j['revokedAt'] ?? '').toString(),
       );
 }
@@ -105,11 +105,11 @@ class PluginStoreClient {
         .get(idxUri)
         .timeout(const Duration(seconds: 12));
     if (idxResp.statusCode != 200) {
-      throw HttpException('拉取插件索引失败（HTTP ${idxResp.statusCode}）', uri: idxUri);
+      throw HttpException('Không tải được danh mục plugin (HTTP ${idxResp.statusCode})', uri: idxUri);
     }
     final idxDecoded = jsonDecode(utf8.decode(idxResp.bodyBytes));
     if (idxDecoded is! Map || idxDecoded['plugins'] is! List) {
-      throw const FormatException('插件索引格式无效');
+      throw const FormatException('Định dạng danh mục plugin không hợp lệ');
     }
     final plugins = (idxDecoded['plugins'] as List)
         .whereType<Map>()
@@ -145,12 +145,12 @@ class PluginStoreClient {
     final uri = Uri.parse(entry.downloadUrl);
     final resp = await _client.get(uri).timeout(const Duration(seconds: 20));
     if (resp.statusCode != 200) {
-      throw HttpException('下载插件失败（HTTP ${resp.statusCode}）', uri: uri);
+      throw HttpException('Tải plugin thất bại (HTTP ${resp.statusCode})', uri: uri);
     }
     final bytes = resp.bodyBytes;
     final actualSha = sha256.convert(bytes).toString().toLowerCase();
     if (entry.sha256.isEmpty || actualSha != entry.sha256) {
-      throw StateError('SHA-256 校验失败：期望 ${entry.sha256}，实际 $actualSha，已拒绝安装');
+      throw StateError('Kiểm tra SHA-256 thất bại: mong đợi ${entry.sha256}, thực tế $actualSha, đã chặn cài đặt');
     }
     final tempDir = await getTemporaryDirectory();
     final outFile = File(

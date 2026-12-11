@@ -62,7 +62,7 @@ class DetailCastRow extends StatelessWidget {
         Row(
           children: [
             Text(
-              '演员表',
+              'Diễn viên',
               style: TextStyle(
                 color: palette.ink,
                 fontSize: 15,
@@ -72,7 +72,7 @@ class DetailCastRow extends StatelessWidget {
             ),
             const SizedBox(width: 8),
             Text(
-              '${cast.length} 位',
+              '${cast.length} người',
               style: TextStyle(color: palette.muted, fontSize: 12),
             ),
           ],
@@ -132,7 +132,7 @@ class _CastTile extends StatelessWidget {
           if (member.role.isNotEmpty) ...[
             const SizedBox(height: 2),
             Text(
-              '饰 ${member.role}',
+              'vai ${member.role}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,

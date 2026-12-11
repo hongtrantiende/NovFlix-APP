@@ -41,7 +41,7 @@ class AudioQuickRows extends StatelessWidget {
           palette: palette,
           key: const Key('audio_more_rate'),
           icon: LucideIcons.timer,
-          title: '语速',
+          title: 'Tốc độ đọc',
           value: rateLabel,
           onTap: onRate,
         ),
@@ -49,7 +49,7 @@ class AudioQuickRows extends StatelessWidget {
           palette: palette,
           key: const Key('audio_more_timer'),
           icon: LucideIcons.alarm_clock,
-          title: '定时',
+          title: 'Hẹn giờ',
           value: timerLabel,
           onTap: onTimer,
         ),
@@ -57,7 +57,7 @@ class AudioQuickRows extends StatelessWidget {
           palette: palette,
           key: const Key('audio_more_tone'),
           icon: LucideIcons.audio_lines,
-          title: '音色',
+          title: 'Giọng đọc',
           value: toneLabel,
           onTap: onTone,
         ),
@@ -115,8 +115,8 @@ String sleepTimerLabel({
   required bool atChapterEnd,
   required Duration? remaining,
 }) {
-  if (atChapterEnd) return '剩余本章';
-  if (remaining == null) return '未开启';
+  if (atChapterEnd) return 'Còn lại chương này';
+  if (remaining == null) return 'Chưa bật';
   final total = remaining.inSeconds;
   final minutes = total ~/ 60;
   final seconds = total % 60;

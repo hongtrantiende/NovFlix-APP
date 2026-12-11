@@ -42,15 +42,15 @@ class MineTopBooks extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         ArchiveSection(
-          title: '读得最多',
+          title: 'Đọc nhiều nhất',
           code: '05 / MOST READ',
-          subtitle: rank.isEmpty ? '' : '累计 ${rank.length} 本',
+          subtitle: rank.isEmpty ? '' : 'Tổng ${rank.length} sách',
         ),
         if (rank.isEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 16),
             child: AppText(
-              '读过的书会按时长排在这里',
+              'Sách đã đọc sẽ xếp ở đây theo thời lượng',
               style: TextStyle(
                 fontSize: 13,
                 height: 1.4,
@@ -67,7 +67,7 @@ class MineTopBooks extends StatelessWidget {
                 child: GlassTextButton(
                   compact: true,
                   onPressed: () => showMineRankSheet(context, rank, onOpen),
-                  child: const AppText('全部'),
+                  child: const AppText('Tất cả'),
                 ),
               ),
             ),
@@ -95,7 +95,7 @@ Future<void> showMineRankSheet(
 ) async {
   await showHomeSheet<void>(
     context: context,
-    title: '全部 ${rank.length} 本',
+    title: 'Tất cả ${rank.length} cuốn',
     contentPadding: EdgeInsets.zero,
     children: [
       for (var i = 0; i < rank.length; i++)
@@ -197,8 +197,8 @@ String formatMineTopBookMeta(Map<String, dynamic> entry) {
   return [
     homeKindLabel(kind),
     if (episode != null)
-      isVideoKind(kind) ? '看到第${episode + 1}集' : '读到第${episode + 1}章',
-    if (time > 0) '最近 ${opened.month}月${opened.day}日',
+      isVideoKind(kind) ? '看到第${episode + 1}集' : 'Đọc đến chương ${episode + 1}',
+    if (time > 0) 'Mở gần nhất ${opened.month}/${opened.day}',
   ].join(' · ');
 }
 

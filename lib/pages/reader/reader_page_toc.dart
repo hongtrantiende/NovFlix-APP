@@ -22,7 +22,7 @@ extension _ReaderToc on _ReaderPageState {
       if (mounted) {
         _setState(() {
           _loading = false;
-          _error = '目录顺序加载失败：$error';
+          _error = 'Tải thứ tự danh mục thất bại: $error';
         });
       }
     }
@@ -219,7 +219,7 @@ extension _ReaderToc on _ReaderPageState {
         builder: (notesContext) => Theme(
           data: _effectivePreset.theme(Theme.of(notesContext)),
           child: Scaffold(
-            appBar: AppBar(title: const Text('全书划线')),
+            appBar: AppBar(title: const Text('Gạch chân toàn sách')),
             body: SafeArea(
               child: ReaderBookNotes(
                 bookId: widget.bookId,
@@ -275,7 +275,7 @@ extension _ReaderToc on _ReaderPageState {
                       )
                       .trim() !=
                   mark.text.trim()) {
-            _showMessage('原文段落已变化，无法定位这条划线');
+            _showMessage('Đoạn văn gốc đã đổi, không định vị được vạch gạch này');
             return;
           }
           await _landAtOffset(target.start, end: target.end);
@@ -286,7 +286,7 @@ extension _ReaderToc on _ReaderPageState {
           if (layout == null) return;
           if (layout.sourceTextInRange(mark.start, mark.end).trim() !=
               mark.text.trim()) {
-            _showMessage('原文已变化，无法定位这条划线');
+            _showMessage('Văn gốc đã đổi, không định vị được vạch gạch này');
             return;
           }
           await _landAtOffset(

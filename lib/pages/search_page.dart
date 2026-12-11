@@ -400,7 +400,7 @@ class _SearchPageState extends State<SearchPage> {
         if (!mounted) return;
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('评分筛选未保存，本次选择仍有效')));
+        ).showSnackBar(const SnackBar(content: Text('Không lưu được bộ lọc điểm, lựa chọn lần này vẫn có hiệu lực')));
       }
     });
   }
@@ -429,7 +429,7 @@ class _SearchPageState extends State<SearchPage> {
         if (!mounted) return;
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('视图设置未保存，本次选择仍有效')));
+        ).showSnackBar(const SnackBar(content: Text('Không lưu được cài đặt chế độ xem, lựa chọn lần này vẫn có hiệu lực')));
       }
     });
   }
@@ -880,16 +880,16 @@ class _SearchPageState extends State<SearchPage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('清空搜索历史'),
-        content: const Text('确定清空全部搜索记录吗？'),
+        title: const Text('Xóa lịch sử tìm kiếm'),
+        content: const Text('Xóa toàn bộ lịch sử tìm kiếm?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('清空'),
+            child: const Text('Xóa hết'),
           ),
         ],
       ),
@@ -1208,8 +1208,8 @@ class _SearchPageState extends State<SearchPage> {
               showLeading: false,
               focusNode: _searchFocus,
               controller: _ctrl,
-              hint: _shuqiSource ? '搜索书旗书名或作者' : '搜索名称或作品 ID',
-              clearTooltip: '清空',
+              hint: _shuqiSource ? '搜索书旗书名或作者' : 'Tìm tên hoặc ID tác phẩm',
+              clearTooltip: 'Xóa hết',
               onChanged: _onQueryChanged,
               onSubmitted: _search,
             ),
@@ -1219,7 +1219,7 @@ class _SearchPageState extends State<SearchPage> {
             height: 46,
             child: ArchiveIconButton(
               key: const ValueKey('inline-search-close'),
-              tooltip: '收起搜索',
+              tooltip: 'Thu tìm kiếm',
               onPressed: () => Navigator.maybePop(context),
               icon: const ArchiveIcon(CupertinoIcons.xmark, size: 17),
             ),
@@ -1241,7 +1241,7 @@ class _SearchPageState extends State<SearchPage> {
         // line and let the row scroll instead of wrapping characters.
         final labels = [
           for (final category in _categories) category.title,
-          '书旗',
+          'Shuqi',
         ];
         final scaler = MediaQuery.textScalerOf(context);
         var widest = 0.0;
@@ -1279,7 +1279,7 @@ class _SearchPageState extends State<SearchPage> {
     children: {
       for (var index = 0; index < _categories.length; index++)
         index: Text(_categories[index].title),
-      _shuqiSegment: const Text('书旗'),
+      _shuqiSegment: const Text('Shuqi'),
     },
     onValueChanged: (value) {
       if (value == null) return;
@@ -1324,7 +1324,7 @@ class _SearchPageState extends State<SearchPage> {
         context,
         ContentNotice(
           icon: CupertinoIcons.wifi_exclamationmark,
-          title: '搜索失败，请稍后重试',
+          title: 'Tìm kiếm thất bại, thử lại sau',
           message: feed.error,
           onRetry: _loadMore,
         ),
@@ -1338,31 +1338,31 @@ class _SearchPageState extends State<SearchPage> {
       final notice = ContentNotice(
         icon: CupertinoIcons.search,
         title: _idQuery != null
-            ? (_feeds.first.items.isEmpty ? '未找到该 ID 对应的作品' : '该分类下没有匹配的作品')
+            ? (_feeds.first.items.isEmpty ? '未找到该 ID 对应的作品' : 'Không có tác phẩm khớp trong phân loại này')
             : secondaryActive
-            ? '已加载结果中暂无符合筛选的作品'
+            ? 'Kết quả đã tải chưa có tác phẩm khớp bộ lọc'
             : ratingActive
-            ? '已加载结果中暂无达到评分的作品'
-            : '没有找到相关故事',
+            ? 'Kết quả đã tải chưa có tác phẩm đạt điểm đánh giá'
+            : 'Không tìm thấy câu chuyện liên quan',
         message: _idQuery != null
             ? null
             : secondaryActive
-            ? '筛选只作用于已加载结果，可继续加载更多。'
+            ? 'Bộ lọc chỉ áp dụng cho kết quả đã tải, có thể tải thêm.'
             : ratingActive
-            ? '筛选只作用于已加载结果，未评分作品不计入。'
-            : '试试更短的名称或作者名',
+            ? 'Bộ lọc chỉ áp dụng cho kết quả đã tải, tác phẩm chưa được chấm không tính.'
+            : 'Thử tên ngắn hơn hoặc tên tác giả',
         onRetry: filtered ? _clearLoadedFilters : null,
-        actionLabel: secondaryActive ? '清除筛选' : '清除评分筛选',
+        actionLabel: secondaryActive ? '清除筛选' : 'Xóa bộ lọc điểm đánh giá',
         secondaryAction: _idQuery != null
             // A missing ID can still be searched as a keyword.
             ? GlassTextButton(
                 onPressed: () => _search(_ctrl.text, asKeyword: true),
-                child: const AppText('按关键词搜索'),
+                child: const AppText('Tìm theo từ khóa'),
               )
             : feed.hasMore
             ? GlassTextButton(
                 onPressed: feed.loading ? null : _loadMore,
-                child: AppText(feed.loading ? '正在加载…' : '加载更多'),
+                child: AppText(feed.loading ? '正在加载…' : 'Tải thêm'),
               )
             : null,
       );
@@ -1471,18 +1471,18 @@ class _SearchPageState extends State<SearchPage> {
   );
 
   static const _statusLabels = <int, String>{
-    -1: '状态不限',
-    0: '已完结',
-    1: '连载中',
-    4: '已停更',
+    -1: 'Không lọc trạng thái',
+    0: 'Đã hoàn',
+    1: 'Đang ra',
+    4: 'Đã ngừng đăng',
   };
 
   static const _wordLabels = <int, String>{
-    0: '字数不限',
-    1: '30 万字以下',
-    2: '30–100 万字',
-    3: '100–300 万字',
-    4: '300 万字以上',
+    0: 'Không lọc số chữ',
+    1: 'Dưới 30 vạn chữ',
+    2: '30–100 vạn chữ',
+    3: '100–300 vạn chữ',
+    4: 'Trên 300 vạn chữ',
   };
 
   /// 分类词 + 状态 + 字数 的二次筛选条。任一筛选把结果筛空时,这一行仍然留在
@@ -1497,7 +1497,7 @@ class _SearchPageState extends State<SearchPage> {
         if (_filters.tag != null && _filters.tag!.isNotEmpty)
           _filterPill(
             context,
-            '分类:${_filters.tag}',
+            'Thể loại: ${_filters.tag}',
             active: true,
             icon: CupertinoIcons.xmark,
             onTap: () => _setFilters(_filters.copyWith(clearTag: true)),
@@ -1522,7 +1522,7 @@ class _SearchPageState extends State<SearchPage> {
         if (_filters.status >= 0 || _filters.wordCount > 0)
           _filterPill(
             context,
-            '清除筛选',
+            'Xóa bộ lọc',
             active: false,
             icon: CupertinoIcons.arrow_counterclockwise,
             onTap: () => _setFilters(SearchFilters(tag: _filters.tag)),
@@ -1673,8 +1673,8 @@ class _SearchPageState extends State<SearchPage> {
                   _idQuery == null &&
                           !_shuqiSource &&
                           (_minimumScore > 0 || _filters.isActive)
-                      ? '已显示 $count 个结果'
-                      : '找到 $count 个结果',
+                      ? 'Đã hiển thị $count kết quả'
+                      : 'Tìm thấy $count kết quả',
                   maxLines: 1,
                   style: const TextStyle(
                     fontWeight: FontWeight.w600,
@@ -1686,7 +1686,7 @@ class _SearchPageState extends State<SearchPage> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (_shuqiSource)
-                    AppText('不提供评分', style: secondary)
+                    AppText('Không có điểm đánh giá', style: secondary)
                   else
                     SearchScoreFilter(
                       enabled: _idQuery == null,
@@ -1695,7 +1695,7 @@ class _SearchPageState extends State<SearchPage> {
                     ),
                   ArchiveIconButton(
                     key: const Key('search-layout-toggle'),
-                    tooltip: _listView ? '切换为封面视图' : '切换为列表视图',
+                    tooltip: _listView ? '切换为封面视图' : 'Chuyển sang danh sách',
                     onPressed: _toggleLayout,
                     icon: ArchiveIcon(
                       _listView
@@ -1712,16 +1712,16 @@ class _SearchPageState extends State<SearchPage> {
           if (_idQuery != null)
             Row(
               children: [
-                Expanded(child: AppText('按作品 ID 查找', style: secondary)),
+                Expanded(child: AppText('Tìm theo ID tác phẩm', style: secondary)),
                 GlassTextButton(
                   compact: true,
                   onPressed: () => _search(_ctrl.text, asKeyword: true),
-                  child: const AppText('按关键词搜索'),
+                  child: const AppText('Tìm theo từ khóa'),
                 ),
               ],
             )
           else if (!_shuqiSource && _minimumScore > 0)
-            AppText('筛选已加载结果，未评分作品不计入；可继续加载更多。', style: secondary),
+            AppText('Lọc trong kết quả đã tải, tác phẩm chưa được chấm sẽ không tính; có thể tải thêm.', style: secondary),
         ],
       ),
     );
@@ -1740,14 +1740,14 @@ class _SearchPageState extends State<SearchPage> {
         mainAxisSize: MainAxisSize.min,
         children: [
           if (feed.loading)
-            BookCollectionSkeleton(rows: 2, label: '正在加载更多结果', grid: !_listView)
+            BookCollectionSkeleton(rows: 2, label: 'Đang tải thêm kết quả', grid: !_listView)
           else if (feed.error != null) ...[
-            AppText('加载下一页失败', style: style),
-            GlassTextButton(onPressed: _loadMore, child: const AppText('重试')),
+            AppText('Tải trang tiếp theo thất bại', style: style),
+            GlassTextButton(onPressed: _loadMore, child: const AppText('Thử lại')),
           ] else if (_idQuery == null && feed.hasMore)
-            GlassTextButton(onPressed: _loadMore, child: const AppText('加载更多'))
+            GlassTextButton(onPressed: _loadMore, child: const AppText('Tải thêm'))
           else
-            AppText('已经到底了', style: style),
+            AppText('Đã hết danh sách', style: style),
         ],
       ),
     );
@@ -1830,7 +1830,7 @@ class _SearchPageState extends State<SearchPage> {
         style: TextStyle(fontSize: 14, color: palette.ink),
         decoration: InputDecoration(
           isDense: true,
-          hintText: _shuqiSource ? '搜索书旗书名或作者' : '搜索名称或作品 ID',
+          hintText: _shuqiSource ? '搜索书旗书名或作者' : 'Tìm tên hoặc ID tác phẩm',
           hintStyle: TextStyle(fontSize: 13.5, color: palette.muted),
           contentPadding: const EdgeInsets.symmetric(horizontal: 16),
           border: InputBorder.none,
@@ -1847,12 +1847,12 @@ class _SearchPageState extends State<SearchPage> {
               children: [
                 if (value.text.isNotEmpty)
                   IconButton(
-                    tooltip: '清空',
+                    tooltip: 'Xóa hết',
                     icon: Icon(LucideIcons.x, size: 16, color: palette.muted),
                     onPressed: _clearSearchInput,
                   ),
                 IconButton(
-                  tooltip: '搜索',
+                  tooltip: 'Tìm kiếm',
                   icon: Icon(
                     LucideIcons.search,
                     size: 17,
@@ -1963,7 +1963,7 @@ class _SearchPageState extends State<SearchPage> {
               if (secondaryActive || ratingActive)
                 TextButton(
                   onPressed: _clearLoadedFilters,
-                  child: Text(secondaryActive ? '清除筛选' : '清除评分筛选'),
+                  child: Text(secondaryActive ? '清除筛选' : 'Xóa bộ lọc điểm đánh giá'),
                 ),
               if (feed.hasMore || feed.loading || feed.error != null)
                 _classicPaginationFooter(context, feed),
@@ -1987,15 +1987,15 @@ class _SearchPageState extends State<SearchPage> {
 
   String _classicEmptyMessage(_SearchFeed feed) {
     if (_idQuery != null) {
-      return _feeds.first.items.isEmpty ? '未找到该 ID 对应的作品' : '该分类下没有匹配的作品';
+      return _feeds.first.items.isEmpty ? '未找到该 ID 对应的作品' : 'Không có tác phẩm khớp trong phân loại này';
     }
     if (!_shuqiSource && _filters.isActive) {
-      return '已加载结果中暂无符合筛选的作品';
+      return 'Kết quả đã tải chưa có tác phẩm khớp bộ lọc';
     }
     if (!_shuqiSource && _minimumScore > 0) {
-      return '已加载结果中暂无达到评分的作品';
+      return 'Kết quả đã tải chưa có tác phẩm đạt điểm đánh giá';
     }
-    return feed.hasMore ? '当前页暂无匹配结果' : '无结果';
+    return feed.hasMore ? '当前页暂无匹配结果' : 'Không có kết quả';
   }
 
   Widget _classicResultItems(
@@ -2098,7 +2098,7 @@ class _SearchPageState extends State<SearchPage> {
           behavior: HitTestBehavior.opaque,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 44),
-            child: Center(child: Text('加载失败，点击重试', style: style)),
+            child: Center(child: Text('Tải thất bại, chạm để thử lại', style: style)),
           ),
         ),
       );
@@ -2114,7 +2114,7 @@ class _SearchPageState extends State<SearchPage> {
               Container(width: 12, height: 1, color: palette.muted),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Text('没有更多了', style: style),
+                child: Text('Không còn nữa', style: style),
               ),
               Container(width: 12, height: 1, color: palette.muted),
             ],
@@ -2134,7 +2134,7 @@ class _SearchPageState extends State<SearchPage> {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           child: const Text(
-            '加载更多',
+            'Tải thêm',
             style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w500),
           ),
         ),
@@ -2169,12 +2169,12 @@ class _SearchPageState extends State<SearchPage> {
 /// 公开是给分区入口用的：短剧分区的搜索要带上频道语境（漫剧频道落「漫剧」、
 /// 其余频道落「短剧」），[SearchPage.initialCategory] 直接收这个枚举。
 enum SearchCategory {
-  general('综合', 1),
-  book('小说', 3, 'book'),
-  video('短剧', 11, 'video'),
-  manju('漫剧', 11, 'manju'),
-  manga('漫画', 8, 'manga'),
-  audio('听书', 2, 'audio');
+  general('Tổng hợp', 1),
+  book('Tiểu thuyết', 3, 'book'),
+  video('Phim ngắn', 11, 'video'),
+  manju('Truyện động', 11, 'manju'),
+  manga('Truyện tranh', 8, 'manga'),
+  audio('Nghe sách', 2, 'audio');
 
   const SearchCategory(this.title, this.tabType, [this.kind]);
 

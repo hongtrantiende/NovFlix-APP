@@ -82,16 +82,16 @@ class SettingsItem {
 /// Archive address shown under a category title. fqapp category names are its
 /// own; the upstream `SYSTEM / ...` vocabulary is kept for the ported chrome.
 String settingsCategoryCode(String title) => switch (title) {
-  '外观设置' => 'SYSTEM / APPEARANCE',
-  '阅读设置' => 'SYSTEM / READING',
-  '听书设置' => 'SYSTEM / LISTENING',
-  '短剧设置' => 'SYSTEM / DRAMA',
-  '网络设置' => 'SYSTEM / NETWORK',
-  '功能设置' => 'SYSTEM / FEATURES',
-  '核心库' => 'SYSTEM / CORE LIBRARY',
-  '数据管理' => 'SYSTEM / STORAGE',
-  '同步设置' => 'SYSTEM / SYNC',
-  '关于' => 'SYSTEM / ABOUT',
+  'Cài đặt giao diện' || '外观设置' => 'SYSTEM / APPEARANCE',
+  'Cài đặt đọc' || '阅读设置' => 'SYSTEM / READING',
+  'Cài đặt nghe sách' || '听书设置' => 'SYSTEM / LISTENING',
+  'Cài đặt phim ngắn' || '短剧设置' => 'SYSTEM / DRAMA',
+  'Cài đặt mạng' || '网络设置' => 'SYSTEM / NETWORK',
+  'Cài đặt tính năng' || '功能设置' => 'SYSTEM / FEATURES',
+  'Nhân lõi' || '核心库' => 'SYSTEM / CORE LIBRARY',
+  'Quản lý dữ liệu' || '数据管理' => 'SYSTEM / STORAGE',
+  'Cài đặt đồng bộ' || '同步设置' => 'SYSTEM / SYNC',
+  'Giới thiệu ứng dụng' || '关于' => 'SYSTEM / ABOUT',
   _ => 'SYSTEM / SETTINGS',
 };
 
@@ -189,7 +189,7 @@ class _SettingsCategoryPageState extends State<SettingsCategoryPage> {
 
   Widget _buildPage(BuildContext context, bool dramaEnabled) {
     _anchor.track(AppStyleTokens.of(context).style);
-    if (!dramaEnabled && widget.title == '短剧设置') {
+    if (!dramaEnabled && (widget.title == '短剧设置' || widget.title == 'Cài đặt phim ngắn')) {
       return SettingsScaffold(
         title: widget.title,
         showBack: Navigator.of(context).canPop(),
@@ -317,7 +317,7 @@ class _SettingsCategoryPageState extends State<SettingsCategoryPage> {
             : settingsPresentationIcon(item.title, item.icon),
         iconTile: AppStyleTokens.of(context).isClassic,
         title: item.title,
-        subtitle: !isWindowsDesktop && item.title == '主题风格'
+        subtitle: !isWindowsDesktop && (item.title == '主题风格' || item.title == 'Phong cách chủ đề')
             ? null
             : item.subtitle,
         trailing: trailing,

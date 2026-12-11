@@ -43,8 +43,8 @@ class LogEntry {
 
 /// Sources available to the log viewer and export pipeline.
 enum LogSource {
-  app('应用'),
-  rust('核心');
+  app('Ứng dụng'),
+  rust('Nhân lõi');
 
   const LogSource(this.label);
   final String label;

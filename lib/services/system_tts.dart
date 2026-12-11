@@ -212,7 +212,7 @@ class SystemTtsBook {
     if (chapter.itemId == initialChapterId) return initialContent;
     final loader = textLoader;
     if (localOnly) {
-      if (loader == null) throw StateError('本地书籍正文不可用');
+      if (loader == null) throw StateError('Nội dung sách cục bộ không khả dụng');
       return ChapterContent.fromCacheText(await loader(chapter));
     }
     try {
@@ -230,7 +230,7 @@ class SystemTtsBook {
     if (loader != null) {
       return ChapterContent.fromCacheText(await loader(chapter));
     }
-    if (request?.isCancelled ?? false) throw BackendRequestAborted('已停止朗读');
+    if (request?.isCancelled ?? false) throw BackendRequestAborted('Đã dừng đọc');
     return ApiClient.instance.withCancellation(
       request ?? BackendRequest(),
       () => ApiClient.instance.chapterContent(chapter.itemId),
@@ -481,7 +481,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
       final sourceIndex = book.chapters.indexWhere(
         (c) => c.itemId == target.itemId,
       );
-      if (sourceIndex < 0) throw StateError('章节已不在目录中');
+      if (sourceIndex < 0) throw StateError('Chương không còn trong mục lục');
       final content = await book
           .loadDisplay(
             sourceIndex,
@@ -492,7 +492,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
             const Duration(seconds: 30),
             onTimeout: () {
               request.cancel();
-              throw TimeoutException('正文加载超时');
+              throw TimeoutException('Tải nội dung hết thời gian');
             },
           );
       if (closed || token != _generation) return;
@@ -502,7 +502,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
           .whereType<ChapterParagraph>()
           .map((p) => p.text)
           .join('\n');
-      if (_text.trim().isEmpty) throw StateError('本章没有可朗读的文字');
+      if (_text.trim().isEmpty) throw StateError('Chương này không có chữ để đọc');
       _offset = _safeOffset(_offset.clamp(0, _text.length));
       loading = false;
       unawaited(_persistProgress());
@@ -670,7 +670,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
       return;
     }
     if (value['type'] == 'engine_stopped') {
-      unawaited(_fail(StateError('朗读引擎已停止，请重试')));
+      unawaited(_fail(StateError('Engine đọc đã dừng, thử lại')));
       return;
     }
     if (value['type'] == 'focus_resume') {
@@ -724,7 +724,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
         }
         _schedulePump(_generation);
       case 'error':
-        unawaited(_fail(StateError('引擎朗读失败，请检查音色或网络后重试')));
+        unawaited(_fail(StateError('Engine đọc thất bại, hãy kiểm tra giọng hoặc mạng rồi thử lại')));
     }
   }
 
@@ -933,7 +933,7 @@ class SystemTtsPlayback extends ChangeNotifier with WidgetsBindingObserver {
             minimumRate: 0.25,
             maximumRate: 4,
             title: book.title,
-            episode: '系统朗读 · ${chapter.title}',
+            episode: 'Đọc bằng hệ thống · ${chapter.title}',
             chapterId: chapter.itemId,
             coverUrl: book.coverUrl,
             playing: wantPlay && !loading && error == null,

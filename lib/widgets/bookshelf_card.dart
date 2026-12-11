@@ -194,7 +194,7 @@ _CleanedCoverInfo _cleanBookInfo(String rawTitle, String rawAuthor) {
   var title = rawTitle.trim();
   var author = rawAuthor.trim();
 
-  if (author.isEmpty || author == '未知作者') {
+  if (author.isEmpty || (author == '未知作者' || author == 'Tác giả không rõ')) {
     final authorMatch = RegExp(
       r'[（(\[【]?\s*作者\s*[:：\s]+\s*([^）)\]】\s]+)[）)\]】]?',
     ).firstMatch(title);
@@ -367,7 +367,7 @@ class _DefaultCoverPainter extends CustomPainter {
       final authorText = author.length > 8 ? author.substring(0, 8) : author;
       authorPainter = TextPainter(
         text: TextSpan(
-          text: '$authorText 著',
+          text: '$authorText soạn',
           style: TextStyle(
             color: authorColor.withValues(alpha: 0.85),
             fontSize: authorFontSize,
@@ -474,7 +474,7 @@ class _DefaultCoverPainter extends CustomPainter {
     );
     final stampText = TextPainter(
       text: TextSpan(
-        text: '精品',
+        text: 'Chất lượng cao',
         style: TextStyle(
           color: accentColor.withValues(alpha: 0.65),
           fontSize: 6.5,

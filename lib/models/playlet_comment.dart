@@ -227,11 +227,11 @@ class PlayletCommentPage {
 
   /// 官方空态：计数 >0 用「无相关剧评」，==0 用「期待你的第一条剧评」
   /// （`gx1/n0.java:698-708`）。
-  String get emptyText => totalCount > 0 ? '无相关剧评' : '期待你的第一条剧评';
+  String get emptyText => totalCount > 0 ? '无相关剧评' : 'Hãy viết đánh giá phim đầu tiên của bạn';
 
   /// 官方入口计数：0 时「抢首评」/「评论」（`SeriesCommentView.java:182-188`）。
   static String entryLabel(int count) {
-    if (count <= 0) return '评论';
+    if (count <= 0) return 'Bình luận';
     return formatCount(count);
   }
 
@@ -307,17 +307,17 @@ List<PlayletComment> hotOf(List<PlayletComment> comments) => [
 const shareCopyLinkLabel = '复制链接';
 
 /// 复制成功的 Toast 在官方是**硬编码**串（`LinkShareItem.java:117-122`）。
-const shareCopiedToast = '链接已复制，快去分享吧';
+const shareCopiedToast = 'Đã sao chép liên kết, chia sẻ ngay thôi';
 
 /// 官方没有可得分享数据时的兜底文案（`m0.java:2118`，0x7f060463）。
-const shareUnavailableToast = '网络错误，请重试';
+const shareUnavailableToast = 'Mạng lỗi, thử lại';
 
 /// 弹幕开关的官方 Toast（0x7f060bb1 / 0x7f060bb2）。
-const danmakuEnabledToast = '弹幕已开启';
-const danmakuDisabledToast = '弹幕已关闭，长按视频可开启';
+const danmakuEnabledToast = 'Đã bật bình luận chạy';
+const danmakuDisabledToast = 'Đã tắt bình luận chạy, nhấn giữ video để bật';
 
 /// 官方弹幕输入框占位（`VideoDanmakuSettingConfig` 默认提示语）。
-const danmakuHint = '发条友善的弹幕吧';
+const danmakuHint = 'Hãy gửi một bình luận thân thiện nhé';
 
 String _string(dynamic value) => value == null ? '' : '$value'.trim();
 

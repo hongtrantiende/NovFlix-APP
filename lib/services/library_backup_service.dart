@@ -47,7 +47,7 @@ class LibraryBackupService {
     final library = LibraryStore.instance;
     final shelfStore = ShelfStore.instance;
     if (!library.isInitialized || !shelfStore.isReady) {
-      throw StateError('本机数据尚未初始化');
+      throw StateError('Dữ liệu máy chưa được khởi tạo');
     }
     final snapshot = await library.backupSnapshot();
     final shelf = shelfStore.records();
@@ -61,14 +61,14 @@ class LibraryBackupService {
       try {
         bookmarks = await ReaderBookmarkStore.instance.backupSnapshot();
       } catch (error) {
-        unavailable.add('书签（$error）');
+        unavailable.add('Đánh dấu ($error)');
       }
       try {
         final underlines = await ReaderUnderlineStore.instance.backupSnapshot();
         paragraphs = underlines.paragraphs;
         selections = underlines.selections;
       } catch (error) {
-        unavailable.add('划线（$error）');
+        unavailable.add('Gạch chân ($error)');
       }
       if (unavailable.isNotEmpty) {
         // Broken/unready reading-mark storage must not block exporting the
@@ -138,7 +138,7 @@ class LibraryBackupService {
         // Report the omission in the export message.
         aiData = null;
         lastAiExportStatus = AiExportStatus.unavailable;
-        lastAiExportNote = 'AI 数据暂不可用，本次备份未包含：$error';
+        lastAiExportNote = 'Dữ liệu AI tạm không khả dụng, bản sao lưu này chưa gồm: $error';
       }
     }
     // A broken or unopened group box must not block exporting shelf/history;
@@ -180,7 +180,7 @@ class LibraryBackupService {
       );
       if (compact.sizeError == null) {
         lastAiExportStatus = AiExportStatus.compact;
-        lastAiExportNote = '备份超过 16 MB，已省略试验明细；反馈、保护和提示词仍完整。';
+        lastAiExportNote = 'Sao lưu vượt 16 MB, đã bỏ chi tiết thử nghiệm; phản hồi, bảo vệ và câu lệnh vẫn đầy đủ.';
         return compact.backup;
       }
     }
@@ -188,13 +188,13 @@ class LibraryBackupService {
         !readingMarks.isEmpty &&
         (await build(null)).sizeError != null) {
       throw const FormatException(
-        '备份仍超过 16 MB（书签、划线或历史记录过大）。请先清理部分历史或阅读标记后重试；'
-        '不会生成缺少必需分段的备份。',
+        'Sao lưu vẫn vượt 16 MB (đánh dấu, gạch chân hoặc lịch sử quá lớn). Hãy dọn bớt lịch sử hoặc nhãn đọc rồi thử lại;'
+        'Sẽ không tạo bản sao lưu thiếu phân đoạn bắt buộc.',
       );
     }
     throw const FormatException(
-      'AI 数据仍超过 16 MB。请使用「按书导出 AI 资产」，或先清理部分历史后重试；'
-      '不会生成缺少必需分段的备份。',
+      'Dữ liệu AI vẫn vượt 16 MB. Hãy dùng "Xuất tài sản AI theo sách" hoặc dọn bớt lịch sử rồi thử lại;'
+      'Sẽ không tạo bản sao lưu thiếu phân đoạn bắt buộc.',
     );
   }
 
@@ -264,7 +264,7 @@ class LibraryBackupService {
     lastReadingMarksRestore = null;
     lastPendingLocalMarksRestore = null;
     if (!LibraryStore.instance.isInitialized || !ShelfStore.instance.isReady) {
-      throw StateError('本机数据尚未初始化');
+      throw StateError('Dữ liệu máy chưa được khởi tạo');
     }
     // Validate and pre-merge the AI section before touching shelf/history.
     // A malformed AI blob must not leave a half-restored bookshelf behind.
@@ -278,7 +278,7 @@ class LibraryBackupService {
     // A backup that carries groups cannot be restored into a store that is
     // not ready; refuse before any write so a retry stays idempotent.
     if (backup.groups.isNotEmpty && !groupStore.isReady) {
-      throw StateError('本地分类尚未初始化');
+      throw StateError('Phân loại cục bộ chưa được khởi tạo');
     }
     final marks = backup.readingMarks;
     final directBookmarks = <ReaderBookmark>[];

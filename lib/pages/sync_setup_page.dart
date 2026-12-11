@@ -111,17 +111,17 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
       return;
     }
     final target = address.text.trim();
-    final targetLine = target.isEmpty ? '' : '当前服务器：$target\n\n';
+    final targetLine = target.isEmpty ? '' : 'Máy chủ hiện tại: $target\n\n';
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '跳过 HTTPS 证书验证？',
+      title: 'Bỏ qua xác thực chứng chỉ HTTPS?',
       message:
           '$targetLine'
-          '仅建议在可信内网使用自签名证书时开启。\n\n'
-          '开启后将不再验证该 WebDAV 服务器的身份；在公共或不可信网络上，'
-          'WebDAV 账号密码与同步数据可能被中间人截获或篡改。\n\n'
-          '此选项仅对当前 WebDAV 服务器生效，默认关闭，不影响应用内其他网络请求。',
-      confirmLabel: '了解风险并开启',
+          'Chỉ nên bật khi dùng chứng chỉ tự ký trong mạng nội bộ tin cậy.\n\n'
+          'Bật xong sẽ không xác minh danh tính server WebDAV này; trên mạng công cộng hoặc không tin cậy,'
+          'tài khoản WebDAV và dữ liệu đồng bộ có thể bị chặn hoặc sửa đổi kiểu middleman.\n\n'
+          'Tùy chọn chỉ áp dụng cho server WebDAV hiện tại, mặc định tắt, không ảnh hưởng yêu cầu mạng khác trong ứng dụng.',
+      confirmLabel: 'Tôi hiểu rủi ro, vẫn bật',
       destructive: true,
     );
     if (!mounted || !confirmed) return;
@@ -177,7 +177,7 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
         setState(
           () => error = failure is SyncFailure
               ? failure.message
-              : '操作未完成，请检查连接或重新登录',
+              : 'Thao tác chưa hoàn tất, hãy kiểm tra kết nối hoặc đăng nhập lại',
         );
       }
     } finally {
@@ -195,12 +195,12 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
   Future<void> openWeiyunAuthorization() async {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: '在微云官网申请 API Key',
+      title: 'Xin API Key trên trang chính thức Weiyun',
       message:
-          '打开官网后，先点右上角的「登录」。\n\n'
-          '受微信扫码登录限制，建议用电脑或另一台手机打开下面的网址，再用微信扫码登录。\n\n'
+          'Sau khi mở trang chính thức, hãy bấm "Đăng nhập" ở góc trên bên phải.\n\n'
+          'Do hạn chế đăng nhập bằng quét mã WeChat, nên mở địa chỉ dưới bằng máy tính hoặc điện thoại khác rồi quét mã.\n\n'
           '$_weiyunAuthorizationUrl',
-      confirmLabel: '继续打开官网',
+      confirmLabel: 'Tiếp tục mở trang chính thức',
     );
     if (!mounted || !confirmed) return;
     await run(() async {
@@ -209,7 +209,7 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
         mode: LaunchMode.externalApplication,
       );
       if (!opened) {
-        throw const SyncFailure('无法打开微云官网，请在浏览器访问 $_weiyunAuthorizationUrl');
+        throw const SyncFailure('Không mở được trang Weiyun, hãy truy cập $_weiyunAuthorizationUrl bằng trình duyệt');
       }
     });
   }
@@ -218,14 +218,14 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
     final text = (await Clipboard.getData(Clipboard.kTextPlain))?.text?.trim();
     if (!mounted) return;
     if (text == null || text.isEmpty) {
-      throw const SyncFailure('请先从微云官网复制 API Key');
+      throw const SyncFailure('Hãy sao chép API Key từ trang chính thức Weiyun trước');
     }
     weiyunToken.text = text;
   });
 
   Future<void> connectWeiyunToken() => run(() async {
     final token = weiyunToken.text.trim();
-    if (token.isEmpty) throw const SyncFailure('请先粘贴微云 API Key');
+    if (token.isEmpty) throw const SyncFailure('Hãy dán API Key Weiyun trước');
     await connect(token: token);
   });
 
@@ -270,7 +270,7 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
   }
 
   Future<void> finishToken() => run(() async {
-    if (password.text.trim().isEmpty) throw const SyncFailure('请填写 Token');
+    if (password.text.trim().isEmpty) throw const SyncFailure('Hãy nhập Token');
     final opened = await widget.openSession(form());
     if (!mounted) {
       opened.close();
@@ -283,16 +283,16 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
         .where((folder) => folder.name == folderName.text.trim())
         .toList();
     SyncFolder selected;
-    if (matches.length > 1) throw const SyncFailure('存在重名目录，请返回修改目录名');
+    if (matches.length > 1) throw const SyncFailure('Có thư mục trùng tên, quay lại đổi tên thư mục');
     if (matches.isNotEmpty) {
       selected = matches.single;
     } else {
       if (!mounted) return;
       final confirmed = await showSettingsConfirmDialog(
         context: context,
-        title: '新建同步目录',
-        message: '没有找到“${folderName.text.trim()}”，是否新建此目录？',
-        confirmLabel: '新建',
+        title: 'Tạo thư mục đồng bộ',
+        message: 'Không thấy "${folderName.text.trim()}", có muốn tạo thư mục này?',
+        confirmLabel: 'Tạo mới',
       );
       if (!confirmed) return;
       selected = await opened.createFolder(opened.root, folderName.text.trim());
@@ -346,12 +346,12 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
   Widget build(BuildContext context) {
     final review = step == (manual ? 3 : 2);
     final heading = review
-        ? '确认同步设置'
+        ? 'Xác nhận cài đặt đồng bộ'
         : step == 0
-        ? (weiyunTokenEntry ? '填写微云 API Key' : '登录$title')
+        ? (weiyunTokenEntry ? '填写微云 API Key' : 'Đăng nhập $title')
         : step == 1
-        ? '选择同步目录'
-        : '填写 Token';
+        ? 'Chọn thư mục đồng bộ'
+        : 'Nhập Token';
     return SettingsScaffold(
       title: heading,
       body: SafeArea(
@@ -363,7 +363,7 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
               children: [
                 if (step != 0 || provider != 'weiyun') ...[
                   Text(
-                    manual ? '登录 → 目录 → Token → 保存' : '登录 → 选择目录 → 保存',
+                    manual ? '登录 → 目录 → Token → 保存' : 'Đăng nhập → chọn thư mục → lưu',
                     textAlign: TextAlign.center,
                   ),
                   const SizedBox(height: 24),
@@ -372,40 +372,40 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                   if (!cloud) ...[
                     field(
                       address,
-                      '服务器地址',
+                      'Địa chỉ máy chủ',
                       hint: isWebDavProvider(provider)
                           ? 'https://example.com/dav/'
                           : provider == 'smb'
-                          ? 'smb://NAS/共享名/'
+                          ? 'smb://NAS/ten_chia_se/'
                           : '$provider://host/',
                     ),
-                    field(username, '账号'),
-                    field(password, '密码', secret: true),
+                    field(username, 'Tài khoản'),
+                    field(password, 'Mật khẩu', secret: true),
                     if (isWebDavProvider(provider))
                       SettingsGroupCard(
                         children: [
                           SettingsRow(
-                            title: '跳过 HTTPS 证书验证',
+                            title: 'Bỏ qua xác thực chứng chỉ HTTPS',
                             subtitle:
-                                '仅用于内网自签证书（本地域名 / 内网 IP），仅影响当前 WebDAV 同步。'
-                                '开启后不再验证服务器身份，在不可信网络上账号密码与同步数据可能被中间人截获。',
+                                'Chỉ dùng cho chứng chỉ tự ký trong mạng nội bộ (tên miền cục bộ / IP nội bộ), chỉ ảnh hưởng lần đồng bộ WebDAV này.'
+                                'Bật xong không xác minh danh tính server; trên mạng không tin cậy, tài khoản và dữ liệu đồng bộ có thể bị chặn.',
                             trailing: SettingsSwitch(
                               key: const ValueKey(
                                 'sync-webdav-allow-insecure-tls',
                               ),
                               value: allowInsecureTls,
-                              semanticLabel: '跳过 HTTPS 证书验证',
+                              semanticLabel: 'Bỏ qua xác thực chứng chỉ HTTPS',
                               onChanged: busy ? null : _toggleAllowInsecureTls,
                             ),
                           ),
                         ],
                       ),
-                    if (provider == 'smb') field(domain, '域（可留空）'),
+                    if (provider == 'smb') field(domain, 'Miền (có thể để trống)'),
                     if (provider == 'ftps')
                       SettingsGroupCard(
                         children: [
                           SettingsRow(
-                            title: '隐式 FTPS',
+                            title: 'FTPS ngầm định',
                             trailing: SettingsSwitch(
                               value: implicit,
                               onChanged: busy
@@ -418,25 +418,25 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                     const SizedBox(height: 16),
                     FilledButton(
                       onPressed: busy ? null : () => run(connect),
-                      child: const Text('登录并继续'),
+                      child: const Text('Đăng nhập và tiếp tục'),
                     ),
                   ] else if (provider == 'weiyun') ...[
                     if (weiyunTokenEntry) ...[
-                      const Text('在微云官网申请 API Key，复制后回到什锦铺粘贴。'),
+                      const Text('Xin API Key trên trang chính thức Weiyun, sao chép rồi quay lại Thập Cẩm Phố dán.'),
                       const SizedBox(height: 12),
                       OutlinedButton(
                         onPressed: busy ? null : openWeiyunAuthorization,
-                        child: const Text('打开微云官网申请'),
+                        child: const Text('Mở trang chính thức để xin API Key'),
                       ),
                       const SizedBox(height: 16),
                       field(weiyunToken, 'API Key', secret: true),
                       OutlinedButton(
                         onPressed: busy ? null : pasteWeiyunAuthorization,
-                        child: const Text('从剪贴板粘贴'),
+                        child: const Text('Dán từ bộ nhớ tạm'),
                       ),
                       FilledButton(
                         onPressed: busy ? null : connectWeiyunToken,
-                        child: const Text('验证并继续'),
+                        child: const Text('Xác thực và tiếp tục'),
                       ),
                       TextButton(
                         onPressed: busy
@@ -446,14 +446,14 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                                 weiyunTokenEntry = false;
                                 error = null;
                               }),
-                        child: const Text('返回登录方式'),
+                        child: const Text('Về cách đăng nhập'),
                       ),
                     ] else ...[
                       SettingsGroupCard(
                         children: [
                           SettingsRow(
-                            title: '申请并粘贴 API Key',
-                            subtitle: '从微云官网获取 API Key',
+                            title: 'Xin và dán API Key',
+                            subtitle: 'Lấy API Key từ trang chính thức của Weiyun',
                             onTap: busy
                                 ? null
                                 : () => setState(() {
@@ -462,8 +462,8 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                                   }),
                           ),
                           SettingsRow(
-                            title: '密码或扫码登录',
-                            subtitle: '在内置浏览器打开微云官方登录页',
+                            title: 'Đăng nhập bằng mật khẩu hoặc mã QR',
+                            subtitle: 'Mở trang đăng nhập Weiyun chính thức trong trình duyệt tích hợp',
                             onTap: busy ? null : login,
                           ),
                         ],
@@ -472,7 +472,7 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                         const SizedBox(height: 16),
                         OutlinedButton(
                           onPressed: busy ? null : () => run(connect),
-                          child: const Text('使用已有登录继续'),
+                          child: const Text('Tiếp tục bằng phiên đăng nhập có sẵn'),
                         ),
                       ],
                     ],
@@ -482,8 +482,8 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                         SettingsRow(
                           title: title,
                           subtitle: password.text.isEmpty
-                              ? '请先登录你的网盘账号'
-                              : '已有登录信息，可以继续选择目录',
+                              ? 'Hãy đăng nhập tài khoản đĩa mây của bạn trước'
+                              : 'Đã có thông tin đăng nhập, có thể chọn thư mục tiếp',
                         ),
                       ],
                     ),
@@ -491,13 +491,13 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                     FilledButton(
                       onPressed: busy ? null : login,
                       child: Text(
-                        password.text.isEmpty ? '登录$title' : '重新登录$title',
+                        password.text.isEmpty ? '登录$title' : 'Đăng nhập lại $title',
                       ),
                     ),
                     if (password.text.isNotEmpty)
                       OutlinedButton(
                         onPressed: busy ? null : () => run(connect),
-                        child: const Text('使用已有登录继续'),
+                        child: const Text('Tiếp tục bằng phiên đăng nhập có sẵn'),
                       ),
                     TextButton(
                       onPressed: busy
@@ -507,12 +507,12 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                               step = 1;
                               error = null;
                             }),
-                      child: const Text('使用已有 Token'),
+                      child: const Text('Dùng Token đã có'),
                     ),
                   ],
                 ] else if (step == 1) ...[
                   if (manual && session == null) ...[
-                    field(folderName, '同步目录名称'),
+                    field(folderName, 'Tên thư mục đồng bộ'),
                     FilledButton(
                       onPressed: busy
                           ? null
@@ -527,14 +527,14 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                                 setState(() => error = failure.message);
                               }
                             },
-                      child: const Text('下一步'),
+                      child: const Text('Tiếp theo'),
                     ),
                   ] else ...[
                     SettingsGroupCard(
                       children: [
                         SettingsRow(
-                          title: '同步目录',
-                          subtitle: '选择已有目录或新建目录',
+                          title: 'Thư mục đồng bộ',
+                          subtitle: 'Chọn thư mục có sẵn hoặc tạo thư mục mới',
                           onTap: chooseFolder,
                         ),
                       ],
@@ -544,56 +544,56 @@ class _SyncSetupPageState extends State<SyncSetupPage> {
                   field(password, 'Token', secret: true),
                   FilledButton(
                     onPressed: busy ? null : finishToken,
-                    child: const Text('验证并继续'),
+                    child: const Text('Xác thực và tiếp tục'),
                   ),
                 ] else ...[
                   SettingsGroupCard(
                     children: [
-                      SettingsRow(title: '存储服务', value: title),
+                      SettingsRow(title: 'Dịch vụ lưu trữ', value: title),
                       SettingsRow(
-                        title: '同步目录',
+                        title: 'Thư mục đồng bộ',
                         subtitle: selection!['endpoint'],
                         onTap: busy ? null : () => run(chooseFolder),
                       ),
-                      const SettingsRow(title: '登录状态', value: '已登录'),
+                      const SettingsRow(title: 'Trạng thái đăng nhập', value: 'Đã đăng nhập'),
                       if (isWebDavProvider(provider) &&
                           selection!['allowInsecureTls'] == 'true')
                         const SettingsRow(
-                          title: 'HTTPS 证书验证',
-                          subtitle: '当前服务器已跳过证书验证，请仅在可信内网使用',
-                          value: '已跳过',
+                          title: 'Xác thực chứng chỉ HTTPS',
+                          subtitle: 'Máy chủ hiện tại đang bỏ qua xác thực chứng chỉ, chỉ nên dùng trong mạng nội bộ tin cậy',
+                          value: 'Đã bỏ qua',
                         ),
                     ],
                   ),
                   const SizedBox(height: 20),
                   if (provider == 'webdav-compat')
-                    const Text('所有设备请选择兼容模式及同一目录。旧版 WebDAV 备份请先通过备份与导入恢复到本机。'),
-                  const Text('多端同步仅包含番茄收藏、阅读播放记录和已看剧集；不上传正文、视频和登录凭据。'),
+                    const Text('Mọi thiết bị hãy chọn chế độ tương thích và cùng một thư mục. Bản sao lưu WebDAV cũ cần khôi phục về máy qua Sao lưu và nhập trước.'),
+                  const Text('Đồng bộ đa thiết bị chỉ gồm mục yêu thích Fanqie, lịch sử đọc/phát và tập đã xem; không tải nội dung, video hay thông tin đăng nhập.'),
                   const SizedBox(height: 20),
                   if (preview case final summary?) ...[
                     Text(
-                      '本机：番茄收藏 ${summary.localShelf} 项、阅读播放 ${summary.localHistory} 条、已看剧集 ${summary.localEpisodes} 集\n'
-                      '云端：番茄收藏 ${summary.cloudShelf} 项、阅读播放 ${summary.cloudHistory} 条、已看剧集 ${summary.cloudEpisodes} 集\n'
-                      '预计合并：番茄收藏 ${summary.mergedShelf} 项、阅读播放 ${summary.mergedHistory} 条、已看剧集 ${summary.mergedEpisodes} 集\n'
-                      '预计从本机移除 ${summary.localRemovals} 条记录',
+                      'Máy này: ${summary.localShelf} mục yêu thích Fanqie, ${summary.localHistory} lịch sử đọc/phát, ${summary.localEpisodes} tập đã xem\n'
+                      'Đám mây: ${summary.cloudShelf} mục yêu thích Fanqie, ${summary.cloudHistory} lịch sử đọc/phát, ${summary.cloudEpisodes} tập đã xem\n'
+                      'Dự kiến hợp nhất: ${summary.mergedShelf} mục yêu thích Fanqie, ${summary.mergedHistory} lịch sử đọc/phát, ${summary.mergedEpisodes} tập đã xem\n'
+                      'Dự kiến xóa khỏi máy này ${summary.localRemovals} bản ghi',
                     ),
                     if (provider == 'webdav')
                       const Text(
-                        '合并数量仅统计番茄收藏、阅读播放记录和已看剧集；WebDAV 原有的书旗、分组和 AI 数据会保留，不参与多端同步。',
+                        'Số lượng hợp nhất chỉ thống kê mục yêu thích Fanqie, lịch sử đọc/phát và tập đã xem; dữ liệu Shuqi, nhóm và AI sẵn có trên WebDAV vẫn giữ và không tham gia đồng bộ đa thiết bị.',
                       ),
                     const SizedBox(height: 12),
                   ],
                   if (webDavSettings != null)
                     OutlinedButton(
                       onPressed: busy ? null : previewTarget,
-                      child: Text(preview == null ? '预览同步结果' : '重新预览'),
+                      child: Text(preview == null ? '预览同步结果' : 'Xem lại'),
                     ),
                   FilledButton(
                     onPressed:
                         busy || (webDavSettings != null && preview == null)
                         ? null
                         : save,
-                    child: const Text('保存并启用'),
+                    child: const Text('Lưu và bật'),
                   ),
                 ],
                 if (busy)

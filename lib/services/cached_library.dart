@@ -30,7 +30,7 @@ class CachedContent {
 
   String get key => '${item.kind}:${item.id}:${toneId ?? ''}';
   String get progress =>
-      '${cachedIds.length} ${isVideoKind(item.kind) ? '集' : '章'}';
+      '${cachedIds.length} ${isVideoKind(item.kind) ? '集' : 'Chương'}';
   int get firstCachedIndex =>
       chapters.indexWhere((chapter) => cachedIds.contains(chapter.itemId));
 }
@@ -101,17 +101,17 @@ class CachedLibrary {
     try {
       entries.addAll(await _novels());
     } catch (_) {
-      failedKinds.add('小说');
+      failedKinds.add('Tiểu thuyết');
     }
     try {
       entries.addAll(await _videos());
     } catch (_) {
-      failedKinds.add('短剧/漫剧');
+      failedKinds.add('Phim ngắn/Truyện động');
     }
     try {
       entries.addAll(await _audio());
     } catch (_) {
-      failedKinds.add('听书');
+      failedKinds.add('Nghe sách');
     }
     return CachedLibrarySnapshot(
       List.unmodifiable(entries),

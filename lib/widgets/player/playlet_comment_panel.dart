@@ -112,8 +112,8 @@ class _PlayletCommentPanelState extends State<PlayletCommentPanel> {
   /// 官方筛选：第 0 位「全部」（SmartHot）、第 1 位「最新」（TimeDesc），
   /// 服务端标签接在其后（`gx1/n0.java:871-902`）。
   static const _fixedFilters = <_FilterOption>[
-    _FilterOption(label: '全部', sort: UgcSort.smartHot),
-    _FilterOption(label: '最新', sort: UgcSort.timeDesc),
+    _FilterOption(label: 'Tất cả', sort: UgcSort.smartHot),
+    _FilterOption(label: 'Mới nhất', sort: UgcSort.timeDesc),
   ];
 
   int _sort = UgcSort.smartHot;
@@ -325,7 +325,7 @@ class _PlayletCommentPanelState extends State<PlayletCommentPanel> {
       child: Row(
         children: [
           Text(
-            '剧评',
+            'Đánh giá phim',
             key: const ValueKey('playlet-comment-title'),
             style: TextStyle(
               fontSize: 16,
@@ -343,7 +343,7 @@ class _PlayletCommentPanelState extends State<PlayletCommentPanel> {
           const Spacer(),
           IconButton(
             key: const ValueKey('playlet-comment-close'),
-            tooltip: '关闭',
+            tooltip: 'Đóng',
             onPressed: () => Navigator.maybePop(context),
             icon: Icon(LucideIcons.x, size: 20, color: palette.muted),
           ),
@@ -407,12 +407,12 @@ class _PlayletCommentPanelState extends State<PlayletCommentPanel> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text('评论加载失败', style: TextStyle(color: palette.muted)),
+            Text('Tải bình luận thất bại', style: TextStyle(color: palette.muted)),
             const SizedBox(height: 8),
             OutlinedButton(
               key: const ValueKey('playlet-comment-retry'),
               onPressed: () => unawaited(_load(reset: true)),
-              child: const Text('重试'),
+              child: const Text('Thử lại'),
             ),
           ],
         ),
@@ -446,7 +446,7 @@ class _PlayletCommentPanelState extends State<PlayletCommentPanel> {
                   : TextButton(
                       key: const ValueKey('playlet-comment-more'),
                       onPressed: () => unawaited(_load(reset: false)),
-                      child: Text(_error == null ? '加载更多' : '加载失败，点击重试'),
+                      child: Text(_error == null ? '加载更多' : 'Tải thất bại, chạm để thử lại'),
                     ),
             ),
           );

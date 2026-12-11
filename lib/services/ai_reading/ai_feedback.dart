@@ -178,11 +178,11 @@ class AiFeedbackService extends ChangeNotifier {
     if (sourceEnd <= sourceStart ||
         sourceStart < 0 ||
         sourceEnd > snapshot.requestText.length) {
-      throw const AiFeedbackConflict('重新定位的区间无效');
+      throw const AiFeedbackConflict('Khoảng định vị lại không hợp lệ');
     }
     final paragraph = snapshot.paragraphIndexAt(sourceStart);
     if (paragraph == null || sourceEnd > snapshot.paragraphEnd(paragraph)) {
-      throw const AiFeedbackConflict('重新定位只能落在单个段落内');
+      throw const AiFeedbackConflict('Định vị lại chỉ nằm trong một đoạn');
     }
     final sourceText = snapshot.requestText.substring(sourceStart, sourceEnd);
     final now = DateTime.now();
@@ -247,7 +247,7 @@ class AiFeedbackService extends ChangeNotifier {
             p.intersects(protection.sourceStart, protection.sourceEnd),
       );
       if (overlap.isNotEmpty) {
-        throw const AiFeedbackConflict('新位置与已有保护重叠，请先处理冲突');
+        throw const AiFeedbackConflict('Vị trí mới trùng với vùng bảo vệ sẵn có, hãy xử lý xung đột trước');
       }
     }
 
@@ -342,7 +342,7 @@ class AiFeedbackService extends ChangeNotifier {
     bool supersedeOverlappingGood = false,
   }) async {
     if (kind == AiFeedbackKind.missedChange) {
-      throw const AiFeedbackConflict('漏改了必须从选区创建');
+      throw const AiFeedbackConflict('Mục sửa sót phải tạo từ vùng đã chọn');
     }
     final anchor = AiSourceAnchor(
       sourceStart: span.sourceStart,
@@ -440,8 +440,8 @@ class AiFeedbackService extends ChangeNotifier {
             } else {
               throw AiFeedbackConflict(
                 kind == AiFeedbackKind.good
-                    ? '此处已有生效保护，需要确认替代旧改法'
-                    : '此处已有生效保护，请先处理冲突',
+                    ? 'Chỗ này đã có bảo vệ đang hiệu lực, cần xác nhận để thay cách sửa cũ'
+                    : 'Chỗ này đã có bảo vệ đang hiệu lực, hãy xử lý xung đột trước',
               );
             }
           }
@@ -477,11 +477,11 @@ class AiFeedbackService extends ChangeNotifier {
     if (sourceStart < 0 ||
         sourceEnd <= sourceStart ||
         sourceEnd > snapshot.requestText.length) {
-      throw const AiFeedbackConflict('选区超出本章正文');
+      throw const AiFeedbackConflict('Vùng chọn vượt ra ngoài nội dung chương');
     }
     final paragraph = snapshot.paragraphIndexAt(sourceStart);
     if (paragraph == null || sourceEnd > snapshot.paragraphEnd(paragraph)) {
-      throw const AiFeedbackConflict('漏改了只能标在单个段落内');
+      throw const AiFeedbackConflict('Mục sửa sót chỉ có thể đánh dấu trong một đoạn');
     }
     final sourceText = snapshot.requestText.substring(sourceStart, sourceEnd);
     final assertion = expectedText == null || expectedText.trim().isEmpty
@@ -568,7 +568,7 @@ class AiFeedbackService extends ChangeNotifier {
     );
     if (nextKind == AiFeedbackKind.good &&
         currentCase.originalObservation == null) {
-      throw const AiFeedbackConflict('改得好必须来自已验证的 AI 修改');
+      throw const AiFeedbackConflict('"Sửa hay" phải đến từ chỗ sửa AI đã xác minh');
     }
     final now = DateTime.now();
     final revision = currentCase.caseRevision + 1;
@@ -621,7 +621,7 @@ class AiFeedbackService extends ChangeNotifier {
             now: now,
           );
           if (protection == null) {
-            throw const AiFeedbackConflict('这条反馈没有可用的原文锚点');
+            throw const AiFeedbackConflict('Phản hồi này không còn neo văn bản gốc khả dụng');
           }
           final overlap = protections.where(
             (p) =>
@@ -630,7 +630,7 @@ class AiFeedbackService extends ChangeNotifier {
                 p.intersects(protection.sourceStart, protection.sourceEnd),
           );
           if (overlap.isNotEmpty) {
-            throw const AiFeedbackConflict('新保护与其他生效保护重叠');
+            throw const AiFeedbackConflict('Vùng bảo vệ mới trùng với vùng bảo vệ đang hiệu lực khác');
           }
           protections.add(protection);
         }
@@ -703,7 +703,7 @@ class AiFeedbackService extends ChangeNotifier {
                   p.intersects(protection.sourceStart, protection.sourceEnd),
             );
             if (overlap.isNotEmpty) {
-              throw const AiFeedbackConflict('恢复保护与其他生效保护重叠');
+              throw const AiFeedbackConflict('Vùng bảo vệ khôi phục trùng với vùng bảo vệ đang hiệu lực khác');
             }
             protections.add(protection);
           }
@@ -768,7 +768,7 @@ class AiFeedbackService extends ChangeNotifier {
               now: now,
             );
             if (protection == null) {
-              throw const AiFeedbackConflict('没有可恢复的保护锚点');
+              throw const AiFeedbackConflict('Không có neo bảo vệ nào để khôi phục');
             }
             final overlap = protections.where(
               (p) =>
@@ -777,7 +777,7 @@ class AiFeedbackService extends ChangeNotifier {
                   p.intersects(protection.sourceStart, protection.sourceEnd),
             );
             if (overlap.isNotEmpty) {
-              throw const AiFeedbackConflict('保护区间与其他生效保护重叠');
+              throw const AiFeedbackConflict('Khoảng bảo vệ trùng với vùng bảo vệ đang hiệu lực khác');
             }
             protections.add(protection);
           }

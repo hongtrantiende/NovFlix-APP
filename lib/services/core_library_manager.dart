@@ -138,7 +138,7 @@ class CoreLibraryManager {
     };
     final selected = await openFile(
       acceptedTypeGroups: [
-        XTypeGroup(label: '核心库', extensions: [extension]),
+        XTypeGroup(label: 'Nhân lõi', extensions: [extension]),
       ],
     );
     if (selected == null) return null;

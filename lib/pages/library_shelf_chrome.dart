@@ -8,18 +8,18 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
   Widget _header(BuildContext context) => Row(
     children: [
       const Expanded(
-        child: ArchiveMasthead(title: '书架', code: '01 / LIBRARY ARCHIVE'),
+        child: ArchiveMasthead(title: 'Giá sách', code: '01 / LIBRARY ARCHIVE'),
       ),
       GlassIconButton(
         key: const Key('library-search-button'),
         icon: CupertinoIcons.search,
-        label: '搜索',
+        label: 'Tìm kiếm',
         onPressed: _openSearch,
       ),
       GlassIconButton(
         key: const Key('library-import-button'),
         icon: CupertinoIcons.arrow_down_doc,
-        label: '导入图书',
+        label: 'Nhập sách',
         onPressed: _importLocalBook,
       ),
       GlassMenuAnchor(
@@ -27,7 +27,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
           builder: (anchor) => GlassIconButton(
             key: const Key('library-more-button'),
             icon: CupertinoIcons.ellipsis,
-            label: '更多',
+            label: 'Thêm',
             onPressed: () => _openMoreMenu(anchor),
           ),
         ),
@@ -51,7 +51,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
                 return Row(
                   children: [
                     Text(
-                      '书架',
+                      'Giá sách',
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.w700,
@@ -72,7 +72,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
                     _desktopShelfAction(
                       key: const Key('library-import-button'),
                       icon: CupertinoIcons.arrow_down_doc,
-                      label: '导入图书',
+                      label: 'Nhập sách',
                       showLabel: showLabels,
                       palette: palette,
                       onPressed: _importLocalBook,
@@ -83,7 +83,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
                         builder: (anchor) => _desktopShelfAction(
                           key: const Key('library-more-button'),
                           icon: CupertinoIcons.ellipsis,
-                          label: '更多',
+                          label: 'Thêm',
                           showLabel: showLabels,
                           palette: palette,
                           onPressed: () => _openMoreMenu(anchor),
@@ -250,7 +250,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
       child: Align(
         alignment: Alignment.centerLeft,
         child: AppText(
-          _cacheScanFailed ? '离线缓存暂不可用' : '正在检查离线缓存…',
+          _cacheScanFailed ? '离线缓存暂不可用' : 'Đang kiểm tra bộ nhớ ngoại tuyến…',
           style: TextStyle(
             fontSize: 12,
             height: 1.4,
@@ -270,12 +270,12 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
           key: const Key('shelf-select-all'),
           compact: true,
           onPressed: _toggleSelectAll,
-          child: const AppText('全选'),
+          child: const AppText('Chọn tất cả'),
         ),
         Expanded(
           child: Center(
             child: AppText(
-              '已选择 ${_selected.length} ${_tab == 2 ? '部' : '本'}',
+              '已选择 ${_selected.length} ${_tab == 2 ? '部' : 'cuốn'}',
               style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
             ),
           ),
@@ -284,7 +284,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
           key: const Key('shelf-edit-done'),
           compact: true,
           onPressed: _exitEdit,
-          child: const AppText('完成'),
+          child: const AppText('Hoàn tất'),
         ),
       ],
     ),
@@ -324,7 +324,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
                   children: [
                     ArchiveIcon(CupertinoIcons.folder, size: 20),
                     SizedBox(width: 8),
-                    AppText('移至分类'),
+                    AppText('Chuyển vào phân loại'),
                   ],
                 ),
               ),
@@ -348,7 +348,7 @@ mixin _LibraryShelfChrome on _LibraryPageActions {
                       size: 20,
                     ),
                     const SizedBox(width: 8),
-                    AppText(removing ? '移出书架' : '删除'),
+                    AppText(removing ? '移出书架' : 'Xóa'),
                   ],
                 ),
               ),

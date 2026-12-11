@@ -31,7 +31,7 @@ class TextReplacementRule {
         value['replacement'] is! String ||
         value['isRegex'] is! bool ||
         value['enabled'] is! bool) {
-      throw const FormatException('替换规则格式无效');
+      throw const FormatException('Định dạng quy tắc thay thế không hợp lệ');
     }
     final rule = TextReplacementRule(
       id: value['id'] as String,
@@ -46,13 +46,13 @@ class TextReplacementRule {
 
   void validateStructure() {
     if (id.isEmpty || pattern.isEmpty) {
-      throw const FormatException('匹配内容不能为空');
+      throw const FormatException('Nội dung khớp không được trống');
     }
     if (pattern.length > 2048 || replacement.length > 2048) {
-      throw const FormatException('匹配内容和替换内容各不能超过 2048 个字符');
+      throw const FormatException('Nội dung khớp và nội dung thay thế mỗi loại tối đa 2048 ký tự');
     }
     if (RegExp(r'[\r\n\u0085\u2028\u2029]').hasMatch(replacement)) {
-      throw const FormatException('替换内容不能包含换行');
+      throw const FormatException('Nội dung thay thế không được chứa xuống dòng');
     }
   }
 }

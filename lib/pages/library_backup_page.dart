@@ -110,7 +110,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
       setState(() {
         _error = true;
         _message = restoring
-            ? '恢复未完成，部分记录可能已写入。可重试同一文件，已存在的数据会保留。'
+            ? 'Khôi phục chưa hoàn tất, một số bản ghi có thể đã được ghi. Có thể chạy lại cùng tệp, dữ liệu đã có vẫn được giữ.'
             : switch (error) {
                 FormatException() => error.message,
                 StateError() => error.message,
@@ -155,27 +155,27 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
         (await showDialog<bool>(
               context: context,
               builder: (context) => AlertDialog(
-                title: const Text('备份包含哪些 AI 数据？'),
+                title: const Text('Bản sao lưu gồm những dữ liệu AI nào?'),
                 content: const Text(
-                  '会包含四类校对反馈及其修订历史、认可改法与原文保护、提示词与候选、'
-                  '试验摘要、用量聚合，以及反馈引用到的正文片段。\n\n'
-                  '不会包含 API Key、原始请求行、运行明细和试验原始输出。',
+                  'Gồm bốn loại phản hồi hiệu đính kèm lịch sử sửa, cách sửa được chấp nhận và bảo vệ văn bản gốc, câu lệnh cùng ứng viên,'
+                  'tóm lượt thử nghiệm, tổng hợp mức dùng và đoạn nội dung mà phản hồi tham chiếu.\n\n'
+                  'Không gồm API Key, dòng yêu cầu gốc, chi tiết chạy và đầu ra thô của thử nghiệm.',
                 ),
                 actions: [
                   TextButton(
                     onPressed: () => Navigator.pop(context, false),
-                    child: const Text('取消'),
+                    child: const Text('Hủy'),
                   ),
                   FilledButton(
                     onPressed: () => Navigator.pop(context, true),
-                    child: const Text('继续导出'),
+                    child: const Text('Tiếp tục xuất'),
                   ),
                 ],
               ),
             )) ==
             true;
     if (!confirmed || !mounted) return;
-    await _run('正在导出，请在系统窗口选择保存位置…', () async {
+    await _run('Đang xuất, hãy chọn nơi lưu trong cửa sổ hệ thống…', () async {
       final backup = await _service.capture(includeReadingMarks: true);
       if (!mounted) return;
       final groupsReady = ShelfGroupStore.instance.isReady;
@@ -183,14 +183,14 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
       if (!mounted) return;
       setState(() {
         _message = saved
-            ? '备份文件已保存：${_counts(backup)}。\n'
-                  'AI 反馈、保护、提示词和用量已一并导出，API Key 不在文件中。\n'
-                  '将这个文件传到新设备，在本页选择导入即可。'
+            ? 'Đã lưu tệp sao lưu: ${_counts(backup)}.\n'
+                  'Phản hồi, bảo vệ, câu lệnh và mức dùng AI đã được xuất cùng; API Key không nằm trong tệp.\n'
+                  'Chuyển tệp này sang thiết bị mới, ở trang này chọn nhập là được.'
                   '${_service.lastAiExportNote == null ? '' : '\n${_service.lastAiExportNote}'}'
                   '${_service.lastReadingMarksExportNote == null ? '' : '\n${_service.lastReadingMarksExportNote}'}'
                   '${backup.excludedLocalRecords > 0 ? '\n已排除 ${backup.excludedLocalRecords} 条本地书籍相关记录。' : ''}'
-                  '${groupsReady ? '' : '\n本次备份不含书架分组。'}'
-            : '已取消导出';
+                  '${groupsReady ? '' : '\nBản sao lưu lần này không gồm nhóm trong giá sách.'}'
+            : 'Đã hủy xuất';
       });
     });
   }
@@ -200,12 +200,12 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
     try {
       ids = await _service.aiBookIds();
     } catch (error) {
-      if (mounted) aiShowSnack(context, 'AI 资产读取失败：$error');
+      if (mounted) aiShowSnack(context, 'Đọc tài sản AI thất bại: $error');
       return;
     }
     if (!mounted) return;
     if (ids.isEmpty) {
-      aiShowSnack(context, '本机还没有可导出的 AI 资产');
+      aiShowSnack(context, 'Máy chưa có tài sản AI nào để xuất');
       return;
     }
     final sorted = ids.toList()..sort();
@@ -216,21 +216,21 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
     };
     final selected = await showAiChoiceDialog(
       context,
-      title: '按书导出 AI 资产',
-      message: '每本书一个备份文件；文件仍包含书架和进度，导入时按顺序恢复即可。',
+      title: 'Xuất tài sản AI theo sách',
+      message: 'Mỗi sách một tệp sao lưu; tệp vẫn gồm giá sách và tiến độ, nhập theo thứ tự là khôi phục.',
       options: [
         for (final id in sorted)
           (
             key: id,
             label: titles[id]?.trim().isNotEmpty == true
                 ? '${titles[id]}（$id）'
-                : '未在书架中的书籍（$id）',
+                : 'Sách không nằm trên giá ($id)',
             selected: false,
           ),
       ],
     );
     if (selected == null || !mounted) return;
-    await _run('正在按书导出…', () async {
+    await _run('Đang xuất theo từng sách…', () async {
       final backup = await _service.capture(aiBookId: selected);
       if (!mounted) return;
       final saved = await _service.export(backup);
@@ -238,7 +238,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
       setState(() {
         _message = saved
             ? '已按书导出：$selected。${_service.lastAiExportNote == null ? '' : '\n${_service.lastAiExportNote}'}'
-            : '已取消导出';
+            : 'Đã hủy xuất';
       });
     });
   }
@@ -248,7 +248,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
     final backup = await _service.pick();
     if (!mounted) return;
     if (backup == null) {
-      setState(() => _message = '已取消选择');
+      setState(() => _message = 'Đã bỏ chọn');
       return;
     }
     final marks = await _service.previewReadingMarks(backup);
@@ -261,32 +261,32 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
   Future<void> _restore() async {
     final backup = _preview?.backup;
     if (backup == null) return;
-    await _run('正在恢复，请稍候…', () async {
+    await _run('Đang khôi phục, vui lòng chờ…', () async {
       final result = await _service.restore(backup);
       if (!mounted) return;
       setState(() {
         _preview = null;
         final groups = backup.groupsIncluded
-            ? '、${result.groups} 个分组（${result.assignments} 条分类归属）'
+            ? ', ${result.groups} nhóm (${result.assignments} phân loại)'
             : '';
         final ai = _service.lastAiRestore;
         final marks = _service.lastReadingMarksRestore;
         final pendingLocal = _service.lastPendingLocalMarksRestore;
         _message =
-            '恢复完成：新增 ${result.shelf} 条收藏、${result.history} 条进度、'
-            '${result.episodes} 集已看标记$groups。\n'
-            '保留本机已有收藏/进度 '
-            '${backup.shelf.length + backup.history.length - result.shelf - result.history} 条。'
-            '${marks == null ? '' : '\n新增 ${marks.bookmarks} 个书签、${marks.underlines} 条划线。'}'
-            '${pendingLocal == null ? '' : '\n另有 ${pendingLocal.books} 本本地书的 ${pendingLocal.marks} 条标记待绑定，导入本地书后可在「本地书待绑定标记」绑定。'}'
+            'Khôi phục xong: thêm mới ${result.shelf} mục yêu thích, ${result.history} tiến độ,'
+            '${result.episodes} tập đã đánh dấu xem$groups.\n'
+            'Giữ yêu thích/tiến độ đã có trên máy'
+            '${backup.shelf.length + backup.history.length - result.shelf - result.history} mục.'
+            '${marks == null ? '' : '\nThêm ${marks.bookmarks} thẻ đánh dấu và ${marks.underlines} vạch gạch.'}'
+            '${pendingLocal == null ? '' : '\nCòn ${pendingLocal.marks} đánh dấu của ${pendingLocal.books} sách cục bộ đang chờ liên kết; nhập sách cục bộ xong có thể gắn lại trong "Thẻ chờ liên kết".'}'
             '${ai == null ? '' : '\n${ai.summary}'}';
       });
     }, restoring: true);
   }
 
   static String _counts(LibraryBackup backup) =>
-      '${backup.shelf.length} 条收藏、${backup.history.length} 条进度、'
-      '${backup.episodeCount} 集已看标记'
+      '${backup.shelf.length} mục yêu thích, ${backup.history.length} tiến độ,'
+      '${backup.episodeCount} tập đã xem'
       '${backup.groupsIncluded ? '、${backup.groupCount} 个分组（${backup.assignmentCount} 条分类归属）' : ''}'
       '${_markCounts(backup)}';
 
@@ -294,7 +294,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
     final marks = backup.readingMarks;
     return marks == null
         ? ''
-        : '、${marks.bookmarks.length} 个书签、${marks.underlineCount} 条划线';
+        : ', ${marks.bookmarks.length} đánh dấu, ${marks.underlineCount} gạch chân';
   }
 
   @override
@@ -316,10 +316,10 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
       KeyedSubtree(
         key: _anchor.keyFor('heading'),
         child: const SettingsHeading(
-          title: '书架随你走',
+          title: 'Giá sách theo bạn',
           subtitle:
-              '备份本机收藏与进度，或从番茄带回书架。只补充缺失的收藏与进度，'
-              '保留本机已有记录。',
+              'Sao lưu yêu thích và tiến độ trên máy, hoặcbring lại giá sách từ Fanqie. Chỉ bổ sung phần thiếu,'
+              'giữ nguyên bản ghi đã có trên máy.',
         ),
       ),
       const SizedBox(height: 24),
@@ -327,7 +327,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
         key: _anchor.keyFor('local'),
         child: const SettingsSection(
           key: ValueKey('backup-local-section'),
-          title: '本机数据',
+          title: 'Dữ liệu trên máy',
           code: 'BACKUP / LOCAL',
         ),
       ),
@@ -339,8 +339,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             key: const ValueKey('backup-export'),
             icon: CupertinoIcons.tray_arrow_down,
             classicIcon: LucideIcons.download,
-            title: '导出备份',
-            subtitle: '保存收藏、进度、书签、划线和已看剧集',
+            title: 'Xuất bản sao lưu',
+            subtitle: 'Lưu yêu thích, tiến độ, đánh dấu, gạch chân và tập đã xem',
             enabled: enabled,
             onPressed: _export,
           ),
@@ -348,8 +348,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             key: const ValueKey('backup-export-ai'),
             icon: CupertinoIcons.doc_on_doc,
             classicIcon: LucideIcons.files,
-            title: '按书导出 AI 资产',
-            subtitle: '单个备份仍超 16 MB 时使用；每本书一个文件',
+            title: 'Xuất tài sản AI theo sách',
+            subtitle: 'Dùng khi một tệp sao lưu vẫn vượt 16 MB; mỗi sách một tệp',
             enabled: enabled,
             onPressed: _exportBook,
           ),
@@ -357,10 +357,10 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             key: const ValueKey('backup-import'),
             icon: CupertinoIcons.tray_arrow_up,
             classicIcon: LucideIcons.file_input,
-            title: '从备份文件恢复',
+            title: 'Khôi phục từ tệp sao lưu',
             subtitle: preview == null
-                ? '选择 FQApp 备份文件，预览后再合并'
-                : '重新选择其他 FQApp 备份文件',
+                ? 'Chọn tệp sao lưu FQApp, xem trước rồi mới gộp'
+                : 'Chọn lại tệp sao lưu FQApp khác',
             enabled: enabled,
             onPressed: _pick,
           ),
@@ -369,8 +369,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
               key: const ValueKey('backup-local-marks-rebind'),
               icon: CupertinoIcons.bookmark,
               classicIcon: LucideIcons.bookmark,
-              title: '本地书待绑定标记',
-              subtitle: '$_pendingLocalMarksBooks 本本地书的书签或划线等待绑定',
+              title: 'Cần gắn lại sách cục bộ',
+              subtitle: '$_pendingLocalMarksBooks sách cục bộ đang chờ liên kết đánh dấu hoặc gạch chân',
               enabled: enabled,
               onPressed: () {
                 Navigator.push(
@@ -386,7 +386,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
       const SizedBox(height: 24),
       KeyedSubtree(
         key: _anchor.keyFor('webdav'),
-        child: const SettingsSection(title: '云端同步', code: 'SYNC'),
+        child: const SettingsSection(title: 'Đồng bộ đám mây', code: 'SYNC'),
       ),
       const SizedBox(height: 14),
       ListenableBuilder(
@@ -396,8 +396,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             ? SettingsEntryCard(
                 key: const ValueKey('backup-webdav'),
                 icon: LucideIcons.cloud,
-                title: 'WebDAV 同步',
-                subtitle: '旧版安全升级，先预览再启用多端同步',
+                title: 'Đồng bộ WebDAV',
+                subtitle: 'Nâng cấp bảo mật bản cũ, hãy xem trước rồi bật đồng bộ đa thiết bị',
                 enabled: enabled,
                 onTap: () => Navigator.push(
                   context,
@@ -409,8 +409,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             : SettingsEntryCard(
                 key: const ValueKey('backup-multi-device'),
                 icon: LucideIcons.cloud,
-                title: '多端同步',
-                subtitle: '打开多端同步设置',
+                title: 'Đồng bộ đa thiết bị',
+                subtitle: 'Mở cài đặt đồng bộ đa thiết bị',
                 enabled: enabled,
                 onTap: () => Navigator.push(
                   context,
@@ -424,7 +424,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
       KeyedSubtree(
         key: _anchor.keyFor('sources'),
         child: const SettingsSection(
-          title: '其他来源',
+          title: 'Nguồn khác',
           code: 'BACKUP / OTHER SOURCES',
         ),
       ),
@@ -432,8 +432,8 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
       SettingsEntryCard(
         key: const ValueKey('backup-fanqie'),
         icon: LucideIcons.book_open,
-        title: '导入番茄书架',
-        subtitle: isLinuxDesktop ? '仅支持已保存的番茄历史 JSON 文件' : '网页登录、最近采集和旧版历史文件',
+        title: 'Nhập giá sách Fanqie',
+        subtitle: isLinuxDesktop ? '仅支持已保存的番茄历史 JSON 文件' : 'Đăng nhập web, lần thu gần nhất và tệp lịch sử bản cũ',
         enabled: enabled,
         onTap: () => Navigator.push(
           context,
@@ -448,7 +448,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
           key: _anchor.keyFor('preview'),
           child: SettingsSection(
             key: _previewKey,
-            title: '恢复预览',
+            title: 'Xem trước khôi phục',
             code: 'BACKUP / MERGED PREVIEW',
           ),
         ),
@@ -462,7 +462,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   Text(
-                    '备份于 $exportedAt',
+                    'Sao lưu lúc $exportedAt',
                     style: TextStyle(
                       fontSize: 12,
                       color: classic ? palette.muted : scheme.onSurfaceVariant,
@@ -487,17 +487,17 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
                   const SizedBox(height: 14),
                   Text(
                     preview.groupsIncluded
-                        ? '只补充缺失的收藏、进度与分组，保留本机已有分组与记录。'
-                              '已看剧集会合并，可重复导入。'
-                        : '只补充缺失的收藏与进度，保留本机已有记录。'
-                              '已看剧集会合并，可重复导入。',
+                        ? 'Chỉ bổ sung yêu thích, tiến độ và nhóm còn thiếu; giữ nhóm và bản ghi đã có trên máy.'
+                              'Các tập đã xem sẽ được gộp, có thể nhập nhiều lần.'
+                        : 'Chỉ bổ sung yêu thích và tiến độ còn thiếu, giữ bản ghi đã có trên máy.'
+                              'Các tập đã xem sẽ được gộp, có thể nhập nhiều lần.',
                     style: muted.copyWith(fontSize: 12),
                   ),
                   if (_preview?.marks case final marks?) ...[
                     const SizedBox(height: 8),
                     Text(
-                      '预计新增 ${marks.bookmarks} 个书签、${marks.underlines} 条划线。'
-                      '已有位置会跳过。'
+                      'Dự kiến thêm ${marks.bookmarks} đánh dấu, ${marks.underlines} gạch chân.'
+                      'Vị trí đã có sẽ bỏ qua.'
                       '${preview.readingMarks?.hasLocalMarks == true ? '本地电子书的标记会暂存为待绑定，导入对应本地书后可重新绑定。' : ''}',
                       style: muted.copyWith(fontSize: 12),
                     ),
@@ -505,7 +505,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
                   if (preview.excludedLocalRecords > 0) ...[
                     const SizedBox(height: 8),
                     Text(
-                      '此备份不含 ${preview.excludedLocalRecords} 条本地书籍记录。',
+                      'Bản sao lưu này không gồm ${preview.excludedLocalRecords} bản ghi sách cục bộ.',
                       style: TextStyle(
                         fontSize: 12,
                         color: classic
@@ -520,7 +520,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
                     const SizedBox(height: 16),
                     SettingsAction(
                       key: const ValueKey('backup-restore'),
-                      label: '确认恢复到本机',
+                      label: 'Xác nhận khôi phục lên máy này',
                       onPressed: enabled ? _restore : null,
                     ),
                   ],
@@ -551,16 +551,16 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
           children: [
             SettingsDisclosure(
               key: const ValueKey('backup-help'),
-              title: '备份包含哪些内容？',
+              title: 'Bản sao lưu gồm những nội dung nào?',
               expanded: _helpExpanded,
               onExpandedChanged: (value) =>
                   setState(() => _helpExpanded = value),
               children: [
                 Text(
-                  '包含在线小说、听书、漫画、短剧和漫剧的收藏、已保存进度、'
-                  '已看剧集、书架分组、书签和划线。\n\n'
-                  '本地 TXT / EPUB 原文件、下载缓存、阅读时长和应用设置需另行保留。\n\n'
-                  '导出前请退出阅读或暂停播放，让当前进度保存；更换设备时传输备份文件，再在这里恢复。',
+                  'Gồm yêu thích của truyện online, nghe sách, truyện tranh, phim ngắn, truyện động cùng tiến độ đã lưu,'
+                  'các tập đã xem, nhóm giá sách, đánh dấu và gạch chân.\n\n'
+                  'Tệp gốc TXT / EPUB cục bộ, bộ nhớ đệm tải về, thời gian đọc và cài đặt ứng dụng cần giữ riêng.\n\n'
+                  'Trước khi xuất hãy thoát trang đọc hoặc tạm dừng phát để lưu tiến độ; đổi thiết bị thì chuyển tệp sao lưu rồi khôi phục ở đây.',
                   style: muted.copyWith(fontSize: 13),
                 ),
               ],
@@ -572,7 +572,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
     return PopScope(
       canPop: enabled,
       child: SettingsArchivePage(
-        title: '备份与导入',
+        title: 'Sao lưu & Nhập',
         code: 'SYSTEM / DATA TRANSFER',
         classicBottomBar: classic && (_busy != null || _preview != null)
             ? _classicBottomBar(context)
@@ -603,7 +603,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
         padding: const EdgeInsets.all(16),
         child: _busy == null
             ? DataTransferAction(
-                label: '确认恢复到本机',
+                label: 'Xác nhận khôi phục lên máy này',
                 onPressed: _preview == null ? null : _restore,
               )
             : Column(

@@ -216,7 +216,7 @@ class AiDisplayComposition {
           config.temporaryOriginal,
         ),
         formal: formal,
-        error: '正式校对结果未通过复核，已显示原文',
+        error: 'Kết quả hiệu đính chính thức không qua kiểm tra lại, đã hiển thị bản gốc',
       );
     }
 
@@ -283,8 +283,8 @@ class AiDisplayComposition {
       final raw = AiRawEdit(
         original: approved.original,
         replacement: approved.replacement,
-        category: approved.category ?? '认可改法',
-        reason: approved.reason ?? '此前已认可的修改',
+        category: approved.category ?? 'Chấp nhận cách sửa',
+        reason: approved.reason ?? 'Các chỗ sửa đã chấp nhận trước đó',
       );
       // An approved edit must not itself collide with a keep_original range.
       final blocked = protections.any(
@@ -325,7 +325,7 @@ class AiDisplayComposition {
         protections: protections,
         rawCount: formal.edits.length,
         skippedByProtection: skipped,
-        error: '保护过滤后的编辑无法安全合成，已显示原文',
+        error: 'Không ghép an toàn được các sửa đổi sau lọc bảo vệ, đã hiển thị bản gốc',
       );
     }
 

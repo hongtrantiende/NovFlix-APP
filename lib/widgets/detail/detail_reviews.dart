@@ -94,7 +94,7 @@ class DetailReviews extends StatelessWidget {
               children: [
                 Expanded(
                   child: ArchiveSection(
-                    title: '书评',
+                    title: 'Đánh giá sách',
                     code: '03 / REVIEWS',
                     subtitle: countLabel,
                   ),
@@ -119,7 +119,7 @@ class DetailReviews extends StatelessWidget {
                             dimension: 14,
                             child: CircularProgressIndicator(strokeWidth: 2),
                           )
-                        : const AppText('全部'),
+                        : const AppText('Tất cả'),
                   ),
               ],
             ),
@@ -179,7 +179,7 @@ class DetailReviews extends StatelessWidget {
                       textBaseline: TextBaseline.alphabetic,
                       children: [
                         Text(
-                          '书评',
+                          'Đánh giá sách',
                           style: TextStyle(
                             fontSize: 15,
                             height: 1.3,
@@ -206,7 +206,7 @@ class DetailReviews extends StatelessWidget {
                   if (action != null)
                     HomePressable(
                       key: const Key('detail_reviews_more'),
-                      semanticLabel: '查看全部书评',
+                      semanticLabel: 'Xem toàn bộ đánh giá sách',
                       onTap: action,
                       borderRadius: BorderRadius.circular(8),
                       child: Padding(
@@ -226,7 +226,7 @@ class DetailReviews extends StatelessWidget {
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
                                   Text(
-                                    '全部',
+                                    'Tất cả',
                                     style: TextStyle(
                                       color: palette.muted,
                                       fontSize: 12.5,
@@ -300,11 +300,11 @@ class _ClassicReviewsHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     final action = this.action;
-    final label = action == null ? countLabel : '$countLabel · 全部 ›';
+    final label = action == null ? countLabel : '$countLabel · tất cả ›';
     final style = TextStyle(color: palette.muted, fontSize: 12);
     return DetailSectionHeader(
       key: const Key('detail_reviews_header'),
-      title: '书评',
+      title: 'Đánh giá sách',
       padding: EdgeInsets.fromLTRB(horizontal, homeSectionGap, horizontal, 10),
       action: action == null
           ? Text(
@@ -315,7 +315,7 @@ class _ClassicReviewsHeader extends StatelessWidget {
             )
           : HomePressable(
               key: const Key('detail_reviews_more'),
-              semanticLabel: '查看全部书评',
+              semanticLabel: 'Xem toàn bộ đánh giá sách',
               onTap: action,
               borderRadius: BorderRadius.circular(6),
               child: loadingMore

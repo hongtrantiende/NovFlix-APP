@@ -37,7 +37,7 @@ class WicHeifDecoder {
       });
       final png = result?['png'];
       if (png is! Uint8List || png.length < 8) {
-        throw const ReaderImageFailure('插图解码结果无效', retryable: false);
+        throw const ReaderImageFailure('Kết quả giải mã minh họa không hợp lệ', retryable: false);
       }
       return png;
     } on MissingPluginException {
@@ -55,7 +55,7 @@ class WicHeifDecoder {
       throw ReaderImageFailure(
         error.code == 'unsupported_image'
             ? heifUnavailableMessage
-            : (error.message?.isNotEmpty == true ? error.message! : '插图解码失败'),
+            : (error.message?.isNotEmpty == true ? error.message! : 'Giải mã minh họa thất bại'),
         retryable: !keepCachedBytes,
       );
     }
@@ -64,8 +64,8 @@ class WicHeifDecoder {
 
 /// What to tell the user when this system cannot decode HEIF at all.
 const heifUnavailableMessage =
-    '系统缺少 HEIF 图像扩展与 HEVC 视频扩展，无法显示该插图；'
-    '在 Microsoft Store 安装后重开应用即可';
+    'Hệ thống thiếu phần mở rộng hình ảnh HEIF và video HEVC nên không hiển thị được minh họa này;'
+    'Cài từ Microsoft Store rồi mở lại ứng dụng là được';
 
 /// True when [url] names a HEIF still, which is the only case the bridge is
 /// used for. The CDN names these `.heic`; query strings carry signatures.

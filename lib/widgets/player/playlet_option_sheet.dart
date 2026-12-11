@@ -21,7 +21,7 @@ Future<double?> showPlayletRateSheet(
   dark: dark,
   child: PlayletOptionSheet<double>(
     sheetKey: 'player-rate-sheet',
-    title: '倍速',
+    title: 'Tốc độ',
     dark: dark,
     isSelected: (value) => value == rate,
     options: [
@@ -45,7 +45,7 @@ Future<EpisodeVariant?> showPlayletQualitySheet(
   dark: dark,
   child: PlayletOptionSheet<EpisodeVariant>(
     sheetKey: 'player-quality-sheet',
-    title: '清晰度',
+    title: 'Độ phân giải',
     dark: dark,
     isSelected: (variant) => variant.url == currentUrl,
     options: [

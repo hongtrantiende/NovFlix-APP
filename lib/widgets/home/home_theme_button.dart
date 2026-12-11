@@ -17,7 +17,7 @@ class HomeThemeButton extends StatelessWidget {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('外观已更新，但未能保存')));
+        ).showSnackBar(const SnackBar(content: Text('Đã cập nhật giao diện nhưng không lưu được')));
       }
     }
   }
@@ -26,15 +26,15 @@ class HomeThemeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final label = dark ? '切换浅色模式' : '切换深色模式';
+    final label = dark ? '切换浅色模式' : 'Chuyển sang chế độ tối';
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: themeModeNotifier,
       builder: (context, mode, _) => MenuAnchor(
         menuChildren: [
           for (final (value, label) in const [
-            (ThemeMode.system, '跟随系统'),
-            (ThemeMode.light, '浅色'),
-            (ThemeMode.dark, '深色'),
+            (ThemeMode.system, 'Theo hệ thống'),
+            (ThemeMode.light, 'Sáng'),
+            (ThemeMode.dark, 'Tối'),
           ])
             RadioMenuButton<ThemeMode>(
               value: value,

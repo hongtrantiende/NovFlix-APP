@@ -260,29 +260,29 @@ class AiReadingController extends ChangeNotifier {
     required AiChapterRunStatus status,
     required AiCompositionConfig config,
   }) {
-    if (!effective.enabled) return 'AI 阅读优化已关闭';
-    if (_settings.device.deviceDisabled) return '本机已停用 AI 请求';
-    if (!_settings.device.cloudConsent) return '需要同意云端正文传输';
-    if (status.running) return '校对中';
-    if (status.error != null) return '失败，显示原文';
+    if (!effective.enabled) return 'Đã tắt tối ưu đọc bằng AI';
+    if (_settings.device.deviceDisabled) return 'Máy này đã tắt yêu cầu AI';
+    if (!_settings.device.cloudConsent) return 'Cần đồng ý truyền nội dung lên đám mây';
+    if (status.running) return 'Đang hiệu đính';
+    if (status.error != null) return 'Thất bại, hiển thị bản gốc';
     if (config.effectiveMode == AiDisplayMode.original) {
       final count = composition.formal?.edits.length ?? 0;
-      return count == 0 ? '显示原文' : '显示原文，已缓存 $count 处修改';
+      return count == 0 ? '显示原文' : 'Hiện văn gốc, đã lưu $count chỗ sửa trong cache';
     }
     if (config.effectiveMode == AiDisplayMode.customOnly) {
       final count = composition.formal?.edits.length ?? 0;
-      return count == 0 ? '仅自定义替换' : '显示自定义替换，已缓存 $count 处 AI 修改';
+      return count == 0 ? '仅自定义替换' : 'Hiện thay thế tùy chỉnh, đã lưu $count chỗ sửa AI trong cache';
     }
     if (composition.formal != null) {
-      if (composition.formal!.edits.isEmpty) return '本章无需修改';
+      if (composition.formal!.edits.isEmpty) return 'Chương này không cần sửa';
       final visible =
           composition.formal!.edits.length -
           composition.skippedByProtection +
           composition.approvedCount;
-      if (visible <= 0) return '修改均被锁定跳过';
-      return '已应用 $visible 处修改';
+      if (visible <= 0) return 'Tất cả chỗ sửa bị khóa và đã bỏ qua';
+      return 'Đã áp dụng $visible chỗ sửa';
     }
-    return '未校对';
+    return 'Chưa hiệu đính';
   }
 
   /// Starts a real request. [automatic] means prefetch: over-budget stops
@@ -393,7 +393,7 @@ class AiReadingController extends ChangeNotifier {
       unawaited(AiRequestForeground.updateNotification(text));
     }
 
-    updateNotification('正在连接模型…');
+    updateNotification('Đang kết nối mô hình…');
     final cancellation = Completer<void>();
     _cancels[key] = cancellation;
     try {
@@ -425,16 +425,16 @@ class AiReadingController extends ChangeNotifier {
           progress.value = value;
           updateNotification(
             value.contentChars == 0 && value.reasoningChars > 0
-                ? '正在思考…'
+                ? 'Đang suy nghĩ…'
                 : value.contentChars > 0
-                ? '正在生成修改…'
-                : '正在连接模型…',
+                ? 'Đang tạo chỉnh sửa…'
+                : 'Đang kết nối mô hình…',
           );
         },
         onNotice: (message) {
           progress.value = (progress.value ?? const AiStreamProgress())
               .copyWith(notice: message);
-          updateNotification('思考用尽输出，正在重试');
+          updateNotification('Phần suy nghĩ đã dùng hết lượng trả về, đang thử lại');
         },
       );
       _status[key] = AiChapterRunStatus(
@@ -568,7 +568,7 @@ class AiReadingController extends ChangeNotifier {
   /// the provider may still have received it, so the request ledger keeps the
   /// usage as unknown rather than pretending it never happened.
   void cancelChapterRequest(String bookId, String chapterId) {
-    unawaited(AiRequestForeground.updateNotification('正在停止…'));
+    unawaited(AiRequestForeground.updateNotification('Đang dừng…'));
     final cancel = _cancels.remove(_chapterKey(bookId, chapterId));
     if (cancel != null && !cancel.isCompleted) cancel.complete();
   }

@@ -67,10 +67,10 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
       widget.shell == ChapterCacheShell.reader &&
       widget.cache is ChapterCacheStore;
   String get _description => _includeIllustrations
-      ? '从当前章开始，下载好的正文和插图可在断网时查看。'
+      ? 'Bắt đầu từ chương hiện tại, nội dung và ảnh đã tải sẽ xem được khi mất mạng.'
       : (widget.includeCurrentChapter
-            ? '从当前章节开始缓存，已有缓存会自动复用。'
-            : '阅读过的章节会自动保存，也可提前缓存后续章节。');
+            ? 'Lưu cache từ chương hiện tại, phần đã cache sẽ được dùng lại.'
+            : 'Chương đã đọc sẽ tự động lưu, cũng có thể lưu cache trước các chương sau.');
 
   /// Stepped batch sizes offered next to the whole-book action.
   // Note: 面板只留给阅读器，详情页点「下载」直接下整本 — 见
@@ -97,8 +97,8 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
   Widget _illustrationOption(bool running) => SwitchListTile(
     key: const ValueKey('chapter-cache-include-illustrations'),
     contentPadding: EdgeInsets.zero,
-    title: const Text('同时下载插图'),
-    subtitle: const Text('从当前章开始，正文和插图都会保留供离线阅读'),
+    title: const Text('Tải kèm ảnh minh họa'),
+    subtitle: const Text('Bắt đầu từ chương hiện tại, cả nội dung và ảnh đều được giữ để đọc ngoại tuyến'),
     value: _includeIllustrations,
     onChanged: running
         ? null
@@ -139,7 +139,7 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
       final cached = await widget.cache.cachedChapterIds(widget.book.id);
       if (mounted) setState(() => _cached = cached);
     } catch (_) {
-      if (mounted) setState(() => _cacheError = '无法读取缓存，请重试');
+      if (mounted) setState(() => _cacheError = 'Không đọc được cache, hãy thử lại');
     }
   }
 
@@ -163,12 +163,12 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
     );
     switch (widget.shell) {
       case ChapterCacheShell.home:
-        return HomeSheetFrame(title: '章节缓存', children: children);
+        return HomeSheetFrame(title: 'Bộ nhớ đệm chương', children: children);
       case ChapterCacheShell.reader:
         return ReaderSettingsSheetFrame(
           preset: widget.readerPreset,
-          title: '章节缓存',
-          closeTooltip: '关闭',
+          title: 'Bộ nhớ đệm chương',
+          closeTooltip: 'Đóng',
           scrollKey: const ValueKey('chapter-cache-scroll'),
           groupChildren: false,
           children: children,
@@ -210,13 +210,13 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
     return [
       Text(widget.book.title),
       const SizedBox(height: 6),
-      Text('已缓存 $cachedCount / ${_ordered.length} 章'),
+      Text('Đã cache $cachedCount / ${_ordered.length} chương'),
       const SizedBox(height: 16),
       Text(_description),
       if (_supportsIllustrations) _illustrationOption(running),
       const SizedBox(height: 16),
       if (remaining == 0)
-        const Text('当前已是最后一章')
+        const Text('Đang ở chương cuối cùng')
       else ...[
         Wrap(
           spacing: 8,
@@ -227,8 +227,8 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
                 onPressed: running ? null : () => unawaited(_start(count)),
                 child: Text(
                   widget.includeCurrentChapter || _includeIllustrations
-                      ? '缓存 $count 章'
-                      : '缓存后 $count 章',
+                      ? 'Lưu $count chương'
+                      : 'Lưu $count chương sau',
                 ),
               ),
             // The presets already cover a short remainder, so the whole-book
@@ -239,7 +239,7 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
                 onPressed: running
                     ? null
                     : () => unawaited(_start(remaining, pin: true)),
-                child: Text('全部下载 $remaining 章'),
+                child: Text('Tải tất cả $remaining chương'),
               ),
           ],
         ),
@@ -248,11 +248,11 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
         const SizedBox(height: 16),
         LinearProgressIndicator(value: state.fraction),
         const SizedBox(height: 8),
-        Text('正在缓存 ${state.completed} / ${state.total} 章'),
+        Text('Đang lưu ${state.completed} / ${state.total} chương'),
         TextButton.icon(
           onPressed: _cancel,
           icon: const Icon(LucideIcons.circle_stop),
-          label: const Text('停止缓存'),
+          label: const Text('Dừng lưu'),
         ),
       ],
       if (message != null) ...[const SizedBox(height: 12), Text(message)],
@@ -263,8 +263,8 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
         ),
       const SizedBox(height: 12),
       Text(
-        '关闭此面板会停止下载。「全部下载」的章节会一直保留；自动缓存的章节最多保留 '
-        '$capacity 章或 80 MB，超出后清理较久未读的。',
+        'Đóng bảng này sẽ dừng tải. Các chương thuộc "Tải tất cả" sẽ được giữ lâu dài; chương tự động cache giữ tối đa'
+        '$capacity chương hoặc 80 MB, vượt sẽ dọn chương lâu không đọc.',
         style: Theme.of(context).textTheme.bodySmall,
       ),
       if (widget.extraSection != null) widget.extraSection!,
@@ -300,8 +300,8 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
           onPressed: state.running ? null : () => unawaited(_start(count)),
           child: Text(
             widget.includeCurrentChapter || _includeIllustrations
-                ? '缓存 $count 章'
-                : '缓存后 $count 章',
+                ? 'Lưu $count chương'
+                : 'Lưu $count chương sau',
             textAlign: TextAlign.center,
           ),
         ),
@@ -322,7 +322,7 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
           onPressed: state.running
               ? null
               : () => unawaited(_start(remaining, pin: true)),
-          child: Text('全部下载 $remaining 章', textAlign: TextAlign.center),
+          child: Text('Tải tất cả $remaining chương', textAlign: TextAlign.center),
         ),
     ];
     return LayoutBuilder(
@@ -345,19 +345,19 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
                 ),
               ),
               const SizedBox(height: 6),
-              Text('已缓存 $cachedCount / $total 章', style: secondary),
+              Text('Đã lưu $cachedCount / $total chương', style: secondary),
               const SizedBox(height: 8),
               LinearProgressIndicator(
                 key: const ValueKey('classic-cache-summary-progress'),
                 value: total == 0 ? 0 : cachedCount / total,
                 minHeight: 4,
                 borderRadius: BorderRadius.circular(4),
-                semanticsLabel: '已缓存 $cachedCount / $total 章',
+                semanticsLabel: 'Đã lưu $cachedCount / $total chương',
               ),
               const SizedBox(height: 20),
               if (_supportsIllustrations) _illustrationOption(state.running),
               if (remaining == 0)
-                const Text('当前已是最后一章')
+                const Text('Đang ở chương cuối cùng')
               else
                 for (var i = 0; i < actions.length; i += columns) ...[
                   if (i > 0) const SizedBox(height: 8),
@@ -392,7 +392,7 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
                         Text(
-                          '正在缓存 ${state.completed} / ${state.total} 章',
+                          'Đang lưu ${state.completed} / ${state.total} chương',
                           style: TextStyle(
                             color: preset.textColor,
                             fontSize: 14,
@@ -403,7 +403,7 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
                         LinearProgressIndicator(
                           value: state.fraction,
                           semanticsLabel:
-                              '本次缓存 ${state.completed} / ${state.total} 章',
+                              'Lần này đã cache ${state.completed} / ${state.total} chương',
                         ),
                         const SizedBox(height: 8),
                         TextButton.icon(
@@ -412,7 +412,7 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
                           ),
                           onPressed: _cancel,
                           icon: const Icon(LucideIcons.circle_stop, size: 18),
-                          label: const Text('停止缓存'),
+                          label: const Text('Dừng lưu'),
                         ),
                       ],
                     ),
@@ -433,8 +433,8 @@ class _ChapterCacheSheetState extends State<ChapterCacheSheet> {
               Text(_description, style: secondary),
               const SizedBox(height: 8),
               Text(
-                '关闭面板会停止下载。「全部下载」一直保留；自动缓存最多保留 '
-                '$capacity 章或 80 MB，超出后清理较久未读的。',
+                'Đóng bảng sẽ dừng tải. "Tải tất cả" luôn được giữ; tự động cache giữ tối đa'
+                '$capacity chương hoặc 80 MB, vượt sẽ dọn chương lâu không đọc.',
                 style: secondary,
               ),
               if (widget.extraSection != null) widget.extraSection!,

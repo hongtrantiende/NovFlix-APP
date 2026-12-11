@@ -62,7 +62,7 @@ class ThemePackageFiles {
     } else {
       final path = selected['path'];
       if (path is! String || path.isEmpty) {
-        throw const FormatException('未能读取所选图片，请重新选择');
+        throw const FormatException('Không đọc được ảnh đã chọn, hãy chọn lại');
       }
       bytes = await _readImage(File(path));
     }
@@ -78,7 +78,7 @@ class ThemePackageFiles {
     });
     if (bytes == null) return null;
     if (!ThemeFontRegistry.isValidFontBytes(bytes)) {
-      throw const FormatException('不支持此字体文件，请选择有效的 TTF 或 OTF 字体');
+      throw const FormatException('Không hỗ trợ tệp phông này, hãy chọn phông TTF hoặc OTF hợp lệ');
     }
     final id = _randomId();
     final path = await _writeFont(bytes, id: id);
@@ -126,39 +126,39 @@ class ThemePackageFiles {
       if (path == null || path.isEmpty) return null;
       final file = await _ownedFile(path);
       if (file == null) {
-        throw FormatException('$label已不可用，请重新选择后导出');
+        throw FormatException('$label không còn khả dụng, hãy chọn lại rồi xuất');
       }
       return normalizeImage(await _readImage(file));
     }
 
     final dayBytes = await readOwnedPng(
       presentation.dayBackground.path,
-      '主题白天背景图片',
+      'Ảnh nền ban ngày của chủ đề',
     );
     final nightBytes = await readOwnedPng(
       presentation.nightBackground.path,
-      '主题夜间背景图片',
+      'Ảnh nền ban đêm của chủ đề',
     );
     final defaultCoverBytes = await readOwnedPng(
       presentation.covers.defaultCoverPath,
-      '默认封面图片',
+      'Ảnh bìa mặc định',
     );
     final coverAlbumBytes = <Uint8List>[];
     for (final albumPath in presentation.covers.albumPaths) {
-      final bytes = await readOwnedPng(albumPath, '封面图集图片');
+      final bytes = await readOwnedPng(albumPath, 'Ảnh trong bộ sưu tập bìa');
       if (bytes != null) coverAlbumBytes.add(bytes);
     }
     final containerBgBytes = <String, Uint8List>{};
     for (final slot in ThemeContainersSpec.slots) {
       final bytes = await readOwnedPng(
         presentation.containers.forSlot(slot).path,
-        '容器背景图片',
+        'Ảnh nền của vùng chứa',
       );
       if (bytes != null) containerBgBytes[slot] = bytes;
     }
     final navIconBytes = <String, Uint8List>{};
     for (final entry in presentation.navigation.customIcons.entries) {
-      final bytes = await readOwnedPng(entry.value, '自定义导航图标');
+      final bytes = await readOwnedPng(entry.value, 'Biểu tượng điều hướng tùy chỉnh');
       if (bytes != null) navIconBytes[entry.key] = bytes;
     }
     Uint8List? fontBytes;
@@ -166,11 +166,11 @@ class ThemePackageFiles {
     if (fontPath != null && fontPath.isNotEmpty) {
       final file = await _ownedFile(fontPath);
       if (file == null) {
-        throw const FormatException('主题自定义字体文件已不可用，请重新选择后导出');
+        throw const FormatException('Tệp phông tùy chỉnh của chủ đề không còn khả dụng, hãy chọn lại rồi xuất');
       }
       final rawFont = await file.readAsBytes();
       if (!ThemeFontRegistry.isValidFontBytes(rawFont)) {
-        throw const FormatException('主题自定义字体文件无效');
+        throw const FormatException('Tệp phông tùy chỉnh của chủ đề không hợp lệ');
       }
       fontBytes = rawFont;
     }
@@ -216,11 +216,11 @@ class ThemePackageFiles {
         background.remove('image');
         if (path == null || path == '') continue;
         if (path is! String) {
-          throw const FormatException('主题背景图片路径无效，请重新选择');
+          throw const FormatException('Đường dẫn ảnh nền chủ đề không hợp lệ, hãy chọn lại');
         }
         final file = await _ownedFile(path);
         if (file == null) {
-          throw const FormatException('主题背景图片已不可用，请重新选择后导出');
+          throw const FormatException('Ảnh nền chủ đề không còn khả dụng, hãy chọn lại rồi xuất');
         }
         final bytes = await normalizeImage(await _readImage(file));
         background['image'] = {
@@ -256,10 +256,10 @@ class ThemePackageFiles {
     try {
       envelope = _jsonObject(jsonDecode(utf8.decode(bytes)));
     } on FormatException {
-      throw const FormatException('主题文件不是有效的 JSON 或 ZIP 主题包');
+      throw const FormatException('Tệp chủ đề không phải JSON hợp lệ hoặc gói ZIP');
     }
     if (envelope['format'] != 'fqapp-theme' || envelope['version'] != 1) {
-      throw const FormatException('不支持此主题文件格式或版本');
+      throw const FormatException('Không hỗ trợ định dạng hoặc phiên bản tệp chủ đề này');
     }
     final json = _jsonObject(envelope['package']);
     _validatePackage(json);
@@ -282,17 +282,17 @@ class ThemePackageFiles {
               'image/bmp',
             ].contains(image['mediaType']) ||
             image['data'] is! String) {
-          throw const FormatException('主题内嵌背景图片格式无效');
+          throw const FormatException('Định dạng ảnh nền nhúng trong chủ đề không hợp lệ');
         }
         final data = image['data'] as String;
         if (data.length > ((maxImageBytes + 2) ~/ 3) * 4) {
-          throw const FormatException('主题背景图片超过 10 MB，请压缩后重试');
+          throw const FormatException('Ảnh nền chủ đề vượt 10 MB, hãy nén rồi thử lại');
         }
         late Uint8List imageBytes;
         try {
           imageBytes = base64Decode(data);
         } on FormatException {
-          throw const FormatException('主题内嵌背景图片数据损坏');
+          throw const FormatException('Dữ liệu ảnh nền nhúng trong chủ đề bị hỏng');
         }
         normalized[key] = await normalizeImage(imageBytes);
       }
@@ -345,7 +345,7 @@ class ThemePackageFiles {
     Uint8List? validatedFont;
     if (draft.fontBytes != null) {
       if (!ThemeFontRegistry.isValidFontBytes(draft.fontBytes!)) {
-        throw const FormatException('主题压缩包内字体文件无效或超过 12 MB');
+        throw const FormatException('Tệp phông trong nén chủ đề không hợp lệ hoặc vượt 12 MB');
       }
       validatedFont = draft.fontBytes;
     }
@@ -456,7 +456,7 @@ class ThemePackageFiles {
       if (name.length + grapheme.length > 37) break;
       name += grapheme;
     }
-    return '$name 副本'.trim();
+    return '$name (bản sao)'.trim();
   }
 
   /// Deletes only files created by this service, and only when none of the
@@ -506,7 +506,7 @@ class ThemePackageFiles {
       return file.path;
     } on FileSystemException {
       if (created != null && await created.exists()) await created.delete();
-      throw const FormatException('无法保存主题字体文件，请检查可用存储空间');
+      throw const FormatException('Không lưu được tệp phông chủ đề, hãy kiểm tra dung lượng còn lại');
     }
   }
 
@@ -523,7 +523,7 @@ class ThemePackageFiles {
       return file.path;
     } on FileSystemException {
       if (created != null && await created.exists()) await created.delete();
-      throw const FormatException('无法保存主题背景图片，请检查可用存储空间');
+      throw const FormatException('Không lưu được ảnh nền chủ đề, hãy kiểm tra dung lượng còn lại');
     }
   }
 
@@ -552,19 +552,19 @@ class ThemePackageFiles {
       }
       return bytes.takeBytes();
     } on FileSystemException {
-      throw const FormatException('无法读取主题背景图片，请重新选择');
+      throw const FormatException('Không đọc được ảnh nền chủ đề, hãy chọn lại');
     }
   }
 
   static void _checkImageLength(int length) {
     if (length <= 0 || length > maxImageBytes) {
-      throw const FormatException('背景图片为空或超过 10 MB，请选择较小的图片');
+      throw const FormatException('Ảnh nền trống hoặc vượt 10 MB, hãy chọn ảnh nhỏ hơn');
     }
   }
 
   static void _checkPackageLength(int length) {
     if (length <= 0 || length > maxPackageBytes) {
-      throw const FormatException('主题文件为空或超过 16 MB，请使用较小的背景图片');
+      throw const FormatException('Tệp chủ đề trống hoặc vượt 16 MB, hãy dùng ảnh nền nhỏ hơn');
     }
   }
 
@@ -580,13 +580,13 @@ class ThemePackageFiles {
 Map<String, dynamic> _jsonObject(Object? raw) {
   final copied = _copyJson(raw, 0);
   if (copied is! Map<String, dynamic>) {
-    throw const FormatException('主题文件缺少有效的数据对象');
+    throw const FormatException('Tệp chủ đề thiếu đối tượng dữ liệu hợp lệ');
   }
   return copied;
 }
 
 Object? _copyJson(Object? raw, int depth) {
-  if (depth > 40) throw const FormatException('主题数据嵌套过深');
+  if (depth > 40) throw const FormatException('Dữ liệu chủ đề lồng quá sâu');
   if (raw == null || raw is bool || raw is String) return raw;
   if (raw is num && raw.isFinite) return raw;
   if (raw is List) {
@@ -598,7 +598,7 @@ Object? _copyJson(Object? raw, int depth) {
         entry.key as String: _copyJson(entry.value, depth + 1),
     };
   }
-  throw const FormatException('主题数据包含不支持的值');
+  throw const FormatException('Dữ liệu chủ đề chứa giá trị không hỗ trợ');
 }
 
 Map<String, dynamic>? _presentation(Map<String, dynamic> json) {
@@ -612,7 +612,7 @@ void _validatePackage(Map<String, dynamic> json) {
   if (ThemePackage.fromJson(json) == null ||
       (json.containsKey('extensions') &&
           json['extensions'] is! Map<String, dynamic>)) {
-    throw const FormatException('主题名称、颜色、圆角或版本无效');
+    throw const FormatException('Tên chủ đề, màu, góc bo hoặc phiên bản không hợp lệ');
   }
   final extensions = json['extensions'];
   if (extensions is! Map<String, dynamic> ||
@@ -621,7 +621,7 @@ void _validatePackage(Map<String, dynamic> json) {
   }
   final presentation = _presentation(json);
   if (presentation == null) {
-    throw const FormatException('主题外观设置格式无效');
+    throw const FormatException('Định dạng cài đặt giao diện chủ đề không hợp lệ');
   }
   for (final key in ThemePackageFiles._backgroundKeys) {
     if (!presentation.containsKey(key)) continue;
@@ -629,7 +629,7 @@ void _validatePackage(Map<String, dynamic> json) {
     if (background is! Map<String, dynamic> ||
         !_range(background, 'blur', 0, 24) ||
         !_range(background, 'dim', 0, .85)) {
-      throw const FormatException('主题背景模糊或遮罩设置无效');
+      throw const FormatException('Cài đặt làm mờ hoặc lớp phủ nền chủ đề không hợp lệ');
     }
   }
   if (presentation.containsKey('dock')) {
@@ -640,21 +640,21 @@ void _validatePackage(Map<String, dynamic> json) {
         !_range(dock, 'bottomInset', 0, 40) ||
         (dock.containsKey('position') &&
             !const ['left', 'center', 'right'].contains(dock['position']))) {
-      throw const FormatException('主题底栏位置或透明度设置无效');
+      throw const FormatException('Cài đặt vị trí hoặc độ trong suốt thanh dưới không hợp lệ');
     }
   }
   if (presentation.containsKey('navigation')) {
     final navigation = presentation['navigation'];
     if (navigation is! Map<String, dynamic> ||
         !_stringValue(navigation, 'iconSet')) {
-      throw const FormatException('主题导航图标设置无效');
+      throw const FormatException('Cài đặt biểu tượng điều hướng chủ đề không hợp lệ');
     }
   }
   if (presentation.containsKey('typography')) {
     final typography = presentation['typography'];
     if (typography is! Map<String, dynamic> ||
         !_stringValue(typography, 'fontFamily')) {
-      throw const FormatException('主题字体设置无效');
+      throw const FormatException('Cài đặt phông chữ chủ đề không hợp lệ');
     }
   }
   if (presentation.containsKey('covers')) {
@@ -662,7 +662,7 @@ void _validatePackage(Map<String, dynamic> json) {
     if (covers is! Map<String, dynamic> ||
         !_stringValue(covers, 'shape') ||
         (covers.containsKey('overlay') && covers['overlay'] is! bool)) {
-      throw const FormatException('主题封面样式设置无效');
+      throw const FormatException('Cài đặt kiểu bìa chủ đề không hợp lệ');
     }
   }
   if (presentation.containsKey('effects')) {
@@ -670,7 +670,7 @@ void _validatePackage(Map<String, dynamic> json) {
     if (effects is! Map<String, dynamic> ||
         !_stringValue(effects, 'mode') ||
         (effects.containsKey('gradient') && effects['gradient'] is! bool)) {
-      throw const FormatException('主题背景效果设置无效');
+      throw const FormatException('Cài đặt hiệu ứng nền chủ đề không hợp lệ');
     }
   }
 }
@@ -698,13 +698,13 @@ Uint8List _normalizeThemeBackground(Uint8List bytes) {
     final decoder = decoders.where((d) => d.isValidFile(bytes)).firstOrNull;
     final info = decoder?.startDecode(bytes);
     if (info == null || info.width <= 0 || info.height <= 0) {
-      throw const FormatException('不支持此背景图片，请选择 PNG、JPG 或 WebP 图片');
+      throw const FormatException('Không hỗ trợ ảnh nền này, hãy chọn ảnh PNG, JPG hoặc WebP');
     }
     if (info.width * info.height > ThemePackageFiles.maxImagePixels) {
-      throw const FormatException('背景图片超过 3200 万像素，请缩小后重试');
+      throw const FormatException('Ảnh nền vượt 32 triệu điểm ảnh, hãy thu nhỏ rồi thử lại');
     }
     final decoded = decoder!.decodeFrame(0);
-    if (decoded == null) throw const FormatException('背景图片损坏或无法解码');
+    if (decoded == null) throw const FormatException('Ảnh nền bị hỏng hoặc không giải mã được');
     final oriented = img.bakeOrientation(decoded);
     final wide = oriented.width >= oriented.height;
     final normalized =
@@ -726,6 +726,6 @@ Uint8List _normalizeThemeBackground(Uint8List bytes) {
   } on FormatException {
     rethrow;
   } catch (_) {
-    throw const FormatException('背景图片损坏、尺寸过大或无法解码，请更换图片');
+    throw const FormatException('Ảnh nền hỏng, quá lớn hoặc không giải mã được, hãy đổi ảnh khác');
   }
 }

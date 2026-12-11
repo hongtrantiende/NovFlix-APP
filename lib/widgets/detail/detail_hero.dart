@@ -157,7 +157,7 @@ class DetailHero extends StatelessWidget {
     final rank = detail?.rankLabel ?? '';
     final latest = lastChapterTitle?.trim() ?? '';
     final updating = detail?.creationStatus == 1 && latest.isNotEmpty
-        ? '更新至 $latest'
+        ? 'Đã cập nhật đến $latest'
         : '';
     final tags = detail?.tags ?? const <String>[];
 
@@ -270,13 +270,13 @@ class DetailHero extends StatelessWidget {
     final words = detail?.wordLabel ?? '';
     final status = detail?.statusLabel ?? '';
     if (score.isNotEmpty) {
-      result.add((value: score, label: '评分', starred: true));
+      result.add((value: score, label: 'Điểm đánh giá', starred: true));
     }
     if (readers.isNotEmpty) {
       final clean = readers.replaceAll('人在读', '').replaceAll('在读', '').trim();
       result.add((
         value: clean.isEmpty ? readers : clean,
-        label: '人在读',
+        label: 'Người đang đọc',
         starred: false,
       ));
     }
@@ -287,7 +287,7 @@ class DetailHero extends StatelessWidget {
         starred: false,
       ));
     } else if (status.isNotEmpty) {
-      result.add((value: status, label: '状态', starred: false));
+      result.add((value: status, label: 'Trạng thái', starred: false));
     }
     return result;
   }
@@ -307,7 +307,7 @@ class DetailHero extends StatelessWidget {
     final rank = detail?.rankLabel ?? '';
     final latest = lastChapterTitle?.trim() ?? '';
     final updating = detail?.creationStatus == 1 && latest.isNotEmpty
-        ? '更新至 $latest'
+        ? 'Đã cập nhật đến $latest'
         : '';
     final tags = detail?.tags ?? const <String>[];
     return [
@@ -540,7 +540,7 @@ class _MetaLine extends StatelessWidget {
       if (name.isNotEmpty)
         canOpen
             ? HomePressable(
-                semanticLabel: '查看 $name 的主页',
+                semanticLabel: 'Xem trang của $name',
                 onTap: onOpenAuthor!,
                 borderRadius: BorderRadius.circular(4),
                 // 点按必须由 CopyableText 自己接：选区区比这里的按钮更深，
@@ -597,7 +597,7 @@ class _RatingLine extends StatelessWidget {
     if (score.isEmpty && readers.isEmpty) return const SizedBox.shrink();
     final readLabel = readers.isEmpty
         ? ''
-        : (readers.endsWith('在读') ? readers : '$readers人在读');
+        : (readers.endsWith('在读') ? readers : '$readers người đang đọc');
     return Padding(
       padding: EdgeInsets.zero,
       child: Row(

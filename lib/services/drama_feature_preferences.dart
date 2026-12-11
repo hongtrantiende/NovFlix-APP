@@ -13,7 +13,7 @@ class DramaFeaturePreferences {
       visible || (kind != 'video' && kind != 'manju');
 
   static bool allowsLabel(String label) =>
-      visible || !const {'短剧', '漫剧', '视频', '有声漫画'}.contains(label.trim());
+      visible || !const {'短剧', '漫剧', '视频', '有声漫画', 'Phim ngắn', 'Truyện động', 'Video'}.contains(label.trim());
 
   final ValueNotifier<bool> enabled = ValueNotifier(true);
 

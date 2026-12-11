@@ -11,13 +11,13 @@ class HomeCategory {
 }
 
 const homeCategories = [
-  HomeCategory('推荐'),
-  HomeCategory('小说'),
-  HomeCategory('短剧'),
-  HomeCategory('漫剧'),
-  HomeCategory('漫画'),
-  HomeCategory('听书'),
-  HomeCategory('短篇'),
+  HomeCategory('Đề xuất'),
+  HomeCategory('Tiểu thuyết'),
+  HomeCategory('Phim ngắn'),
+  HomeCategory('Truyện động'),
+  HomeCategory('Truyện tranh'),
+  HomeCategory('Nghe sách'),
+  HomeCategory('Truyện ngắn'),
 ];
 
 /// 七个媒介分类固定在顶部；保留名称和下划线，不再重复分区的编号层级。

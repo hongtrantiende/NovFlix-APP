@@ -134,9 +134,9 @@ class ShelfTokens {
 /// order the 更多 menu lists them in, so [BookshelfLayout.values] can be used
 /// directly for both the preference index and the menu.
 enum BookshelfLayout {
-  grid('切换为宫格', 'grid', LucideIcons.layout_grid),
-  doubleColumn('切换为双列', 'double', LucideIcons.columns_2),
-  list('切换为列表', 'list', LucideIcons.list);
+  grid('Chuyển sang lưới', 'grid', LucideIcons.layout_grid),
+  doubleColumn('Chuyển sang hai cột', 'double', LucideIcons.columns_2),
+  list('Chuyển sang danh sách', 'list', LucideIcons.list);
 
   const BookshelfLayout(this.menuLabel, this.segmentKey, this.menuIcon);
 
@@ -151,11 +151,11 @@ enum BookshelfLayout {
 }
 
 const _kindLabels = {
-  'book': '小说',
-  'video': '短剧',
-  'manju': '漫剧',
-  'manga': '漫画',
-  'audio': '听书',
+  'book': 'Tiểu thuyết',
+  'video': 'Phim ngắn',
+  'manju': 'Truyện động',
+  'manga': 'Truyện tranh',
+  'audio': 'Nghe sách',
 };
 
 /// 内容类型色。用于双列卡片的类型小标签（12% 透明度底色）与无封面占位，

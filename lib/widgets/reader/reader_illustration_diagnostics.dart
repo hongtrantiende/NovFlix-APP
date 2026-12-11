@@ -20,7 +20,7 @@ Future<String> illustrationDiagnostics({
   String? resizedKey,
 }) async {
   final stage = timedOut
-      ? '等待首帧超时'
+      ? 'Chờ khung hình đầu quá lâu'
       : switch (error) {
           ReaderImageFailure() => 'HEIF 解码',
           TimeoutException() => '下载超时',
@@ -48,19 +48,19 @@ Future<String> illustrationDiagnostics({
     _ => '未知',
   };
   final cacheLines = cache == null
-      ? ['缓存：由图片提供器管理']
+      ? ['Cache: do image provider quản lý']
       : await Future.wait([
-          _cacheEntry(cache, url, '原图缓存'),
-          if (resizedKey != null) _cacheEntry(cache, resizedKey, '缩放缓存'),
+          _cacheEntry(cache, url, 'Cache ảnh gốc'),
+          if (resizedKey != null) _cacheEntry(cache, resizedKey, 'Cache ảnh thu phóng'),
         ]);
   return [
-    '什锦铺插图诊断',
-    '版本：${AppBuildInfo.label}',
-    '平台：${Platform.operatingSystem}',
-    '阶段：$stage',
-    '尝试次数：$attempt',
-    '加载路径：${heifBridge ? 'Windows HEIF 通道' : '常规图片'}',
-    '地址后缀提示：$hint',
+    'Chẩn đoán ảnh minh họa Thập Cẩm Phố',
+    'Phiên bản: ${AppBuildInfo.label}',
+    'Nền tảng: ${Platform.operatingSystem}',
+    'Giai đoạn: $stage',
+    'Số lần thử: $attempt',
+    '加载路径：${heifBridge ? 'Windows HEIF 通道' : 'Ảnh thường'}',
+    'Gợi ý theo hậu tố địa chỉ: $hint',
     ...cacheLines,
   ].join('\n');
 }
@@ -75,9 +75,9 @@ Future<String> _cacheEntry(
       cache,
       key,
       label,
-    ).timeout(const Duration(seconds: 2), onTimeout: () => '$label：检查超时');
+    ).timeout(const Duration(seconds: 2), onTimeout: () => '$label: kiểm tra quá thời gian');
   } on Object {
-    return '$label：无法检查';
+    return '$label: không kiểm tra được';
   }
 }
 
@@ -87,12 +87,12 @@ Future<String> _describeCacheEntry(
   String label,
 ) async {
   final entry = await cache.getFileFromCache(key);
-  if (entry == null) return '$label：无';
+  if (entry == null) return '$label: không có';
   final length = await entry.file.length();
   final file = await entry.file.open();
   try {
     final format = _format(await file.read(64));
-    final freshness = entry.validTill.isBefore(DateTime.now()) ? '已过期' : '未过期';
+    final freshness = entry.validTill.isBefore(DateTime.now()) ? '已过期' : 'Chưa hết hạn';
     return '$label：$freshness（$format，$length B）';
   } finally {
     await file.close();
@@ -139,5 +139,5 @@ String _format(Uint8List header) {
       }
     }
   }
-  return '格式未知';
+  return 'Không rõ định dạng';
 }

@@ -528,7 +528,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                       const Spacer(),
                       if (widget.entries.length > 1) ...[
                         ArchiveIconButton(
-                          tooltip: '上一份档案',
+                          tooltip: 'Hồ sơ trước',
                           haptic: null,
                           onPressed: widget.repeatFill || index > 0
                               ? () => _step(-1)
@@ -548,7 +548,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                           ),
                         ),
                         ArchiveIconButton(
-                          tooltip: '下一份档案',
+                          tooltip: 'Hồ sơ sau',
                           haptic: null,
                           onPressed:
                               widget.repeatFill ||
@@ -724,7 +724,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                 icon: direct
                     ? CupertinoIcons.play_fill
                     : CupertinoIcons.arrow_up_right,
-                label: direct ? (read ? '继续阅读' : '开始阅读') : '查看详情',
+                label: direct ? (read ? '继续阅读' : 'Bắt đầu đọc') : 'Xem chi tiết',
                 onPressed: () => _open(_pose.focus.round()),
               ),
             ),
@@ -878,7 +878,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                                 top: 4,
                                 right: 4,
                                 child: BookSourceBadge(
-                                  entry.updated ? '更新' : '缓存',
+                                  entry.updated ? '更新' : 'Bộ nhớ tạm',
                                 ),
                               ),
                           ],
@@ -2067,7 +2067,7 @@ class ArchiveBoxDepthRender extends RenderBox
     config.label = _label;
     config.textDirection = _direction;
     config.onTap = _onTap;
-    config.hint = debugSelected ? '中心档案，点按打开书籍' : '点按滚动到中心';
+    config.hint = debugSelected ? '中心档案，点按打开书籍' : 'Nhấn để cuộn vào giữa';
   }
 
   @override

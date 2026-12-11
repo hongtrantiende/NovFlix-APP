@@ -163,13 +163,13 @@ class _PlayletReplyPanelState extends State<PlayletReplyPanel> {
           children: [
             IconButton(
               key: const ValueKey('playlet-replies-back'),
-              tooltip: '返回剧评',
+              tooltip: 'Về đánh giá phim',
               onPressed: widget.onBack,
               icon: const Icon(Icons.arrow_back_ios_new_rounded, size: 18),
             ),
             Expanded(
               child: Text(
-                _total > 0 ? '回复（$_total）' : '回复',
+                _total > 0 ? '回复（$_total）' : 'Trả lời',
                 key: const ValueKey('playlet-replies-title'),
                 style: TextStyle(
                   fontSize: 16,
@@ -180,7 +180,7 @@ class _PlayletReplyPanelState extends State<PlayletReplyPanel> {
             ),
             if (!widget.embedded)
               IconButton(
-                tooltip: '关闭',
+                tooltip: 'Đóng',
                 key: const ValueKey('playlet-replies-close'),
                 onPressed: () => Navigator.pop(context),
                 icon: Icon(Icons.close_rounded, color: palette.muted),
@@ -248,16 +248,16 @@ class _PlayletReplyPanelState extends State<PlayletReplyPanel> {
           ? TextButton(
               key: const ValueKey('playlet-replies-retry'),
               onPressed: () => unawaited(_load()),
-              child: const Text('回复加载失败，点击重试'),
+              child: const Text('Tải phản hồi thất bại, chạm để thử lại'),
             )
           : _hasMore
           ? TextButton(
               key: const ValueKey('playlet-replies-more'),
               onPressed: () => unawaited(_load()),
-              child: const Text('加载更多回复'),
+              child: const Text('Tải thêm phản hồi'),
             )
           : _replies.isEmpty
-          ? Text('暂无回复', style: TextStyle(color: HomePalette.of(context).muted))
+          ? Text('Chưa có phản hồi', style: TextStyle(color: HomePalette.of(context).muted))
           : const SizedBox.shrink(),
     ),
   );

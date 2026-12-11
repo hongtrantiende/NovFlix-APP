@@ -6,15 +6,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'reader_config_values.dart';
 
 enum ReaderBottomTool {
-  catalog('catalog', '目录'),
-  readAloud('read_aloud', '朗读'),
-  interfaceSettings('interface', '界面'),
-  more('more', '设置'),
-  pageTurning('page_turning', '翻页'),
-  content('content', '内容'),
-  floating('floating', '悬浮'),
-  characters('characters', '人物'),
-  scroll('scroll', '滚动'),
+  catalog('catalog', 'Mục lục'),
+  readAloud('read_aloud', 'Đọc to'),
+  interfaceSettings('interface', 'Giao diện'),
+  more('more', 'Cài đặt'),
+  pageTurning('page_turning', 'Lật trang'),
+  content('content', 'Nội dung'),
+  floating('floating', 'Trôi theo'),
+  characters('characters', 'Nhân vật'),
+  scroll('scroll', 'Cuộn'),
   ai('ai', 'AI');
 
   const ReaderBottomTool(this.key, this.label);
@@ -23,15 +23,15 @@ enum ReaderBottomTool {
 }
 
 enum ReaderFloatingTool {
-  brightness('brightness', '亮度'),
-  search('search', '搜索'),
-  replace('replace', '替换'),
-  theme('theme', '主题'),
+  brightness('brightness', 'Độ sáng'),
+  search('search', 'Tìm kiếm'),
+  replace('replace', 'Thay thế'),
+  theme('theme', 'Chủ đề'),
   ai('ai', 'AI'),
-  readAloud('read_aloud', '朗读', enabledByDefault: false),
-  autoScroll('auto_scroll', '自动阅读', enabledByDefault: false),
-  pageAnim('page_anim', '翻页动画', enabledByDefault: false),
-  chinese('chinese', '简繁转换', enabledByDefault: false);
+  readAloud('read_aloud', 'Đọc to', enabledByDefault: false),
+  autoScroll('auto_scroll', 'Tự đọc', enabledByDefault: false),
+  pageAnim('page_anim', 'Hiệu ứng lật trang', enabledByDefault: false),
+  chinese('chinese', 'Chuyển giản/phồn thể', enabledByDefault: false);
 
   const ReaderFloatingTool(
     this.key,
@@ -299,7 +299,7 @@ class ReaderMenuSettings {
     final write = _writes.then((_) async {
       final preferences = await SharedPreferences.getInstance();
       if (!await preferences.setString(preferenceKey, encoded)) {
-        throw StateError('阅读菜单设置保存失败');
+        throw StateError('Lưu cài đặt menu đọc thất bại');
       }
     });
     _writes = write.catchError((Object _) {});

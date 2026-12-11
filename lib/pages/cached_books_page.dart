@@ -164,7 +164,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       if (mounted && generation == _generation) {
         setState(() {
           _loading = false;
-          _error = '无法读取缓存';
+          _error = 'Không đọc được bộ nhớ tạm';
         });
       }
     }
@@ -173,9 +173,9 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
   Future<void> _clear([CachedBook? book]) async {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: book == null ? '清空全部章节缓存' : '删除这本书的缓存',
-      message: '清理缓存正文、插图和目录。阅读历史和排版设置会保留。',
-      confirmLabel: '删除',
+      title: book == null ? '清空全部章节缓存' : 'Xóa bộ nhớ đệm của sách này',
+      message: 'Dọn nội dung, minh họa và mục lục đã lưu. Lịch sử đọc và cài đặt kiểu chữ vẫn giữ.',
+      confirmLabel: 'Xóa',
       destructive: true,
     );
     if (!confirmed || !mounted) return;
@@ -185,7 +185,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('清理失败，请重试')));
+        ).showSnackBar(const SnackBar(content: Text('Dọn thất bại, thử lại')));
       }
     }
   }
@@ -206,7 +206,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       if (mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('无法打开缓存，请重试')));
+        ).showSnackBar(const SnackBar(content: Text('Không mở được bộ nhớ tạm, thử lại')));
       }
     } finally {
       _openingBook = false;
@@ -224,7 +224,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
     String? shuqiId,
     required bool Function() isActive,
   }) async {
-    if (!isActive()) throw StateError('导出已取消');
+    if (!isActive()) throw StateError('Đã hủy xuất');
     String? cachedBody;
     try {
       final cached = await _store.read(
@@ -240,7 +240,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
     }
     // Cache reads may outlive cancellation. Do not start a missing chapter's
     // network request after this export has been cancelled or replaced.
-    if (!isActive()) throw StateError('导出已取消');
+    if (!isActive()) throw StateError('Đã hủy xuất');
     if (cachedBody != null) return cachedBody;
     if (shuqiId == null) {
       return (widget.exportChapterLoader ??
@@ -259,7 +259,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
     if (_export != null) return;
     final shuqiId = shuqiBookIdFromReaderId(book.id);
     if (book.id.startsWith('shuqi:') && shuqiId == null) {
-      _snack('书旗缓存标识无效，请删除后重新缓存');
+      _snack('Định danh cache Shuqi không hợp lệ, hãy xóa rồi cache lại');
       return;
     }
     late final BookTxtExport export;
@@ -314,20 +314,20 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
   }
 
   String _sourceLabel(CachedBook book) =>
-      book.id.startsWith('shuqi:') ? '书旗' : '番茄';
+      book.id.startsWith('shuqi:') ? '书旗' : 'Fanqie';
 
   String _cacheSizes(int textBytes, int? imageBytes) {
     final images = imageBytes == null
-        ? '插图大小暂不可用'
-        : '插图 ${formatCacheBytes(imageBytes)}';
-    return '正文 ${formatCacheBytes(textBytes)} · $images';
+        ? 'Kích thước ảnh minh họa hiện chưa xác định'
+        : 'Minh họa ${formatCacheBytes(imageBytes)}';
+    return 'Nội dung ${formatCacheBytes(textBytes)} · $images';
   }
 
   String _bookCacheSummary(CachedBookSummary item) {
     final images = _illustrationBytes;
     final imageBytes = images == null ? null : images[item.book.id] ?? 0;
     return '${_sourceLabel(item.book)} · '
-        '${item.stats.chapterCount}/${item.book.chapters.length} 章\n'
+        '${item.stats.chapterCount}/${item.book.chapters.length} chương\n'
         '${_cacheSizes(item.stats.byteCount, imageBytes)}';
   }
 
@@ -350,7 +350,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
         if (progress != null)
           IconButton(
             key: Key('cached_book_export_$bookId'),
-            tooltip: progress.writing ? '正在保存文件' : '取消导出',
+            tooltip: progress.writing ? '正在保存文件' : 'Hủy xuất',
             onPressed: progress.canCancel ? _cancelExport : null,
             icon: SizedBox.square(
               dimension: 20,
@@ -365,12 +365,12 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
         else
           IconButton(
             key: Key('cached_book_export_$bookId'),
-            tooltip: '导出 TXT 文件',
+            tooltip: 'Xuất tệp TXT',
             onPressed: _export == null ? () => _startExport(item.book) : null,
             icon: Icon(LucideIcons.download, size: 20, color: muted),
           ),
         IconButton(
-          tooltip: '删除《${item.book.title}》缓存',
+          tooltip: 'Xóa bộ nhớ đệm của "${item.book.title}"',
           onPressed: () => _clear(item.book),
           icon: Icon(LucideIcons.trash, size: 20, color: deleteColor),
         ),
@@ -388,10 +388,10 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
     if (progress == null) return null;
     final key = Key('cached_book_export_progress_$bookId');
     final label = progress.writing
-        ? '正在保存文件…'
+        ? 'Đang lưu tệp…'
         : progress.total == 0
-        ? '导出中…'
-        : '导出 ${progress.completed}/${progress.total} 章';
+        ? 'Đang xuất…'
+        : 'Đang xuất ${progress.completed}/${progress.total} chương';
     if (classic) {
       return Padding(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
@@ -543,7 +543,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
     final cacheSizes = _cacheSizes(textBytes, imageBytes);
     final usage = imageBytes == null
         ? cacheSizes
-        : '占用空间：${formatCacheBytes(textBytes + imageBytes)}\n$cacheSizes';
+        : 'Chiếm dung lượng: ${formatCacheBytes(textBytes + imageBytes)}\n$cacheSizes';
     if (classic) {
       if (_error case final error?) {
         return CacheErrorState(message: error, onRetry: _reload);
@@ -551,8 +551,8 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       if (_books.isEmpty) {
         return const CacheEmptyState(
           icon: LucideIcons.hard_drive_download,
-          title: '暂无缓存章节',
-          message: '阅读小说后会自动保存，详情页「下载」会保存整本；下载的章节不会被自动清理。',
+          title: 'Chưa có chương nào được cache',
+          message: 'Đọc tiểu thuyết sẽ tự động lưu; "Tải xuống" ở trang chi tiết sẽ lưu cả sách; chương đã tải không bị tự dọn.',
         );
       }
       final palette = HomePalette.of(context);
@@ -563,7 +563,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
         children: [
           CacheSummaryCard(
             icon: LucideIcons.book_open,
-            title: '已缓存 ${_books.length} 本 · 共 $count 章',
+            title: 'Đã lưu ${_books.length} cuốn · tổng $count chương',
             subtitle: usage,
           ),
           const SizedBox(height: 12),
@@ -581,7 +581,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
             alignment: Alignment.centerLeft,
             child: GlassTextButton(
               onPressed: _reload,
-              child: const AppText('重试'),
+              child: const AppText('Thử lại'),
             ),
           ),
         ],
@@ -594,15 +594,15 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       padding: _listPadding(context),
       children: [
         ArchiveSection(
-          title: '本地存储',
+          title: 'Lưu trữ cục bộ',
           code: 'ARCHIVE / LOCAL STORAGE',
           subtitle: _books.isEmpty
               ? ''
-              : '已缓存 ${_books.length} 本 · 共 $count 章\n$usage',
+              : 'Đã lưu ${_books.length} cuốn · tổng $count chương\n$usage',
         ),
         const SizedBox(height: 14),
         AppText(
-          '已缓存正文与插图可离线阅读。清理缓存不会移出书架，也不会删除阅读进度。',
+          'Nội dung và minh họa đã lưu có thể đọc ngoại tuyến. Dọn bộ nhớ đệm không gỡ sách khỏi giá và không xóa tiến độ đọc.',
           style: TextStyle(
             fontSize: 13,
             height: 1.7,
@@ -614,7 +614,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
           const Padding(
             padding: EdgeInsets.only(top: 8),
             child: AppText(
-              '暂无缓存章节',
+              'Chưa có chương nào được cache',
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
             ),
           )
@@ -624,7 +624,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
         if (_books.isEmpty) ...[
           const SizedBox(height: 10),
           AppText(
-            '阅读小说后会自动保存，详情页「下载」会保存整本；下载的章节不会被自动清理。',
+            'Đọc tiểu thuyết sẽ tự động lưu; "Tải xuống" ở trang chi tiết sẽ lưu cả sách; chương đã tải không bị tự dọn.',
             style: TextStyle(
               fontSize: 13,
               height: 1.7,
@@ -651,10 +651,10 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       final palette = HomePalette.of(context);
       final disabled = _books.isEmpty;
       page = ClassicFeaturePage(
-        title: '小说离线缓存',
+        title: 'Bộ nhớ ngoại tuyến truyện',
         actions: [
           IconButton(
-            tooltip: '清空全部缓存',
+            tooltip: 'Xóa toàn bộ bộ nhớ tạm',
             onPressed: disabled ? null : () => _clear(),
             icon: Icon(
               LucideIcons.trash,
@@ -668,13 +668,13 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       );
     } else {
       page = ArchiveFeaturePage(
-        title: '小说离线缓存',
+        title: 'Bộ nhớ ngoại tuyến truyện',
         code: 'ARCHIVE / LOCAL STORAGE',
         canPop: !writing,
         actions: [
           GlassIconButton(
             icon: CupertinoIcons.trash,
-            label: '清空全部缓存',
+            label: 'Xóa toàn bộ bộ nhớ tạm',
             onPressed: _books.isEmpty ? null : () => _clear(),
           ),
         ],
@@ -685,7 +685,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
       canPop: !writing,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop && _export?.value.writing == true) {
-          _snack('正在保存文件，请稍候');
+          _snack('Đang lưu tệp, vui lòng chờ');
         }
       },
       child: page,

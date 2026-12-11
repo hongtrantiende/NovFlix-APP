@@ -13,7 +13,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
 
   void _setClassicLayout(BookshelfLayout layout) {
     unawaited(
-      _persist(() => _classicLayout.setLayout(layout), message: '布局已更新，但未能保存'),
+      _persist(() => _classicLayout.setLayout(layout), message: 'Đã cập nhật bố cục nhưng không lưu được'),
     );
   }
 
@@ -96,7 +96,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         if (!(isWindowsDesktop && DesktopShellScope.hasFrameOf(context))) ...[
           IconButton(
             key: const Key('library-search-button'),
-            tooltip: '搜索',
+            tooltip: 'Tìm kiếm',
             onPressed: _openSearch,
             style: IconButton.styleFrom(
               foregroundColor: palette.ink,
@@ -109,7 +109,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         ],
         PopupMenuButton<_ClassicMenuAction>(
           key: const Key('library-more-button'),
-          tooltip: '更多',
+          tooltip: 'Thêm',
           color: palette.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
@@ -217,9 +217,9 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
               runSpacing: 8,
               children: [
                 for (final (value, label) in const [
-                  (null, '全部'),
-                  ('video', '短剧'),
-                  ('manju', '漫剧'),
+                  (null, 'Tất cả'),
+                  ('video', 'Phim ngắn'),
+                  ('manju', 'Truyện động'),
                 ])
                   HomeChip(
                     key: Key('library-collection-filter-${value ?? 'all'}'),
@@ -310,9 +310,9 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         _classicTodayText(palette),
       ] else
         for (final (value, label) in const [
-          (null, '全部'),
-          ('video', '短剧'),
-          ('manju', '漫剧'),
+          (null, 'Tất cả'),
+          ('video', 'Phim ngắn'),
+          ('manju', 'Truyện động'),
         ])
           HomeChip(
             key: Key('library-collection-filter-${value ?? 'all'}'),
@@ -329,7 +329,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
   );
 
   Widget _classicTodayText(HomePalette palette) => Text(
-    '今日已读$_todayMinutes分钟',
+    'Hôm nay đã đọc $_todayMinutes phút',
     style: TextStyle(
       fontSize: ShelfTokens.subtitle,
       fontWeight: FontWeight.w400,
@@ -354,7 +354,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
         ),
         const SizedBox(width: 5),
         Text(
-          '今日已读$_todayMinutes分钟',
+          'Hôm nay đã đọc $_todayMinutes phút',
           style: TextStyle(
             fontSize: ShelfTokens.subtitle,
             fontWeight: FontWeight.w500,
@@ -419,7 +419,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
             TextButton(
               key: const Key('classic-shelf-clear-filters'),
               onPressed: _clearFilters,
-              child: const Text('清除筛选'),
+              child: const Text('Xóa bộ lọc'),
             ),
           ],
         ),
@@ -441,14 +441,14 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
           onPressed: _toggleSelectAll,
           style: TextButton.styleFrom(foregroundColor: palette.ink),
           child: const Text(
-            '全选',
+            'Chọn tất cả',
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
         ),
         Expanded(
           child: Center(
             child: Text(
-              '已选择 ${_selected.length} ${_tab == 2 ? '部' : '本'}',
+              '已选择 ${_selected.length} ${_tab == 2 ? '部' : 'cuốn'}',
               style: TextStyle(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
@@ -464,7 +464,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
             foregroundColor: HomePalette.accentOf(context),
           ),
           child: const Text(
-            '完成',
+            'Hoàn tất',
             style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
         ),
@@ -492,7 +492,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
               _ClassicBottomAction(
                 key: const Key('shelf-move-category-action'),
                 icon: LucideIcons.folder,
-                label: '移至分类',
+                label: 'Chuyển vào phân loại',
                 color: palette.ink,
                 onTap: enabled ? _moveToCategory : null,
               ),
@@ -501,7 +501,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
                   removing ? 'shelf-remove-action' : 'history-delete-action',
                 ),
                 icon: removing ? LucideIcons.bookmark_x : LucideIcons.trash,
-                label: removing ? '移出书架' : '删除',
+                label: removing ? '移出书架' : 'Xóa',
                 color: removing ? palette.ink : ShelfTokens.deleteRed,
                 onTap: !enabled
                     ? null

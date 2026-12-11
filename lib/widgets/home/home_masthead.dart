@@ -13,7 +13,7 @@ import 'home_theme_button.dart';
 /// 热搜词仍在搜索页里。高度固定，不随内容滚动。
 class HomeMasthead extends StatelessWidget {
   /// 应用名（`android:label` 同值）。
-  static const String brand = '什锦铺';
+  static const String brand = 'Thập Cẩm Phố';
 
   /// 店名下面的档案编号，纯装饰性的识别行。
   static const String brandCode = 'SHIJINPU / STORY ARCHIVE';
@@ -61,7 +61,7 @@ class HomeMasthead extends StatelessWidget {
           _HeaderAction(
             key: const Key('home_search_button'),
             icon: LucideIcons.search,
-            label: '搜索',
+            label: 'Tìm kiếm',
             palette: palette,
             onTap: onSearch,
           ),
@@ -70,7 +70,7 @@ class HomeMasthead extends StatelessWidget {
             _HeaderAction(
               key: const Key('home_category_button'),
               icon: LucideIcons.layout_grid,
-              label: '分类',
+              label: 'Thể loại',
               palette: palette,
               onTap: onCategory!,
             ),

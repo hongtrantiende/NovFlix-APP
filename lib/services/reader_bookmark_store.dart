@@ -97,13 +97,13 @@ class ReaderBookmarkStore {
   Future<void> _writes = Future<void>.value();
 
   Future<Box<dynamic>> _box() async {
-    if (!hiveReady) throw StateError('书签存储尚未就绪');
+    if (!hiveReady) throw StateError('Kho đánh dấu chưa sẵn sàng');
     try {
       final box = await (_opening ??= _hive.openBox<dynamic>(_boxName));
       if (box.isOpen) return box;
       _opening = null;
       final reopened = await (_opening = _hive.openBox<dynamic>(_boxName));
-      if (!reopened.isOpen) throw StateError('书签存储已关闭');
+      if (!reopened.isOpen) throw StateError('Kho đánh dấu đã tắt');
       return reopened;
     } catch (_) {
       _opening = null;
@@ -129,7 +129,7 @@ class ReaderBookmarkStore {
       final record = ReaderBookmark.fromMap(raw);
       if (record == null) {
         // Preserve corrupt data for recovery; do not present it as an empty box.
-        throw const FormatException('书签记录无法读取');
+        throw const FormatException('Không đọc được bản ghi đánh dấu');
       }
       if (bookId == null || record.bookId == bookId) records.add(record);
     }
@@ -149,7 +149,7 @@ class ReaderBookmarkStore {
         if (!box.containsKey(record.key)) record.key: record.toMap(),
     };
     if (missing.isNotEmpty && box.length + missing.length > maxEntries) {
-      throw StateError('恢复后会超过 $maxEntries 条书签上限');
+      throw StateError('Khôi phục sẽ vượt trần $maxEntries đánh dấu');
     }
     if (!dryRun && missing.isNotEmpty) {
       await box.putAll(missing);
@@ -161,11 +161,11 @@ class ReaderBookmarkStore {
   Future<void> add(ReaderBookmark record, {bool preserveExisting = false}) =>
       _serialize((box) async {
         if (ReaderBookmark.fromMap(record.toMap()) == null) {
-          throw const FormatException('书签位置无效');
+          throw const FormatException('Vị trí đánh dấu không hợp lệ');
         }
         if (preserveExisting && box.containsKey(record.key)) return;
         if (!box.containsKey(record.key) && box.length >= maxEntries) {
-          throw StateError('书签已达 $maxEntries 条上限，请先删除不需要的书签');
+          throw StateError('Đã đạt trần $maxEntries đánh dấu, hãy xóa bớt trước');
         }
         await box.put(record.key, record.toMap());
         changes.value++;

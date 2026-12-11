@@ -17,9 +17,9 @@ class SeriesSectionHeader extends StatelessWidget {
   static String _codeFor(String title) {
     if (title.startsWith('剧评')) return '03 / REVIEWS';
     return switch (title) {
-      '简介' => '01 / SYNOPSIS',
-      '选集' => '02 / EPISODES',
-      '原著小说' => '04 / ORIGINAL',
+      'Giới thiệu' || '简介' => '01 / SYNOPSIS',
+      'Chọn tập' || '选集' => '02 / EPISODES',
+      'Tiểu thuyết gốc' || '原著小说' => '04 / ORIGINAL',
       _ => '01 / CATALOG',
     };
   }
@@ -104,7 +104,7 @@ class SeriesRetryInline extends StatelessWidget {
     super.key,
     required this.message,
     required this.onRetry,
-    this.action = '重试',
+    this.action = 'Thử lại',
     this.actionKey,
   });
 

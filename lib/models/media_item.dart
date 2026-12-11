@@ -307,7 +307,7 @@ class MediaItem {
           _firstString(bd, ['title', 'name', 'raw_book_name', 'book_name']) ??
           _firstString(item, ['book_name']) ??
           _firstString(item, ['cell_name']) ??
-          '未知',
+          'Không rõ',
       cover:
           _firstString(item, [
             'series_cover',
@@ -492,7 +492,7 @@ class MediaItem {
       if (value is Map) return hasTag(value['text']);
       if (value is Iterable) return value.any(hasTag);
       return value is String &&
-          const {'漫剧', '动态漫', '动态漫画'}.contains(value.trim());
+          const {'漫剧', '动态漫', '动态漫画', 'Truyện động'}.contains(value.trim());
     }
 
     bool matches(Map<String, dynamic> value) =>
@@ -868,7 +868,7 @@ class Episode {
 
   factory Episode.fromRaw(Map<String, dynamic> m, {int index = 0}) => Episode(
     itemId: _entryId(m),
-    title: _entryTitle(m, index: index, fallbackPrefix: '第', suffix: '集'),
+    title: _entryTitle(m, index: index, fallbackPrefix: '第', suffix: 'Tập'),
     index: _asInt(m['index'] ?? m['episode_index'] ?? m['episode_no']) ?? index,
     durationSeconds: _asInt(m['duration'] ?? m['duration_seconds']) ?? 0,
     // 官方字段名（`EpisodeInfo.java` 的 @SerializedName）：
@@ -900,7 +900,7 @@ class Episode {
   Chapter toChapter() => Chapter(
     itemId: itemId,
     title: title,
-    volumeName: '剧集',
+    volumeName: 'Số tập',
     trailer: trailer,
     highlight: highlight,
     disabled: disabled,
@@ -1088,11 +1088,11 @@ List<SearchTab> parseSearchTabs(Map<String, dynamic> payload, {int? tabType}) {
   if (tabs is! List) return [];
 
   final requestedTitle = const {
-    1: '综合',
-    3: '书籍',
-    11: '短剧',
-    8: '漫画',
-    2: '听书',
+    1: 'Tổng hợp',
+    3: 'Sách',
+    11: 'Phim ngắn',
+    8: 'Truyện tranh',
+    2: 'Nghe sách',
   }[tabType];
   final selected = tabType == null
       ? tabs
@@ -1163,7 +1163,7 @@ List<SearchTab> separateManjuSearchTabs(List<SearchTab> tabs) {
   final seen = <String>{};
   SearchTab? source;
   for (final tab in tabs) {
-    if (tab.title == '短剧' || tab.title == '漫剧') source = tab;
+    if ((tab.title == '短剧' || tab.title == 'Phim ngắn') || (tab.title == '漫剧' || tab.title == 'Truyện động')) source = tab;
     for (final item in tab.items) {
       if (item.kind == 'manju' && item.id.isNotEmpty && seen.add(item.id)) {
         manju.add(item);
@@ -1172,7 +1172,7 @@ List<SearchTab> separateManjuSearchTabs(List<SearchTab> tabs) {
   }
   if (source == null && manju.isEmpty) return tabs;
   final manjuTab = SearchTab(
-    title: '漫剧',
+    title: 'Truyện động',
     items: manju,
     hasMore: source?.hasMore,
     nextOffset: source?.nextOffset,
@@ -1180,18 +1180,18 @@ List<SearchTab> separateManjuSearchTabs(List<SearchTab> tabs) {
   final result = <SearchTab>[];
   var inserted = false;
   for (final tab in tabs) {
-    if (tab.title == '漫剧') continue;
+    if ((tab.title == '漫剧' || tab.title == 'Truyện động')) continue;
     result.add(
       SearchTab(
         title: tab.title,
-        items: const {'短剧', '小说', '书籍', '漫画', '听书'}.contains(tab.title)
+        items: const {'短剧', '小说', '书籍', '漫画', '听书', 'Phim ngắn', 'Tiểu thuyết', 'Sách', 'Truyện tranh', 'Nghe sách'}.contains(tab.title)
             ? tab.items.where((item) => item.kind != 'manju').toList()
             : tab.items,
         hasMore: tab.hasMore,
         nextOffset: tab.nextOffset,
       ),
     );
-    if (tab.title == '短剧') {
+    if ((tab.title == '短剧' || tab.title == 'Phim ngắn')) {
       result.add(manjuTab);
       inserted = true;
     }
@@ -1420,7 +1420,7 @@ String _entryTitle(
   Map<String, dynamic> m, {
   int? index,
   String fallbackPrefix = '第',
-  String suffix = '章',
+  String suffix = 'Chương',
 }) {
   for (final key in [
     'title',

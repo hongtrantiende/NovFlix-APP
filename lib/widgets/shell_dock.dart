@@ -44,10 +44,10 @@ class ShellDock extends StatelessWidget {
       onSelected(!showDrama && index > 0 ? index + 1 : index);
 
   static const _items = [
-    GlassDockItem(CupertinoIcons.house, '首页'),
-    GlassDockItem(CupertinoIcons.play, '短剧', symbol: ArchiveSymbol.play),
-    GlassDockItem(CupertinoIcons.book, '书架', symbol: ArchiveSymbol.shelf),
-    GlassDockItem(CupertinoIcons.person_crop_circle, '我的'),
+    GlassDockItem(CupertinoIcons.house, 'Trang chủ'),
+    GlassDockItem(CupertinoIcons.play, 'Phim ngắn', symbol: ArchiveSymbol.play),
+    GlassDockItem(CupertinoIcons.book, 'Giá sách', symbol: ArchiveSymbol.shelf),
+    GlassDockItem(CupertinoIcons.person_crop_circle, 'Của tôi'),
   ];
 
   static const _lightweight = PerformancePreferences(

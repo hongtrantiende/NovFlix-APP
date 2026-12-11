@@ -163,7 +163,7 @@ class InlineVideoPlayback {
 
   /// The tab a directory/content request must use. Only one activation runs at
   /// a time, so a single field is enough for the shared address cache loader.
-  String _tab = '短剧';
+  String _tab = 'Phim ngắn';
 
   final Map<String, List<Chapter>> _directories = {};
 
@@ -326,12 +326,12 @@ class InlineVideoPlayback {
   }) async {
     if (_disposed) return;
     if (!isVideoKind(series.kind)) {
-      AppLog.w('drama-inline', '拒绝为非视频内容启动播放器: ${series.kind}:${series.id}');
+      AppLog.w('drama-inline', 'Từ chối mở trình phát cho nội dung không phải video: ${series.kind}:${series.id}');
       return;
     }
     final generation = ++_generation;
     final contentId = series.seriesId ?? series.id;
-    final tab = series.kind == 'manju' ? '漫剧' : '短剧';
+    final tab = series.kind == 'manju' ? '漫剧' : 'Phim ngắn';
     // The drama being left still belongs to the old player, so its progress is
     // captured before the state below is replaced. Writes queue behind each
     // other per store, so the next read still sees this entry.
@@ -421,7 +421,7 @@ class InlineVideoPlayback {
     try {
       final episodes = await _episodesFor(contentId, tab, series);
       if (!_current(generation)) return;
-      if (episodes.isEmpty) throw const ApiException('剧集列表暂时无法加载');
+      if (episodes.isEmpty) throw const ApiException('Tạm không tải được danh sách tập');
       Map<String, dynamic>? saved;
       try {
         saved = await _history.load(contentId);
@@ -481,7 +481,7 @@ class InlineVideoPlayback {
           (uri.scheme != 'file' &&
               ((uri.scheme != 'http' && uri.scheme != 'https') ||
                   uri.host.isEmpty))) {
-        throw const ApiException('获取播放地址失败');
+        throw const ApiException('Không lấy được địa chỉ phát');
       }
       // A parked player is only torn down here, and only its own release is
       // awaited: the pool keeps the *other* entries alive on purpose.
@@ -626,7 +626,7 @@ class InlineVideoPlayback {
     if (_disposed) return;
     final generation = _generation;
     final contentId = nextSeries.seriesId ?? nextSeries.id;
-    final tab = nextSeries.kind == 'manju' ? '漫剧' : '短剧';
+    final tab = nextSeries.kind == 'manju' ? '漫剧' : 'Phim ngắn';
     try {
       final episodes = await _episodesFor(contentId, tab, nextSeries);
       if (_disposed || generation != _generation || episodes.isEmpty) return;
@@ -1150,13 +1150,13 @@ class InlineVideoPlayback {
     final episode = activeEpisode;
     if (episode != null) _sources.invalidate(episode.itemId);
     _currentSource = null;
-    AppLog.e('drama', '内联短剧取流或播放失败', error: failure);
+    AppLog.e('drama', 'Lấy luồng hoặc phát phim ngắn nội tuyến thất bại', error: failure);
     if (retry == null) {
       error.value = failure is NativePlaybackException
           ? issue.title
           : userFacingError(failure);
     } else {
-      AppLog.w('drama-inline', '首帧前媒体失败，静默重新取流一次: ${issue.name}');
+      AppLog.w('drama-inline', 'Lỗi phương tiện trước khung hình đầu, tự lấy lại luồng một lần: ${issue.name}');
     }
     firstFrame.value = false;
     playing.value = false;

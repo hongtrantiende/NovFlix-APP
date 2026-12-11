@@ -297,22 +297,22 @@ class ReaderParagraphMenu extends StatelessWidget {
     ReaderParagraphAction.copy => ('复制', LucideIcons.copy, 'copy'),
     ReaderParagraphAction.listen => ('从本段听', LucideIcons.headphones, 'listen'),
     ReaderParagraphAction.underline => (
-      '划线',
+      'Gạch chân',
       LucideIcons.highlighter,
       'underline',
     ),
     ReaderParagraphAction.removeUnderline => (
-      paragraphScoped ? '取消划线' : '删除划线',
+      paragraphScoped ? '取消划线' : 'Xóa gạch chân',
       LucideIcons.eraser,
       'underline',
     ),
     ReaderParagraphAction.bookmark => (
-      '书签',
+      'Đánh dấu',
       LucideIcons.bookmark_plus,
       'bookmark',
     ),
     ReaderParagraphAction.missedChange => (
-      '漏改了',
+      'Đã sửa sót',
       LucideIcons.sparkles,
       'missed',
     ),
@@ -320,22 +320,22 @@ class ReaderParagraphMenu extends StatelessWidget {
     ReaderParagraphAction.replace => ('替换', LucideIcons.replace, 'replace'),
     ReaderParagraphAction.search => ('搜索', LucideIcons.search, 'search'),
     ReaderParagraphAction.aiPurify => (
-      'AI 校对',
+      'AI hiệu đính',
       LucideIcons.sparkles,
       'ai-purify',
     ),
     ReaderParagraphAction.sceneIllustration => (
-      '场景插图',
+      'Minh họa bối cảnh',
       LucideIcons.image,
       'scene-illustration',
     ),
     ReaderParagraphAction.characterCard => (
-      '人物卡',
+      'Thẻ nhân vật',
       LucideIcons.user,
       'character-card',
     ),
     ReaderParagraphAction.dictionary => (
-      '字典',
+      'Từ điển',
       LucideIcons.book_open,
       'dictionary',
     ),

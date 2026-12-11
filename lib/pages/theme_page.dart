@@ -38,7 +38,7 @@ class _ThemePageState extends State<ThemePage> {
           context: context,
           builder: (context) => SimpleDialog(
             key: const ValueKey('theme-export-format-dialog'),
-            title: const Text('选择导出格式'),
+            title: const Text('Chọn định dạng xuất'),
             children: [
               SimpleDialogOption(
                 key: const ValueKey('theme-export-format-fqapp'),
@@ -46,8 +46,8 @@ class _ThemePageState extends State<ThemePage> {
                 child: const ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.code_outlined),
-                  title: Text('自有格式 (.json)'),
-                  subtitle: Text('完整保留全部颜色层级、扩展与日夜背景'),
+                  title: Text('Định dạng riêng (.json)'),
+                  subtitle: Text('Giữ đầy đủ mọi tầng màu, phần mở rộng và nền ngày/đêm'),
                 ),
               ),
               SimpleDialogOption(
@@ -56,8 +56,8 @@ class _ThemePageState extends State<ThemePage> {
                 child: const ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: Icon(Icons.folder_zip_outlined),
-                  title: Text('legado_NG 兼容格式 (.zip)'),
-                  subtitle: Text('生成 manifest.json 主题包，支持互通与往返导入'),
+                  title: Text('Định dạng tương thích legado_NG (.zip)'),
+                  subtitle: Text('Tạo gói chủ đề manifest.json, hỗ trợ trao đổi và nhập lại qua lại'),
                 ),
               ),
             ],
@@ -72,8 +72,8 @@ class _ThemePageState extends State<ThemePage> {
             SnackBar(
               content: Text(
                 format == 'legado'
-                    ? '已导出 legado_NG 兼容主题包 (.zip)。'
-                    : '主题包已导出，包含日夜背景图片。',
+                    ? 'Đã xuất gói chủ đề tương thích legado_NG (.zip).'
+                    : 'Đã xuất gói chủ đề, gồm cả ảnh nền ngày và đêm.',
               ),
             ),
           );
@@ -91,7 +91,7 @@ class _ThemePageState extends State<ThemePage> {
         final saved = await _store.savePackage(imported, select: true);
         if (!saved) {
           await _discardImages(imported);
-          throw const FormatException('未能保存导入的主题，请重试。');
+          throw const FormatException('Không lưu được chủ đề đã nhập, thử lại.');
         }
         if (mounted) {
           if (outcome.ignoredCategories.isNotEmpty) {
@@ -99,13 +99,13 @@ class _ThemePageState extends State<ThemePage> {
               context: context,
               builder: (context) => AlertDialog(
                 key: const ValueKey('theme-import-ignored-dialog'),
-                title: const Text('主题包已导入并使用'),
+                title: const Text('Gói chủ đề đã nhập và đang dùng'),
                 content: SingleChildScrollView(
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('已导入「${imported.name}」。以下外部主题项当前版本暂不支持，已忽略：'),
+                      Text('Đã nhập "${imported.name}". Các mục chủ đề bên ngoài sau bản hiện tại chưa hỗ trợ nên đã bỏ qua:'),
                       const SizedBox(height: 10),
                       for (final item in outcome.ignoredCategories)
                         Padding(
@@ -118,7 +118,7 @@ class _ThemePageState extends State<ThemePage> {
                 actions: [
                   FilledButton(
                     onPressed: () => Navigator.pop(context),
-                    child: const Text('知道了'),
+                    child: const Text('Đã hiểu'),
                   ),
                 ],
               ),
@@ -126,7 +126,7 @@ class _ThemePageState extends State<ThemePage> {
           } else {
             ScaffoldMessenger.of(
               context,
-            ).showSnackBar(const SnackBar(content: Text('主题包已作为副本导入并使用。')));
+            ).showSnackBar(const SnackBar(content: Text('Gói chủ đề đã nhập dưới bản sao và đang dùng.')));
           }
         }
       }
@@ -137,7 +137,7 @@ class _ThemePageState extends State<ThemePage> {
             content: Text(
               error is FormatException
                   ? error.message.toString()
-                  : '主题文件处理失败，请重试。',
+                  : 'Xử lý tệp chủ đề thất bại, thử lại.',
             ),
           ),
         );
@@ -167,7 +167,7 @@ class _ThemePageState extends State<ThemePage> {
     if (!mounted || selection != _selection || saved) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('主题已切换，但未能保存。请重试。')));
+    ).showSnackBar(const SnackBar(content: Text('Đã đổi chủ đề nhưng không lưu được. Hãy thử lại.')));
   }
 
   Future<void> _edit([ThemePackage? package]) async {
@@ -177,7 +177,7 @@ class _ThemePageState extends State<ThemePage> {
         await showDialog<AppThemeStyle>(
           context: context,
           builder: (context) => SimpleDialog(
-            title: const Text('选择继承的内置主题'),
+            title: const Text('Chọn chủ đề tích hợp để kế thừa'),
             children: [
               for (final style in AppThemeStyle.values)
                 SimpleDialogOption(
@@ -204,20 +204,20 @@ class _ThemePageState extends State<ThemePage> {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('删除「${package.name}」？'),
+        title: Text('Xóa "${package.name}"?'),
         content: Text(
           _store.selectedId == package.id
-              ? '删除后将切回${package.baseStyle.label}。'
-              : '删除后无法恢复。',
+              ? 'Sau khi xóa sẽ chuyển về ${package.baseStyle.label}.'
+              : 'Xóa rồi không khôi phục được.',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('取消'),
+            child: const Text('Hủy'),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('删除'),
+            child: const Text('Xóa'),
           ),
         ],
       ),
@@ -233,14 +233,14 @@ class _ThemePageState extends State<ThemePage> {
         if (mounted) {
           ScaffoldMessenger.of(
             context,
-          ).showSnackBar(const SnackBar(content: Text('主题已删除，图片清理暂未完成。')));
+          ).showSnackBar(const SnackBar(content: Text('Đã xóa chủ đề, việc dọn ảnh chưa hoàn tất.')));
         }
       }
     }
     if (!saved && mounted) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('删除未能保存，请重试。')));
+      ).showSnackBar(const SnackBar(content: Text('Không lưu được việc xóa, thử lại.')));
     }
   }
 
@@ -264,9 +264,9 @@ class _ThemePageState extends State<ThemePage> {
       ),
     );
     return classic
-        ? SettingsScaffold(title: '主题', body: body)
+        ? SettingsScaffold(title: 'Chủ đề', body: body)
         : ArchiveFeaturePage(
-            title: '主题',
+            title: 'Chủ đề',
             code: 'APPEARANCE / THEME',
             child: body,
           );
@@ -366,7 +366,7 @@ class _ThemeBody extends StatelessWidget {
           ),
           children: [
             Text(
-              '当前主题',
+              'Chủ đề hiện tại',
               style: TextStyle(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
@@ -388,7 +388,7 @@ class _ThemeBody extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '我的主题',
+                    'Chủ đề của tôi',
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
@@ -400,14 +400,14 @@ class _ThemeBody extends StatelessWidget {
                   key: const ValueKey('theme-create'),
                   onPressed: einkModeNotifier.value ? null : () => onEdit(null),
                   icon: const Icon(Icons.add, size: 18),
-                  label: const Text('新建主题'),
+                  label: const Text('Tạo chủ đề'),
                 ),
               ],
             ),
             if (einkModeNotifier.value) ...[
               const Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
-                child: Text('墨水屏模式不使用自定义主题。退出墨水屏后可新建、编辑和选择。'),
+                child: Text('Chế độ màn hình mực không dùng chủ đề tùy chỉnh. Thoát màn hình mực để tạo, sửa và chọn.'),
               ),
             ],
             Align(
@@ -417,14 +417,14 @@ class _ThemeBody extends StatelessWidget {
                     ? null
                     : onImport,
                 icon: const Icon(Icons.file_open_outlined),
-                label: Text(transferring ? '正在处理主题文件…' : '导入主题包'),
+                label: Text(transferring ? '正在处理主题文件…' : 'Nhập gói chủ đề'),
               ),
             ),
             if (store.themes.isEmpty)
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Text(
-                  '把喜欢的颜色存成主题，随时换上。',
+                  'Lưu màu yêu thích thành chủ đề để đổi bất cứ lúc nào.',
                   style: TextStyle(color: scheme.onSurfaceVariant),
                 ),
               ),
@@ -437,7 +437,7 @@ class _ThemeBody extends StatelessWidget {
                   final saved = await store.selectPackage(package.id);
                   if (!saved && context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      const SnackBar(content: Text('主题已切换，但未能保存。请重试。')),
+                      const SnackBar(content: Text('Đã đổi chủ đề nhưng không lưu được. Hãy thử lại.')),
                     );
                   }
                 },
@@ -450,7 +450,7 @@ class _ThemeBody extends StatelessWidget {
               children: [
                 Expanded(
                   child: Text(
-                    '内置主题',
+                    'Chủ đề tích hợp',
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
@@ -461,13 +461,13 @@ class _ThemeBody extends StatelessWidget {
                 TextButton(
                   key: const ValueKey('theme-builtin-preview-toggle'),
                   onPressed: onToggleBuiltInPreviews,
-                  child: Text(showBuiltInPreviews ? '收起预览' : '展开预览'),
+                  child: Text(showBuiltInPreviews ? '收起预览' : 'Mở xem trước'),
                 ),
               ],
             ),
             const SizedBox(height: 4),
             Text(
-              '点选即生效，随时可以换回。',
+              'Chạm là áp dụng, đổi lại bất cứ lúc nào.',
               style: TextStyle(
                 fontSize: 12.5,
                 height: 1.4,
@@ -509,8 +509,8 @@ class _CurrentThemeCard extends StatelessWidget {
           );
     final title = selectedPackage?.name ?? selectedStyle.label;
     final subtitle = selectedPackage != null
-        ? '自定义主题 · 基于${selectedPackage!.baseStyle.label}'
-        : '内置主题 · ${selectedStyle.description}';
+        ? 'Chủ đề tùy chỉnh · dựa trên ${selectedPackage!.baseStyle.label}'
+        : 'Chủ đề tích hợp · ${selectedStyle.description}';
     return Material(
       key: const ValueKey('theme-current-card'),
       color: eink ? outer.surface : colors.background,
@@ -574,7 +574,7 @@ class _CurrentThemeCard extends StatelessWidget {
               TextButton(
                 key: const ValueKey('theme-current-edit'),
                 onPressed: onEdit,
-                child: const Text('编辑'),
+                child: const Text('Sửa'),
               ),
           ],
         ),
@@ -775,7 +775,7 @@ class _PackageChoice extends StatelessWidget {
                       color: enabled ? colors.accent : outer.onSurface,
                     ),
                   PopupMenuButton<String>(
-                    tooltip: '管理${package.name}',
+                    tooltip: 'Quản lý ${package.name}',
                     iconColor: enabled ? colors.text : outer.onSurface,
                     onSelected: (value) {
                       if (value == 'edit') onEdit();
@@ -786,13 +786,13 @@ class _PackageChoice extends StatelessWidget {
                       PopupMenuItem(
                         value: 'edit',
                         enabled: enabled,
-                        child: const Text('编辑'),
+                        child: const Text('Sửa'),
                       ),
-                      const PopupMenuItem(value: 'delete', child: Text('删除')),
+                      const PopupMenuItem(value: 'delete', child: Text('Xóa')),
                       PopupMenuItem(
                         value: 'export',
                         enabled: enabled && onExport != null,
-                        child: const Text('导出主题包'),
+                        child: const Text('Xuất gói chủ đề'),
                       ),
                     ],
                   ),
@@ -1162,7 +1162,7 @@ class _ClassicMini extends StatelessWidget {
                 _Bar(width: 60, height: 4, color: muted.withValues(alpha: .55)),
                 const SizedBox(height: 12),
                 Text(
-                  '排行榜',
+                  'Bảng xếp hạng',
                   style: TextStyle(
                     fontSize: 8.5,
                     fontWeight: FontWeight.w700,
@@ -1725,10 +1725,10 @@ class _Footnote extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: Text(
-              '经典主题保留老版首页、封面书架与阅读统计；档案主题提供纸面留白与档案编号；'
-              '极简主题采用素净中性灰底、纯白分组卡片与贴底极简底栏；'
-              '书斋主题以宣纸暖底、黛青点缀与温润圆角营造书房氛围。'
-              '阅读配色、明暗、OLED 与墨水屏在「外观」中单独设置。',
+              'Chủ đề cổ điển giữ trang chủ bản cũ, bìa trên giá và thống kê đọc; chủ đề hồ sơ có nền giấy rộng và mã hồ sơ;'
+              'Chủ đề tối giản dùng nền xám trung tính, thẻ nhóm trắng thuần và thanh dưới sát đáy;'
+              'Chủ đề thư phòng dùng nền giấy ấm, điểm xuyết xanh lam tro và góc bo mềm.'
+              'Màu đọc, sáng/tối, OLED và màn hình mực đặt riêng trong mục Giao diện.',
               style: TextStyle(
                 fontSize: 11.5,
                 height: 1.5,

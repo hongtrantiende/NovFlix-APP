@@ -39,9 +39,9 @@ class ReaderBookNotes extends StatefulWidget {
 }
 
 enum _NotesFilter {
-  all('全部'),
-  bookmarks('书签'),
-  underlines('划线');
+  all('Tất cả'),
+  bookmarks('Đánh dấu'),
+  underlines('Gạch chân');
 
   const _NotesFilter(this.label);
   final String label;
@@ -160,7 +160,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
     } catch (_) {
       if (!mounted || generation != _generation) return;
       setState(() {
-        _readError = '阅读记录读取失败，请重试';
+        _readError = 'Đọc bản ghi đọc thất bại, hãy thử lại';
         _loading = false;
       });
     }
@@ -260,7 +260,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
         final chapter = chapters[note.chapterId];
         rows.add((
           note.chapterId,
-          chapter?.title ?? '目录外章节',
+          chapter?.title ?? 'Chương ngoài danh mục',
           chapter == null ? '章节编号：${note.chapterId}' : chapter.volumeName,
         ));
         previous = note.chapterId;
@@ -315,7 +315,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
               child: _feedback(
                 context,
                 _readError!,
-                '重新读取',
+                'Đọc lại',
                 _loading ? null : () => unawaited(_load()),
                 'reader-book-notes-reload',
               ),
@@ -324,8 +324,8 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
             SliverToBoxAdapter(
               child: _feedback(
                 context,
-                '${failed.type}删除失败，记录仍保留',
-                '重试删除',
+                'Xóa ${failed.type} thất bại, bản ghi vẫn còn',
+                'Thử xóa lại',
                 _deleting ? null : () => unawaited(_delete(failed)),
                 'reader-book-notes-retry-delete',
               ),
@@ -485,7 +485,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                 ),
                 IconButton(
                   key: ValueKey('reader-book-notes-delete-${note.identity}'),
-                  tooltip: '删除${note.type}',
+                  tooltip: 'Xóa ${note.type}',
                   constraints: const BoxConstraints(
                     minWidth: 48,
                     minHeight: 48,
@@ -508,7 +508,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '删除这条${note.type}？此操作不可撤销。',
+                      'Xóa ${note.type} này? Không thể hoàn tác.',
                       style: TextStyle(
                         color: preset.paletteOf(context).textColor,
                       ),
@@ -523,7 +523,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                           onPressed: _deleting
                               ? null
                               : () => setState(() => _confirmDelete = null),
-                          child: const Text('取消'),
+                          child: const Text('Hủy'),
                         ),
                         TextButton(
                           key: const ValueKey(
@@ -532,7 +532,7 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
                           onPressed: _deleting
                               ? null
                               : () => unawaited(_delete(note)),
-                          child: Text(_deleting ? '正在删除…' : '确认删除'),
+                          child: Text(_deleting ? '正在删除…' : 'Xác nhận xóa'),
                         ),
                       ],
                     ),
@@ -546,13 +546,13 @@ class _ReaderBookNotesState extends State<ReaderBookNotes> {
   }
 
   String _dateLabel(int milliseconds) {
-    if (milliseconds <= 0) return '时间未记录';
+    if (milliseconds <= 0) return 'Chưa ghi nhận thời gian';
     try {
       final date = DateTime.fromMillisecondsSinceEpoch(milliseconds).toLocal();
       String two(int value) => value.toString().padLeft(2, '0');
       return '${date.year}/${two(date.month)}/${two(date.day)} ${two(date.hour)}:${two(date.minute)}';
     } on ArgumentError {
-      return '时间未记录';
+      return 'Chưa ghi nhận thời gian';
     }
   }
 }

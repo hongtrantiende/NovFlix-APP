@@ -108,15 +108,15 @@ extension _AudioListeningLayout on _AudioPageState {
             _listeningReadAlong(realAudio: realAudio),
             const SizedBox(height: 16),
             AudioVoiceRow(
-              modeLabel: '声音',
+              modeLabel: 'Âm thanh',
               voiceLabel: c._switchingVersion
-                  ? '正在切换…'
+                  ? 'Đang chuyển…'
                   : c._voiceDiscoveryState == VoiceDiscoveryState.loading &&
                         (realAudio ? _narratorLabel : _currentToneLabel).isEmpty
-                  ? '正在加载声音…'
+                  ? 'Đang tải danh sách giọng…'
                   : c._voiceDiscoveryState == VoiceDiscoveryState.failed &&
                         (realAudio ? _narratorLabel : _currentToneLabel).isEmpty
-                  ? '声音加载失败，点击重试'
+                  ? 'Tải danh sách giọng thất bại, chạm để thử lại'
                   : realAudio
                   ? _narratorLabel
                   : _currentToneLabel,
@@ -215,8 +215,8 @@ extension _AudioListeningLayout on _AudioPageState {
           return AudioRealListenAlong(
             chapterTitle: !available
                 ? realAudio
-                      ? '暂无原著章节映射'
-                      : '本章暂无同步字幕'
+                      ? 'Chưa có ánh xạ sang chương truyện gốc'
+                      : 'Chương này chưa có phụ đề đồng bộ'
                 : snapshot.novelChapterTitle.isNotEmpty
                 ? snapshot.novelChapterTitle
                 : snapshot.chapterTitle,
@@ -269,8 +269,8 @@ extension _AudioListeningLayout on _AudioPageState {
       loading: c._loading || (c._player?.buffering ?? false),
       ready: c._ready,
       sleepLabel: c.sleepAtChapterEnd
-          ? '剩余本章'
-          : (c._sleepRemaining == null ? null : '剩余播放'),
+          ? 'Còn lại chương này'
+          : (c._sleepRemaining == null ? null : 'Còn lại để phát'),
       real: true,
       bare: bare,
     ),
@@ -315,7 +315,7 @@ extension _AudioListeningLayout on _AudioPageState {
                     final failed = _expandedTextFailed.contains(itemId);
                     return Center(
                       child: Text(
-                        failed ? '正文加载失败' : '正在加载正文…',
+                        failed ? '正文加载失败' : 'Đang tải nội dung…',
                         key: Key(
                           failed
                               ? 'audio_real_expanded_error'
@@ -423,8 +423,8 @@ extension _AudioListeningLayout on _AudioPageState {
       icon: real ? LucideIcons.gauge : LucideIcons.timer,
       label: '${_AudioPageState._rateLabel(c._rate)}x',
       semanticLabel: AudioPreferences.instance.rateLocked
-          ? '播放速度 ${_AudioPageState._rateLabel(c._rate)} 倍，已锁定'
-          : '播放速度 ${_AudioPageState._rateLabel(c._rate)} 倍',
+          ? 'Tốc độ phát ${_AudioPageState._rateLabel(c._rate)}×, đã khóa'
+          : 'Tốc độ phát ${_AudioPageState._rateLabel(c._rate)}×',
       // 锁定后点击不再弹面板，只提示；长按才是锁定/解锁开关（官方 `a4g`）。
       onTap: c._ready
           ? (AudioPreferences.instance.rateLocked
@@ -437,26 +437,26 @@ extension _AudioListeningLayout on _AudioPageState {
     AudioIconAction(
       key: 'audio_shelf',
       icon: real ? LucideIcons.book_plus : LucideIcons.book_open_check,
-      label: c._inShelf ? '已在书架' : '加入书架',
+      label: c._inShelf ? '已在书架' : 'Thêm vào giá sách',
       active: c._inShelf,
       onTap: _toggleShelf,
     ),
     AudioIconAction(
       key: 'audio_download',
       icon: real ? LucideIcons.download : LucideIcons.list_end,
-      label: '下载',
+      label: 'Tải xuống',
       onTap: _showDownload,
     ),
     AudioIconAction(
       key: 'audio_chapter_comment',
       icon: LucideIcons.message_circle,
-      label: '章评',
+      label: 'Bình luận chương',
       onTap: _showBookReviews,
     ),
     AudioIconAction(
       key: 'audio_more',
       icon: real ? LucideIcons.circle_ellipsis : LucideIcons.ellipsis,
-      label: '更多',
+      label: 'Thêm',
       onTap: _showMore,
     ),
   ];
@@ -469,13 +469,13 @@ extension _AudioListeningLayout on _AudioPageState {
     }
     final localVoice = c._restoredLocalVoice;
     if (localVoice != null && localVoice.id == id) return localVoice.label;
-    return '默认音色';
+    return 'Giọng mặc định';
   }
 
   void _showRateLockedHint() {
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('倍速已锁定，长按可解锁'),
+        content: Text('Đã khóa tốc độ, nhấn giữ để mở khóa'),
         duration: Duration(seconds: 2),
       ),
     );
@@ -490,7 +490,7 @@ extension _AudioListeningLayout on _AudioPageState {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('已经恢复 1x 倍速'),
+          content: Text('Đã khôi phục tốc độ 1x'),
           duration: Duration(seconds: 2),
         ),
       );
@@ -500,7 +500,7 @@ extension _AudioListeningLayout on _AudioPageState {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('已经锁定 ${_AudioPageState._rateLabel(c._rate)}x 倍速'),
+        content: Text('Đã khóa tốc độ ${_AudioPageState._rateLabel(c._rate)}x'),
         duration: const Duration(seconds: 2),
       ),
     );

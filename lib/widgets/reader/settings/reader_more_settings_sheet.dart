@@ -169,7 +169,7 @@ class _ReaderMoreSettingsSheetState
   Widget build(BuildContext context) {
     final children = <Widget>[
       if (widget.category == ReaderBehaviorCategory.all) ...[
-        if (!_compactForm) const ReaderSettingsSectionHeader(title: '排版'),
+        if (!_compactForm) const ReaderSettingsSectionHeader(title: 'Trình bày'),
         ReaderTypographySettings(
           value: value,
           onChanged: commitPreferences,
@@ -178,11 +178,11 @@ class _ReaderMoreSettingsSheetState
         const ReaderSettingsDivider(),
       ],
       if (_shows(ReaderBehaviorCategory.operations)) ...[
-        const ReaderSettingsSectionHeader(title: '操作'),
-        ReaderSettingsNavRow(label: '点击区域', onTap: _editTapZones),
+        const ReaderSettingsSectionHeader(title: 'Thao tác'),
+        ReaderSettingsNavRow(label: 'Vùng chạm', onTap: _editTapZones),
         if (!isLinuxDesktop)
           ReaderSettingsSwitchRow(
-            label: '音量键翻页',
+            label: 'Phím âm lượng lật trang',
             value: value.volumeKeyTurn,
             onChanged: (on) => _apply((p) => p.copyWith(volumeKeyTurn: on)),
           ),
@@ -190,47 +190,47 @@ class _ReaderMoreSettingsSheetState
       if (_shows(ReaderBehaviorCategory.turn) ||
           widget.category == ReaderBehaviorCategory.operations) ...[
         ReaderSettingsSwitchRow(
-          label: '连续阅读',
+          label: 'Đọc liên tục',
           value: value.continuousReading,
           onChanged: (on) => _apply((p) => p.copyWith(continuousReading: on)),
         ),
         ReaderSettingsSwitchRow(
-          label: '无动画翻页',
+          label: 'Lật trang không hiệu ứng',
           value: _noAnimation,
           onChanged: _setNoAnimation,
         ),
       ],
       if (_shows(ReaderBehaviorCategory.page)) ...[
         if (_compactForm) const ReaderSettingsDivider(),
-        const ReaderSettingsSectionHeader(title: '显示'),
+        const ReaderSettingsSectionHeader(title: 'Hiển thị'),
         _columnModeRow(),
         _infoModeRow(),
         ReaderSettingsSwitchRow(
-          label: '系统状态栏',
+          label: 'Thanh trạng thái hệ thống',
           value: value.showSystemStatusBar,
           onChanged: (on) => _apply((p) => p.copyWith(showSystemStatusBar: on)),
         ),
         ReaderSettingsSwitchRow(
-          label: '底部导航栏',
+          label: 'Thanh điều hướng dưới',
           value: value.showSystemNavigationBar,
           onChanged: (on) =>
               _apply((p) => p.copyWith(showSystemNavigationBar: on)),
         ),
         ReaderSettingsSwitchRow(
-          label: '段评气泡',
+          label: 'Bong bóng bình luận đoạn',
           value: value.showParagraphBubbles,
           onChanged: (on) =>
               _apply((p) => p.copyWith(showParagraphBubbles: on)),
         ),
         ReaderSettingsSwitchRow(
           key: const ValueKey('reader-dialogue-highlight'),
-          label: '正文对话高亮',
+          label: 'Tô sáng hội thoại trong nội dung',
           value: value.dialogueHighlight,
           onChanged: (on) => _apply((p) => p.copyWith(dialogueHighlight: on)),
         ),
         if (value.dialogueHighlight) _dialogueStyleRow(),
         ReaderSettingsSwitchRow(
-          label: '屏幕常亮',
+          label: 'Giữ sáng màn hình',
           value: value.keepScreenOn,
           onChanged: (on) => _apply((p) => p.copyWith(keepScreenOn: on)),
         ),
@@ -249,7 +249,7 @@ class _ReaderMoreSettingsSheetState
         ],
         const ReaderSettingsDivider(),
         ReaderSettingsNavRow(
-          label: '正文替换',
+          label: 'Thay thế nội dung',
           icon: LucideIcons.replace,
           onTap: () => _action(ReaderMoreSettingsResult.textReplacement),
         ),
@@ -265,8 +265,8 @@ class _ReaderMoreSettingsSheetState
       compact: _compactForm,
       child: ReaderSettingsSheetFrame(
         preset: _displayPreset,
-        title: '更多设置',
-        closeTooltip: '关闭更多设置',
+        title: 'Cài đặt khác',
+        closeTooltip: 'Đóng thêm thiết lập',
         scrollKey: const ValueKey('reader-more-settings-scroll'),
         maxHeightFactor: 0.75,
         onClose: flushPreferences,
@@ -276,7 +276,7 @@ class _ReaderMoreSettingsSheetState
   }
 
   Widget _dialogueStyleRow() => ReaderSettingsRow(
-    label: '对话样式',
+    label: 'Kiểu hội thoại',
     child: ReaderSettingsChipRow(
       children: [
         for (final style in ReaderDialogueHighlightStyle.values)
@@ -297,15 +297,15 @@ class _ReaderMoreSettingsSheetState
   );
 
   List<Widget> _videoSettings() => [
-    const ReaderSettingsSectionHeader(title: '改编剧'),
+    const ReaderSettingsSectionHeader(title: 'Phim chuyển thể'),
     ReaderSettingsSwitchRow(
-      label: '阅读器展示「看」悬浮球',
+      label: 'Hiện nút nổi "Xem" trong trình đọc',
       value: value.showVideoButton,
       onChanged: (on) =>
           _apply((current) => current.copyWith(showVideoButton: on)),
     ),
     ReaderSettingsSwitchRow(
-      label: '按阅读章节播放改编剧',
+      label: 'Phát phim chuyển thể theo chương đang đọc',
       value: value.videoChapterSync,
       onChanged: (on) =>
           _apply((current) => current.copyWith(videoChapterSync: on)),
@@ -315,21 +315,21 @@ class _ReaderMoreSettingsSheetState
   Widget _listeningSection() => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      const ReaderSettingsSectionHeader(title: '听书'),
+      const ReaderSettingsSectionHeader(title: 'Nghe sách'),
       if (widget.showListeningSource)
         ReaderSettingsNavRow(
-          label: '听书方式',
+          label: 'Cách nghe sách',
           icon: LucideIcons.headphones,
           onTap: () => _action(ReaderMoreSettingsResult.listeningSource),
         ),
       ReaderSettingsSwitchRow(
-        label: '跟随翻页',
+        label: 'Theo lật trang',
         value: value.listeningFollow,
         onChanged: (on) =>
             _apply((current) => current.copyWith(listeningFollow: on)),
       ),
       ReaderSettingsSwitchRow(
-        label: '朗读句高亮',
+        label: 'Tô sáng câu đang đọc',
         value: value.narrationHighlight,
         onChanged: (on) =>
             _apply((current) => current.copyWith(narrationHighlight: on)),
@@ -338,8 +338,8 @@ class _ReaderMoreSettingsSheetState
       // 高亮色板：第一枚「自动」跟随当前背景派生（背景同色系深一档），
       // 后面是可选的固定色。关掉高亮时不必展示。
       if (value.narrationHighlight) ...[
-        ReaderSettingsRow(label: '高亮样式', child: _highlightStylePicker()),
-        ReaderSettingsRow(label: '高亮颜色', child: _highlightColorPicker()),
+        ReaderSettingsRow(label: 'Kiểu tô sáng', child: _highlightStylePicker()),
+        ReaderSettingsRow(label: 'Màu tô sáng', child: _highlightColorPicker()),
       ],
     ],
   );
@@ -352,9 +352,9 @@ class _ReaderMoreSettingsSheetState
       return ReaderSettingsChipRow(
         children: [
           for (final (style, label) in const <(int?, String)>[
-            (null, '自动'),
-            (ReaderPreferences.narrationHighlightStyleWash, '背景'),
-            (ReaderPreferences.narrationHighlightStyleUnderline, '下划线'),
+            (null, 'Tự động'),
+            (ReaderPreferences.narrationHighlightStyleWash, 'Nền'),
+            (ReaderPreferences.narrationHighlightStyleUnderline, 'Gạch chân'),
           ])
             ReaderSettingsChip(
               key: ValueKey('reader-narration-style-${style ?? 'auto'}'),
@@ -411,9 +411,9 @@ class _ReaderMoreSettingsSheetState
 
     return Wrap(
       children: [
-        chip(null, '自动'),
-        chip(ReaderPreferences.narrationHighlightStyleWash, '背景'),
-        chip(ReaderPreferences.narrationHighlightStyleUnderline, '下划线'),
+        chip(null, 'Tự động'),
+        chip(ReaderPreferences.narrationHighlightStyleWash, 'Nền'),
+        chip(ReaderPreferences.narrationHighlightStyleUnderline, 'Gạch chân'),
       ],
     );
   }
@@ -473,8 +473,8 @@ class _ReaderMoreSettingsSheetState
                 button: true,
                 selected: active,
                 label: argb == null
-                    ? '自动高亮颜色'
-                    : '高亮颜色 ${ReaderPreferences.narrationHighlightPresets.indexOf(argb) + 1}',
+                    ? 'Màu tô sáng tự động'
+                    : 'Màu tô sáng ${ReaderPreferences.narrationHighlightPresets.indexOf(argb) + 1}',
                 child: target,
               )
             : target,
@@ -491,7 +491,7 @@ class _ReaderMoreSettingsSheetState
   }
 
   Widget _columnModeRow() => ReaderSettingsRow(
-    label: '页面分栏',
+    label: 'Chia cột trang',
     child: ReaderSettingsChipRow(
       children: [
         for (final mode in ReaderColumnMode.values)
@@ -517,7 +517,7 @@ class _ReaderMoreSettingsSheetState
   );
 
   Widget _infoModeRow() => ReaderSettingsRow(
-    label: '阅读信息',
+    label: 'Thông tin đọc',
     child: ReaderSettingsChipRow(
       children: [
         for (final mode in ReaderInfoMode.values)
@@ -537,14 +537,14 @@ class _ReaderMoreSettingsSheetState
   );
 
   Widget _einkRefreshRow() => ReaderSettingsRow(
-    label: '整屏刷新',
+    label: 'Làm mới cả màn hình',
     child: ReaderSettingsStepper(
       key: const ValueKey('einkRefreshInterval'),
       value: value.einkRefreshInterval == 0
-          ? '关闭'
-          : '${value.einkRefreshInterval} 页',
-      decreaseTooltip: '减小刷新间隔',
-      increaseTooltip: '增大刷新间隔',
+          ? 'Đóng'
+          : '${value.einkRefreshInterval} trang',
+      decreaseTooltip: 'Giảm khoảng làm mới',
+      increaseTooltip: 'Tăng khoảng làm mới',
       onDecrease: value.einkRefreshInterval > 0
           ? () => _apply(
               (current) => current.copyWith(

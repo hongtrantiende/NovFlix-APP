@@ -15,7 +15,7 @@ Future<void> showReaderMenuSettingsSheet({
 }) => showReaderMenuSheet(
   context: context,
   preset: preset,
-  title: '底部工具栏',
+  title: 'Thanh công cụ dưới',
   builder: (context) =>
       ReaderBottomToolbarEditor(settings: settings, onChanged: onChanged),
 );
@@ -38,7 +38,7 @@ Future<void> showReaderMenuSheet({
     child: ReaderSettingsSheetFrame(
       preset: preset,
       title: title,
-      closeTooltip: '关闭$title',
+      closeTooltip: 'Đóng $title',
       scrollKey: ValueKey('reader-menu-$title'),
       groupChildren: false,
       children: [builder(context)],
@@ -73,7 +73,7 @@ class _ReaderBottomToolbarEditorState extends State<ReaderBottomToolbarEditor> {
       final removed = await showDialog<ReaderBottomTool>(
         context: context,
         builder: (context) => SimpleDialog(
-          title: Text('用“${tool.label}”替换一个工具'),
+          title: Text('Thay một công cụ bằng "${tool.label}"'),
           children: [
             for (final item in _settings.bottomTools)
               if (item != ReaderBottomTool.more)
@@ -111,7 +111,7 @@ class _ReaderBottomToolbarEditorState extends State<ReaderBottomToolbarEditor> {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
           child: Text(
-            '上方固定四个快捷工具，下方每排四个、最多八个。“设置”始终保留；人物与滚动共用一个位置。隐藏工具可从“设置”打开。',
+            'Bốn công cụ nhanh cố định phía trên, phía dưới mỗi hàng bốn cái và tối đa tám cái. "Cài đặt" luôn được giữ; nhân vật và cuộn dùng chung một vị trí. Công cụ ẩn vẫn mở được từ "Cài đặt".',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
@@ -135,12 +135,12 @@ class _ReaderBottomToolbarEditorState extends State<ReaderBottomToolbarEditor> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  tooltip: '上移',
+                  tooltip: 'Di chuyển lên',
                   onPressed: index == 0 ? null : () => _move(index, -1),
                   icon: const Icon(Icons.arrow_upward),
                 ),
                 IconButton(
-                  tooltip: '下移',
+                  tooltip: 'Di chuyển xuống',
                   onPressed: index == order.length - 1
                       ? null
                       : () => _move(index, 1),
@@ -224,10 +224,10 @@ class ReaderMenuNumber extends StatelessWidget {
 }
 
 const readerFloatingColorOptions = <String, String>{
-  'vibrant': '鲜明',
-  'expressive': '表现',
-  'rainbow': '彩虹',
-  'fruitSalad': '缤纷',
+  'vibrant': 'Rực rỡ',
+  'expressive': 'Thể hiện',
+  'rainbow': 'Cầu vồng',
+  'fruitSalad': 'Sặc sỡ',
 };
 
 Future<void> showReaderFloatingSettingsSheet({
@@ -240,7 +240,7 @@ Future<void> showReaderFloatingSettingsSheet({
 }) => showReaderMenuSheet(
   context: context,
   preset: preset,
-  title: '悬浮设置',
+  title: 'Thiết lập dạng nổi',
   builder: (context) => _ReaderFloatingEditor(
     settings: settings,
     onChanged: onChanged,
@@ -300,7 +300,7 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
     final input = await showAiTextInputDialog(
       context,
       title: title,
-      hint: 'ARGB 十六进制，00000000 跟随应用，例如 FF6750A4',
+      hint: 'Thập lục phân ARGB, 00000000 là theo ứng dụng, ví dụ FF6750A4',
       initial: _style
           .integer(key)
           .toRadixString(16)
@@ -316,7 +316,7 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
     if (selected == null) {
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(const SnackBar(content: Text('请输入 8 位 ARGB 十六进制颜色')));
+      ).showSnackBar(const SnackBar(content: Text('Hãy nhập mã màu thập lục phân ARGB 8 chữ số')));
       return;
     }
     _appearance(key, selected);
@@ -331,11 +331,11 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
         : 'readFloatingColorStyle';
     return ReaderPanelSections(
       children: [
-        const ReaderSettingsSectionHeader(title: '颜色与外观'),
-        _flag('所有阅读预设跟随应用配色', 'readFloatingFollowAppGlobally.v1'),
-        _flag('液态玻璃', 'readFloatingLiquidGlass.v1'),
+        const ReaderSettingsSectionHeader(title: 'Màu sắc và diện mạo'),
+        _flag('Mọi cấu hình đọc theo bảng màu của ứng dụng', 'readFloatingFollowAppGlobally.v1'),
+        _flag('Kính lỏng', 'readFloatingLiquidGlass.v1'),
         ReaderMenuChoice(
-          title: '色彩风格',
+          title: 'Kiểu màu',
           value: followApp
               ? _settings.text(styleKey)
               : _style.text(styleKey, 'vibrant'),
@@ -345,17 +345,17 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
               : _appearance(styleKey, value),
         ),
         for (final entry in {
-          'readFloatingSeed': '日间悬浮颜色',
-          'readFloatingSeedNight': '夜间悬浮颜色',
+          'readFloatingSeed': 'Màu nổi ban ngày',
+          'readFloatingSeedNight': 'Màu nổi ban đêm',
         }.entries)
           ListTile(
             contentPadding: ReaderPanelStyle.rowPadding,
             title: Text(entry.value),
             subtitle: Text(
               followApp
-                  ? '由应用统一管理'
+                  ? 'Do ứng dụng quản lý chung'
                   : _style.integer(entry.key) == 0
-                  ? '跟随应用'
+                  ? 'Theo ứng dụng'
                   : '#${_style.integer(entry.key).toRadixString(16).padLeft(8, '0').toUpperCase()}',
             ),
             trailing: CircleAvatar(
@@ -367,7 +367,7 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
             onTap: followApp ? null : () => _pickSeed(entry.key, entry.value),
           ),
         ReaderMenuNumber(
-          title: '浮窗透明度',
+          title: 'Độ trong suốt của cửa sổ nổi',
           value: _style.number('readFloatingTransparency'),
           min: 0,
           max: 100,
@@ -376,7 +376,7 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
               _appearance('readFloatingTransparency', value.round()),
         ),
         ReaderMenuNumber(
-          title: '主色浓度',
+          title: 'Độ đậm màu chính',
           value: _style.number('readFloatingPrimaryStrength', 50),
           min: 0,
           max: 100,
@@ -385,10 +385,10 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
               _appearance('readFloatingPrimaryStrength', value.round()),
         ),
         const ReaderSettingsDivider(),
-        const ReaderSettingsSectionHeader(title: '工具与进度'),
+        const ReaderSettingsSectionHeader(title: 'Công cụ và tiến độ'),
         SwitchListTile(
           contentPadding: ReaderPanelStyle.rowPadding,
-          title: const Text('显示侧边工具栏'),
+          title: const Text('Hiện thanh công cụ bên'),
           value: _settings.floatingRailVisible,
           onChanged: (value) => _commit(
             _settings.update({
@@ -397,21 +397,21 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
             }),
           ),
         ),
-        _flag('显示章节进度', 'readMenuShowChapterProgress'),
+        _flag('Hiện tiến độ chương', 'readMenuShowChapterProgress'),
         ReaderMenuChoice(
-          title: '目录样式',
+          title: 'Kiểu danh mục',
           value: _settings.text('readCatalogStyle'),
           options: const {
-            'card': '卡片',
-            'compactSide': '紧凑侧栏',
-            'denseList': '密集列表',
+            'card': 'Thẻ',
+            'compactSide': 'Thanh bên gọn',
+            'denseList': 'Danh sách dày',
           },
           onChanged: (value) => _config('readCatalogStyle', value),
         ),
         ReaderMenuChoice(
-          title: '进度条行为',
+          title: 'Hành vi thanh tiến độ',
           value: _settings.text('progressBarBehavior'),
-          options: const {'page': '当前章节页码', 'chapter': '整书章节'},
+          options: const {'page': 'Số trang chương hiện tại', 'chapter': 'Toàn bộ chương của sách'},
           onChanged: (value) => _config('progressBarBehavior', value),
         ),
         for (var index = 0; index < order.length; index++)
@@ -422,12 +422,12 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  tooltip: '上移',
+                  tooltip: 'Di chuyển lên',
                   onPressed: index == 0 ? null : () => _moveFloating(index, -1),
                   icon: const Icon(Icons.arrow_upward),
                 ),
                 IconButton(
-                  tooltip: '下移',
+                  tooltip: 'Di chuyển xuống',
                   onPressed: index == order.length - 1
                       ? null
                       : () => _moveFloating(index, 1),
@@ -443,9 +443,9 @@ class _ReaderFloatingEditorState extends State<_ReaderFloatingEditor> {
             ),
           ),
         const ReaderSettingsDivider(),
-        const ReaderSettingsSectionHeader(title: '选中文字工具栏'),
-        _flag('显示功能名称', 'textSelectionShowText'),
-        _flag('跟随悬浮配色', 'textSelectionFollowFloatingPalette'),
+        const ReaderSettingsSectionHeader(title: 'Thanh công cụ khi chọn chữ'),
+        _flag('Hiện tên tính năng', 'textSelectionShowText'),
+        _flag('Theo màu bảng nổi', 'textSelectionFollowFloatingPalette'),
         _SelectionActionsEditor(settings: _settings, onChanged: _commit),
       ],
     );
@@ -460,18 +460,18 @@ class _SelectionActionsEditor extends StatelessWidget {
   final ReaderMenuSettings settings;
   final ValueChanged<ReaderMenuSettings> onChanged;
   static const labels = <String, String>{
-    'replace': '替换',
-    'copy': '复制',
-    'highlight': '划线',
-    'read_aloud': '朗读',
-    'search': '搜索',
-    'ai_purify': 'AI 净化',
-    'scene_illustration': '场景插图',
-    'character_card': '人物卡',
-    'dictionary': '字典',
-    'browser': '浏览器',
-    'share': '分享',
-    'edit': '编辑',
+    'replace': 'Thay thế',
+    'copy': 'Sao chép',
+    'highlight': 'Gạch chân',
+    'read_aloud': 'Đọc to',
+    'search': 'Tìm kiếm',
+    'ai_purify': 'AI làm sạch',
+    'scene_illustration': 'Minh họa bối cảnh',
+    'character_card': 'Thẻ nhân vật',
+    'dictionary': 'Từ điển',
+    'browser': 'Trình duyệt',
+    'share': 'Chia sẻ',
+    'edit': 'Sửa',
   };
 
   @override
@@ -499,12 +499,12 @@ class _SelectionActionsEditor extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  tooltip: '上移',
+                  tooltip: 'Di chuyển lên',
                   onPressed: index == 0 ? null : () => move(index, -1),
                   icon: const Icon(Icons.arrow_upward),
                 ),
                 IconButton(
-                  tooltip: '下移',
+                  tooltip: 'Di chuyển xuống',
                   onPressed: index == order.length - 1
                       ? null
                       : () => move(index, 1),

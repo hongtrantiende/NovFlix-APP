@@ -98,7 +98,7 @@ class DetailShelfPill extends StatelessWidget {
       ignoring: !enabled,
       child: HomePressable(
         key: Key(keyName),
-        semanticLabel: inShelf ? '已在书架' : '加入书架',
+        semanticLabel: inShelf ? '已在书架' : 'Thêm vào giá sách',
         onTap: onTap,
         borderRadius: BorderRadius.circular(12),
         child: Container(
@@ -112,7 +112,7 @@ class DetailShelfPill extends StatelessWidget {
             ),
           ),
           child: Text(
-            inShelf ? '✓ 已在书架' : '＋ 书架',
+            inShelf ? '✓ 已在书架' : '+ Giá sách',
             style: TextStyle(
               color: color,
               fontSize: 12.5,
@@ -159,7 +159,7 @@ class DetailInlineError extends StatelessWidget {
               minimumSize: const Size(88, 40),
             ),
             icon: const Icon(LucideIcons.refresh_cw, size: 16),
-            label: const Text('重试'),
+            label: const Text('Thử lại'),
           ),
         ],
       ),

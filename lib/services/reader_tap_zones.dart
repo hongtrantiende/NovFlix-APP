@@ -5,33 +5,33 @@
 /// 3-5 中行、6-8 下行，每行内从左到右。
 enum ReaderTapZoneAction {
   /// 不做任何事。
-  none('无'),
+  none('Không'),
 
   /// 打开 / 关闭控制栏。
-  menu('菜单'),
+  menu('Menu'),
 
   /// 上一页。
-  prevPage('上一页'),
+  prevPage('Trang trước'),
 
   /// 下一页。
-  nextPage('下一页'),
+  nextPage('Trang sau'),
 
   /// 上一章。
-  prevChapter('上一章'),
+  prevChapter('Chương trước'),
 
   /// 下一章。
-  nextChapter('下一章'),
+  nextChapter('Chương sau'),
 
   /// 打开目录。
-  toc('目录'),
-  previousParagraph('朗读上一段'),
-  nextParagraph('朗读下一段'),
-  bookmark('添加书签'),
-  editContent('编辑内容'),
-  toggleReplacement('替换开关'),
-  search('搜索'),
-  syncProgress('同步进度'),
-  toggleNarration('朗读暂停/继续');
+  toc('Mục lục'),
+  previousParagraph('Đọc đoạn trước'),
+  nextParagraph('Đọc đoạn sau'),
+  bookmark('Thêm đánh dấu'),
+  editContent('Sửa nội dung'),
+  toggleReplacement('Công tắc thay thế'),
+  search('Tìm kiếm'),
+  syncProgress('Đồng bộ tiến độ'),
+  toggleNarration('Tạm dừng/tiếp tục đọc');
 
   const ReaderTapZoneAction(this.label);
 

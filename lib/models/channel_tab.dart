@@ -38,11 +38,11 @@ class ChannelTab {
 
   /// 官方中文名 -> `tab_type`。表里没有的名字返回 null（调用方决定怎么处理）。
   static int? typeOf(String name) => switch (name.trim()) {
-    '推荐' => kChannelVideoFeed,
-    '看剧' => kChannelVideoEpisode,
-    '漫剧' => kChannelDynamicComic,
-    '最近' => kChannelRecent,
-    '收藏' => kChannelFollow,
+    'Đề xuất' || '推荐' => kChannelVideoFeed,
+    'Xem phim' || '看剧' => kChannelVideoEpisode,
+    'Truyện động' || '漫剧' => kChannelDynamicComic,
+    'Gần đây' || '最近' => kChannelRecent,
+    'Yêu thích' || '收藏' => kChannelFollow,
     _ => null,
   };
 

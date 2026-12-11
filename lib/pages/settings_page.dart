@@ -110,8 +110,8 @@ class _SettingsPageState extends State<SettingsPage> {
     final categories = <SettingsCategory>[
       SettingsCategory(
         icon: SettingsCategoryIcons.appearance,
-        title: '外观设置',
-        subtitle: isMediaDesktop ? '主题模式、OLED 纯黑' : '主题模式、平板模式、播放页布局',
+        title: 'Cài đặt giao diện',
+        subtitle: isMediaDesktop ? '主题模式、OLED 纯黑' : 'Chế độ chủ đề, chế độ máy tính bảng, bố cục trang phát',
         // 用 builder 而不是固定 items：切到深色 / 切回浅色后，分类页重建
         // 时会重新判定，OLED 行不必退出重进就能出现或消失。
         // 播放页布局只在手机端有效（Windows/Linux 由桌面播放器承担）。
@@ -119,8 +119,8 @@ class _SettingsPageState extends State<SettingsPage> {
           _themeModeItem(),
           SettingsItem(
             icon: CupertinoIcons.paintbrush,
-            title: '主题风格',
-            subtitle: '内置主题、自定义配色与主题库',
+            title: 'Phong cách chủ đề',
+            subtitle: 'Chủ đề tích hợp, màu tùy chỉnh và kho chủ đề',
             trailingBuilder: (_) => ListenableBuilder(
               listenable: AppThemeStyleStore.instance,
               builder: (_, _) => Text(
@@ -146,13 +146,13 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
       SettingsCategory(
         icon: SettingsCategoryIcons.reading,
-        title: '阅读设置',
-        subtitle: '阅读入口、正文替换、AI 阅读优化',
+        title: 'Cài đặt đọc',
+        subtitle: 'Lối vào đọc, thay thế nội dung, tối ưu đọc bằng AI',
         items: [
           SettingsItem(
             icon: LucideIcons.book_open_check,
-            title: '小说阅读器',
-            subtitle: '阅读背景、翻页、字体与版面',
+            title: 'Trình đọc truyện',
+            subtitle: 'Nền đọc, lật trang, phông chữ và dàn trang',
             onTap: (context, _) => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const ReaderPreferencesPage()),
@@ -162,8 +162,8 @@ class _SettingsPageState extends State<SettingsPage> {
           _discoverDirectReaderItem(),
           SettingsItem(
             icon: CupertinoIcons.textformat,
-            title: '正文替换',
-            subtitle: '自定义普通文本或正则替换规则',
+            title: 'Thay thế nội dung',
+            subtitle: 'Tự đặt quy tắc thay thế văn bản thường hoặc chính quy',
             onTap: (context, _) => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const TextReplacementPage()),
@@ -171,8 +171,8 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           SettingsItem(
             icon: LucideIcons.sparkles,
-            title: 'AI 阅读优化',
-            subtitle: '校对、反馈保护、预校对与预算',
+            title: 'Tối ưu đọc bằng AI',
+            subtitle: 'Hiệu đính, bảo vệ phản hồi, hiệu đính trước và ngân sách',
             onTap: (context, _) => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const AiSettingsPage()),
@@ -182,8 +182,8 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
       SettingsCategory(
         icon: SettingsCategoryIcons.listening,
-        title: '听书设置',
-        subtitle: supportsSystemTts ? '默认音色、默认倍速、后台播放与系统朗读' : '默认音色、默认倍速与后台播放',
+        title: 'Cài đặt nghe sách',
+        subtitle: supportsSystemTts ? '默认音色、默认倍速、后台播放与系统朗读' : 'Giọng mặc định, tốc độ mặc định và phát nền',
         items: [
           _defaultVoiceItem(),
           _defaultRateItem(),
@@ -192,8 +192,8 @@ class _SettingsPageState extends State<SettingsPage> {
           if (supportsSystemTts)
             SettingsItem(
               icon: CupertinoIcons.mic,
-              title: '系统朗读',
-              subtitle: '选择 TTS 引擎与语速，支持本地书',
+              title: 'Đọc bằng hệ thống',
+              subtitle: 'Chọn engine TTS và tốc độ đọc, hỗ trợ sách cục bộ',
               onTap: (context, _) => Navigator.push(
                 context,
                 MaterialPageRoute(
@@ -206,8 +206,8 @@ class _SettingsPageState extends State<SettingsPage> {
       if (!isLinuxDesktop && DramaFeaturePreferences.visible)
         SettingsCategory(
           icon: SettingsCategoryIcons.drama,
-          title: '短剧设置',
-          subtitle: '播放',
+          title: 'Cài đặt phim ngắn',
+          subtitle: 'Phát',
           items: [
             _muteWhenColdStartItem(),
             if (!isMediaDesktop) _videoDecoderItem(),
@@ -215,8 +215,8 @@ class _SettingsPageState extends State<SettingsPage> {
         ),
       SettingsCategory(
         icon: CupertinoIcons.slider_horizontal_3,
-        title: '功能设置',
-        subtitle: '短剧功能、振动与桌面快捷键',
+        title: 'Cài đặt tính năng',
+        subtitle: 'Tính năng phim ngắn, rung và phím tắt màn hình chính',
         group: SettingsCategoryGroup.experience,
         items: [
           _dramaFeatureItem(),
@@ -224,8 +224,8 @@ class _SettingsPageState extends State<SettingsPage> {
           if (isMediaDesktop)
             SettingsItem(
               icon: SettingsCategoryIcons.bossKey,
-              title: '老板键',
-              subtitle: '全局快捷键隐藏窗口与播放行为',
+              title: 'Phím ẩn nhanh',
+              subtitle: 'Phím tắt toàn cục để ẩn cửa sổ và hành vi phát',
               trailingBuilder: (_) => ListenableBuilder(
                 listenable: Listenable.merge([
                   BossKeyPreferences.instance.enabled,
@@ -234,7 +234,7 @@ class _SettingsPageState extends State<SettingsPage> {
                 builder: (context, _) => Text(
                   BossKeyPreferences.instance.enabled.value
                       ? BossKeyPreferences.instance.shortcut.value.formatLabel()
-                      : '已关闭',
+                      : 'Đã tắt',
                 ),
               ),
               onTap: (context, _) => Navigator.push(
@@ -245,8 +245,8 @@ class _SettingsPageState extends State<SettingsPage> {
           if (isMediaDesktop)
             SettingsItem(
               icon: CupertinoIcons.playpause,
-              title: '全局播放快捷键',
-              subtitle: '在其他应用中切换听书或视频的播放与暂停',
+              title: 'Phím tắt phát toàn cục',
+              subtitle: 'Đổi phát/tạm dừng nghe sách hoặc video khi đang ở ứng dụng khác',
               trailingBuilder: (_) => ListenableBuilder(
                 listenable: Listenable.merge([
                   PlaybackHotkeyPreferences.instance.enabled,
@@ -256,7 +256,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   PlaybackHotkeyPreferences.instance.enabled.value
                       ? PlaybackHotkeyPreferences.instance.shortcut.value
                             .formatLabel()
-                      : '已关闭',
+                      : 'Đã tắt',
                 ),
               ),
               onTap: (context, _) => Navigator.push(
@@ -270,14 +270,14 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
       SettingsCategory(
         icon: SettingsCategoryIcons.data,
-        title: '数据管理',
-        subtitle: '备份与恢复、缓存与历史',
+        title: 'Quản lý dữ liệu',
+        subtitle: 'Sao lưu và khôi phục, bộ nhớ đệm và lịch sử',
         group: SettingsCategoryGroup.dataAndNetwork,
         itemsBuilder: (context) => [
           SettingsItem(
             icon: CupertinoIcons.folder,
-            title: '备份与导入',
-            subtitle: '本机备份、恢复与番茄书架导入',
+            title: 'Sao lưu & Nhập',
+            subtitle: 'Sao lưu, khôi phục trên máy và nhập giá sách Fanqie',
             onTap: (context, _) => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const LibraryBackupPage()),
@@ -285,8 +285,8 @@ class _SettingsPageState extends State<SettingsPage> {
           ),
           SettingsItem(
             icon: CupertinoIcons.book,
-            title: '小说离线缓存',
-            subtitle: '离线续读、查看占用和清理缓存',
+            title: 'Bộ nhớ ngoại tuyến truyện',
+            subtitle: 'Đọc tiếp ngoại tuyến, xem dung lượng và dọn bộ nhớ tạm',
             onTap: (context, _) => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const CachedBooksPage()),
@@ -295,8 +295,8 @@ class _SettingsPageState extends State<SettingsPage> {
           if (DramaFeaturePreferences.visible)
             SettingsItem(
               icon: CupertinoIcons.play_rectangle,
-              title: '短剧离线缓存',
-              subtitle: isLinuxDesktop ? '管理已下载文件和下载任务' : '短剧下载、离线播放和清理缓存',
+              title: 'Bộ nhớ ngoại tuyến phim',
+              subtitle: isLinuxDesktop ? '管理已下载文件和下载任务' : 'Tải phim ngắn, phát ngoại tuyến và dọn bộ nhớ tạm',
               onTap: (context, _) => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const CachedDramasPage()),
@@ -307,14 +307,14 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
       SettingsCategory(
         icon: Icons.sync,
-        title: '同步设置',
-        subtitle: '多端同步',
+        title: 'Cài đặt đồng bộ',
+        subtitle: 'Đồng bộ đa thiết bị',
         group: SettingsCategoryGroup.dataAndNetwork,
         items: [
           SettingsItem(
             icon: Icons.sync,
-            title: '多端同步',
-            subtitle: '仅同步番茄收藏、阅读播放记录和已看剧集',
+            title: 'Đồng bộ đa thiết bị',
+            subtitle: 'Chỉ đồng bộ yêu thích Fanqie, bản ghi đọc/phát và tập đã xem',
             onTap: (context, _) => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const MultiDeviceSyncPage()),
@@ -324,15 +324,15 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
       SettingsCategory(
         icon: SettingsCategoryIcons.service,
-        title: '网络设置',
-        subtitle: '代理与本地接口服务',
+        title: 'Cài đặt mạng',
+        subtitle: 'Proxy và dịch vụ API cục bộ',
         group: SettingsCategoryGroup.dataAndNetwork,
         items: [
           if (isWindowsDesktop || isLinuxDesktop)
             SettingsItem(
               icon: CupertinoIcons.arrow_right_arrow_left,
-              title: '代理设置',
-              subtitle: '核心网络代理、代理地址与连接配置',
+              title: 'Cài đặt proxy',
+              subtitle: 'Proxy mạng của nhân lõi, địa chỉ proxy và cấu hình kết nối',
               onTap: (context, _) => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const ProxySettingsPage()),
@@ -340,8 +340,8 @@ class _SettingsPageState extends State<SettingsPage> {
             ),
           SettingsItem(
             icon: SettingsCategoryIcons.service,
-            title: '接口服务',
-            subtitle: '本地接口地址与可用端点',
+            title: 'Dịch vụ API',
+            subtitle: 'Địa chỉ API cục bộ và endpoint khả dụng',
             onTap: (context, _) => Navigator.push(
               context,
               MaterialPageRoute(builder: (_) => const ApiServicePage()),
@@ -351,24 +351,24 @@ class _SettingsPageState extends State<SettingsPage> {
       ),
       SettingsCategory(
         icon: CupertinoIcons.square_stack_3d_up,
-        title: '核心库',
-        subtitle: isIOSPlatform ? '查看内置核心，iOS 不支持导入' : '查看、导入或恢复本机核心库',
+        title: 'Nhân lõi',
+        subtitle: isIOSPlatform ? '查看内置核心，iOS 不支持导入' : 'Xem, nhập hoặc khôi phục nhân lõi trên máy',
         group: SettingsCategoryGroup.system,
         pageBuilder: (_) => const CoreLibraryPage(),
         items: const [],
       ),
       SettingsCategory(
         icon: CupertinoIcons.cube_box,
-        title: '书源插件',
-        subtitle: '导入、启用或卸载本地 ZIP 书源插件',
+        title: 'Plugin nguồn truyện',
+        subtitle: 'Nhập, bật hoặc gỡ plugin nguồn truyện ZIP cục bộ',
         group: SettingsCategoryGroup.system,
         pageBuilder: (_) => const PluginManagerPage(),
         items: const [],
       ),
       SettingsCategory(
         icon: SettingsCategoryIcons.about,
-        title: '关于',
-        subtitle: '版本与应用信息',
+        title: 'Giới thiệu ứng dụng',
+        subtitle: 'Phiên bản & thông tin ứng dụng',
         group: SettingsCategoryGroup.system,
         pageBuilder: (_) => const AboutPage(),
         items: const [],
@@ -390,7 +390,7 @@ class _SettingsPageState extends State<SettingsPage> {
     } else {
       body = SettingsPresentation(
         child: SettingsScaffold(
-          title: '应用设置',
+          title: 'Cài đặt ứng dụng',
           showBack: Navigator.of(context).canPop(),
           body: SettingsHomeList(
             categories: categories,
@@ -439,12 +439,12 @@ class _SettingsPageState extends State<SettingsPage> {
   /// 四选一，墨水屏既然也是一种外观就并进这个入口，不再单列一个开关。
   SettingsItem _themeModeItem() => SettingsItem(
     icon: CupertinoIcons.moon_stars,
-    title: '主题模式',
+    title: 'Chế độ chủ đề',
     rowBuilder: (context) => ListenableBuilder(
       listenable: Listenable.merge([themeModeNotifier, einkModeNotifier]),
       builder: (context, _) => GlassSettingMenu<_AppearanceChoice>(
         icon: CupertinoIcons.moon_stars,
-        label: '主题模式',
+        label: 'Chế độ chủ đề',
         value: _appearance,
         options: {
           for (final choice in _AppearanceChoice.values) choice: choice.label,
@@ -489,15 +489,15 @@ class _SettingsPageState extends State<SettingsPage> {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('外观已更新，但未能保存')));
+        ).showSnackBar(const SnackBar(content: Text('Đã cập nhật giao diện nhưng không lưu được')));
       }
     }
   }
 
   SettingsItem _themeTransitionItem() => SettingsItem(
     icon: Icons.water_drop_outlined,
-    title: '主题切换动画',
-    subtitle: einkModeNotifier.value ? '墨水屏模式下自动禁用' : '深浅色切换时以液体上涨揭示新主题',
+    title: 'Hiệu ứng chuyển chủ đề',
+    subtitle: einkModeNotifier.value ? '墨水屏模式下自动禁用' : 'Khi chuyển sáng/tối, chủ đề mới hiện ra như chất lỏng dâng',
     rowBuilder: (context) => ListenableBuilder(
       listenable: Listenable.merge([
         themeTransitionEnabledNotifier,
@@ -507,8 +507,8 @@ class _SettingsPageState extends State<SettingsPage> {
         final eink = einkModeNotifier.value;
         return SettingsToggleRow(
           icon: Icons.water_drop_outlined,
-          title: '主题切换动画',
-          description: eink ? '墨水屏模式下自动禁用' : '深浅色切换时以液体上涨揭示新主题',
+          title: 'Hiệu ứng chuyển chủ đề',
+          description: eink ? '墨水屏模式下自动禁用' : 'Khi chuyển sáng/tối, chủ đề mới hiện ra như chất lỏng dâng',
           value: !eink && themeTransitionEnabledNotifier.value,
           onChanged: eink
               ? null
@@ -522,7 +522,7 @@ class _SettingsPageState extends State<SettingsPage> {
                   } catch (_) {
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(content: Text('动画设置已更新，但未能保存')),
+                        const SnackBar(content: Text('Đã cập nhật cài đặt hiệu ứng nhưng không lưu được')),
                       );
                     }
                   }
@@ -534,14 +534,14 @@ class _SettingsPageState extends State<SettingsPage> {
 
   SettingsItem _tabletModeItem() => SettingsItem(
     icon: Icons.tablet_mac_outlined,
-    title: '平板模式',
-    subtitle: '宽屏使用侧边导航和宽屏布局，窄窗口自动恢复紧凑布局',
+    title: 'Chế độ máy tính bảng',
+    subtitle: 'Màn hình rộng dùng điều hướng bên; cửa sổ hẹp tự về bố cục gọn',
     rowBuilder: (context) => ValueListenableBuilder<bool>(
       valueListenable: TabletPreferences.instance.enabled,
       builder: (context, enabled, _) => SettingsToggleRow(
         icon: Icons.tablet_mac_outlined,
-        title: '平板模式',
-        description: '宽屏使用侧边导航和宽屏布局，窄窗口自动恢复紧凑布局',
+        title: 'Chế độ máy tính bảng',
+        description: 'Màn hình rộng dùng điều hướng bên; cửa sổ hẹp tự về bố cục gọn',
         optimistic: false,
         value: enabled,
         onChanged: (value) async {
@@ -551,7 +551,7 @@ class _SettingsPageState extends State<SettingsPage> {
             if (context.mounted) {
               ScaffoldMessenger.of(
                 context,
-              ).showSnackBar(const SnackBar(content: Text('平板模式保存失败，请重试')));
+              ).showSnackBar(const SnackBar(content: Text('Lưu chế độ máy tính bảng thất bại, thử lại')));
             }
           }
         },
@@ -561,14 +561,14 @@ class _SettingsPageState extends State<SettingsPage> {
 
   SettingsItem _dramaFeatureItem() => SettingsItem(
     icon: LucideIcons.clapperboard,
-    title: '短剧功能',
-    subtitle: '关闭后隐藏短剧和漫剧入口',
+    title: 'Tính năng phim ngắn',
+    subtitle: 'Tắt sẽ ẩn mục phim ngắn và truyện động',
     rowBuilder: (context) => ValueListenableBuilder<bool>(
       valueListenable: DramaFeaturePreferences.instance.enabled,
       builder: (context, enabled, _) => SettingsToggleRow(
         icon: LucideIcons.clapperboard,
-        title: '短剧功能',
-        description: '关闭后隐藏短剧和漫剧入口',
+        title: 'Tính năng phim ngắn',
+        description: 'Tắt sẽ ẩn mục phim ngắn và truyện động',
         optimistic: false,
         value: enabled,
         onChanged: (value) async {
@@ -578,7 +578,7 @@ class _SettingsPageState extends State<SettingsPage> {
             if (context.mounted) {
               ScaffoldMessenger.of(
                 context,
-              ).showSnackBar(const SnackBar(content: Text('短剧设置保存失败，请重试')));
+              ).showSnackBar(const SnackBar(content: Text('Lưu cài đặt phim ngắn thất bại, thử lại')));
             }
           }
         },
@@ -588,12 +588,12 @@ class _SettingsPageState extends State<SettingsPage> {
 
   SettingsItem _defaultVoiceItem() => SettingsItem(
     icon: CupertinoIcons.headphones,
-    title: '默认音色',
+    title: 'Giọng mặc định',
     rowBuilder: (context) => ValueListenableBuilder<DefaultListeningVoice>(
       valueListenable: AudioPreferences.instance.defaultVoice,
       builder: (context, value, _) => GlassSettingMenu<DefaultListeningVoice>(
         icon: CupertinoIcons.headphones,
-        label: '默认音色',
+        label: 'Giọng mặc định',
         value: value,
         options: {
           for (final voice in DefaultListeningVoice.values) voice: voice.label,
@@ -606,7 +606,7 @@ class _SettingsPageState extends State<SettingsPage> {
             if (context.mounted) {
               ScaffoldMessenger.of(
                 context,
-              ).showSnackBar(const SnackBar(content: Text('默认音色保存失败，请重试')));
+              ).showSnackBar(const SnackBar(content: Text('Lưu giọng mặc định thất bại, thử lại')));
             }
           }
         },
@@ -616,12 +616,12 @@ class _SettingsPageState extends State<SettingsPage> {
 
   SettingsItem _defaultRateItem() => SettingsItem(
     icon: CupertinoIcons.speedometer,
-    title: '默认倍速',
+    title: 'Tốc độ mặc định',
     rowBuilder: (context) => ValueListenableBuilder<double>(
       valueListenable: AudioPreferences.instance.defaultRate,
       builder: (context, value, _) => GlassSettingMenu<double>(
         icon: CupertinoIcons.speedometer,
-        label: '默认倍速',
+        label: 'Tốc độ mặc định',
         value: value,
         options: {
           for (final rate in AudioPreferences.playbackRates) rate: '${rate}x',
@@ -634,7 +634,7 @@ class _SettingsPageState extends State<SettingsPage> {
             if (context.mounted) {
               ScaffoldMessenger.of(
                 context,
-              ).showSnackBar(const SnackBar(content: Text('默认倍速保存失败，请重试')));
+              ).showSnackBar(const SnackBar(content: Text('Lưu tốc độ mặc định thất bại, thử lại')));
             }
           }
         },
@@ -644,22 +644,22 @@ class _SettingsPageState extends State<SettingsPage> {
 
   SettingsItem _hapticsItem() => SettingsItem(
     icon: CupertinoIcons.waveform,
-    title: '振动反馈',
-    subtitle: '控制按钮、书架与播放手势的振动，不影响系统键盘',
+    title: 'Phản hồi rung',
+    subtitle: 'Rung cho nút điều khiển, giá sách và thao tác phát; không ảnh hưởng bàn phím hệ thống',
     rowBuilder: (context) => ValueListenableBuilder<bool>(
       valueListenable: HapticPreferences.instance,
       builder: (context, value, _) => SettingsToggleRow(
         key: const ValueKey('settings-haptics'),
         icon: CupertinoIcons.waveform,
-        title: '振动反馈',
-        description: '控制按钮、书架与播放手势的振动，不影响系统键盘',
+        title: 'Phản hồi rung',
+        description: 'Rung cho nút điều khiển, giá sách và thao tác phát; không ảnh hưởng bàn phím hệ thống',
         value: value,
         onChanged: (enabled) async {
           final saved = await HapticPreferences.instance.setEnabled(enabled);
           if (!saved && context.mounted) {
             ScaffoldMessenger.of(
               context,
-            ).showSnackBar(const SnackBar(content: Text('未能完整应用或保存振动设置，请重试')));
+            ).showSnackBar(const SnackBar(content: Text('Không áp dụng hoặc lưu đầy đủ được cài đặt rung, thử lại')));
           }
         },
       ),
@@ -670,14 +670,14 @@ class _SettingsPageState extends State<SettingsPage> {
   /// 只在深色外观下显示（浅色 / 墨水屏没有可省的黑）。
   SettingsItem _oledModeItem() => SettingsItem(
     icon: CupertinoIcons.device_phone_portrait,
-    title: 'OLED 纯黑',
-    subtitle: '大面积纯黑省电，仅在深色外观下生效',
+    title: 'Đen tuyệt đối OLED',
+    subtitle: 'Đen tuyệt đối giúp tiết kiệm điện, chỉ áp dụng khi giao diện tối',
     rowBuilder: (context) => ValueListenableBuilder<bool>(
       valueListenable: oledModeNotifier,
       builder: (context, value, _) => SettingsToggleRow(
         icon: CupertinoIcons.device_phone_portrait,
-        title: 'OLED 纯黑',
-        description: '大面积纯黑省电，仅在深色外观下生效',
+        title: 'Đen tuyệt đối OLED',
+        description: 'Đen tuyệt đối giúp tiết kiệm điện, chỉ áp dụng khi giao diện tối',
         value: value,
         onChanged: (v) => _setOledMode(context, v),
       ),
@@ -695,7 +695,7 @@ class _SettingsPageState extends State<SettingsPage> {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('OLED 纯黑已更新，但未能保存')));
+        ).showSnackBar(const SnackBar(content: Text('Đã cập nhật đen tuyệt đối OLED nhưng không lưu được')));
       }
     }
   }
@@ -705,12 +705,12 @@ class _SettingsPageState extends State<SettingsPage> {
   /// 只影响短剧播放页，Windows 隐藏（桌面已有 304dp 停靠选集面板）。
   SettingsItem _playerLayoutItem() => SettingsItem(
     icon: CupertinoIcons.rectangle_split_3x1,
-    title: '播放页布局',
+    title: 'Bố cục trang phát',
     rowBuilder: (context) => ValueListenableBuilder<PlayerLayoutMode>(
       valueListenable: PlayerLayoutPreferences.mode,
       builder: (context, value, _) => GlassSettingMenu<PlayerLayoutMode>(
         icon: CupertinoIcons.rectangle_split_3x1,
-        label: '播放页布局',
+        label: 'Bố cục trang phát',
         value: value,
         // 行内保留短标签（「自动分屏」），弹层里仍是完整说明性标签。
         valueLabel: value.shortLabel,
@@ -738,7 +738,7 @@ class _SettingsPageState extends State<SettingsPage> {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('未能保存播放页布局，已恢复原设置')));
+        ).showSnackBar(const SnackBar(content: Text('Không lưu được bố cục trang phát, đã về cài đặt cũ')));
       }
     }
   }
@@ -751,14 +751,14 @@ class _SettingsPageState extends State<SettingsPage> {
   /// 接着读，首页/搜索里的书往往还要先看简介，一条全局开关会让两边互相干扰。
   SettingsItem _shelfDirectReaderItem() => SettingsItem(
     icon: CupertinoIcons.book,
-    title: '书架点书直接进入阅读',
-    subtitle: '在书架、阅读历史里点书时跳过详情页，接着上次进度读',
+    title: 'Chạm sách trên giá vào thẳng đọc',
+    subtitle: 'Khi chạm sách ở giá hoặc lịch sử đọc, bỏ qua trang chi tiết và đọc tiếp',
     rowBuilder: (context) => ValueListenableBuilder<bool>(
       valueListenable: BookOpenPreferences.instance.shelfDirectReader,
       builder: (context, value, _) => SettingsToggleRow(
         icon: CupertinoIcons.book,
-        title: '书架点书直接进入阅读',
-        description: '在书架、阅读历史里点书时跳过详情页，接着上次进度读',
+        title: 'Chạm sách trên giá vào thẳng đọc',
+        description: 'Khi chạm sách ở giá hoặc lịch sử đọc, bỏ qua trang chi tiết và đọc tiếp',
         value: value,
         onChanged: (v) => BookOpenPreferences.instance.setShelfDirectReader(v),
       ),
@@ -767,14 +767,14 @@ class _SettingsPageState extends State<SettingsPage> {
 
   SettingsItem _discoverDirectReaderItem() => SettingsItem(
     icon: CupertinoIcons.search,
-    title: '首页与搜索点书直接进入阅读',
-    subtitle: '在首页、搜索、榜单、作者页等入口点书时跳过详情页',
+    title: 'Chạm sách ở trang chủ/tìm kiếm vào thẳng đọc',
+    subtitle: 'Khi chạm sách ở trang chủ, tìm kiếm, bảng xếp hạng, trang tác giả, bỏ qua trang chi tiết',
     rowBuilder: (context) => ValueListenableBuilder<bool>(
       valueListenable: BookOpenPreferences.instance.discoverDirectReader,
       builder: (context, value, _) => SettingsToggleRow(
         icon: CupertinoIcons.search,
-        title: '首页与搜索点书直接进入阅读',
-        description: '在首页、搜索、榜单、作者页等入口点书时跳过详情页',
+        title: 'Chạm sách ở trang chủ/tìm kiếm vào thẳng đọc',
+        description: 'Khi chạm sách ở trang chủ, tìm kiếm, bảng xếp hạng, trang tác giả, bỏ qua trang chi tiết',
         value: value,
         onChanged: (v) =>
             BookOpenPreferences.instance.setDiscoverDirectReader(v),
@@ -786,14 +786,14 @@ class _SettingsPageState extends State<SettingsPage> {
 
   SettingsItem _backgroundAudioItem() => SettingsItem(
     icon: CupertinoIcons.headphones,
-    title: '后台听书与保活',
-    subtitle: '切到后台或锁屏时继续播放，并在通知栏常驻控制卡片',
+    title: 'Nghe nền & giữ tiến trình',
+    subtitle: 'Vẫn phát khi ra nền hoặc khóa màn hình, kèm bảng điều khiển trong thông báo',
     rowBuilder: (context) => ValueListenableBuilder<bool>(
       valueListenable: AudioPreferences.instance.backgroundPlayback,
       builder: (context, value, _) => SettingsToggleRow(
         icon: CupertinoIcons.headphones,
-        title: '后台听书与保活',
-        description: '切到后台或锁屏时继续播放，并在通知栏常驻控制卡片',
+        title: 'Nghe nền & giữ tiến trình',
+        description: 'Vẫn phát khi ra nền hoặc khóa màn hình, kèm bảng điều khiển trong thông báo',
         value: value,
         onChanged: (v) => AudioPreferences.instance.setBackgroundPlayback(v),
       ),
@@ -806,12 +806,12 @@ class _SettingsPageState extends State<SettingsPage> {
   /// 与「视频解码器」同理：audio sink 在 build 时定型，新建播放器才生效。
   SettingsItem _audioRateEngineItem() => SettingsItem(
     icon: CupertinoIcons.speedometer,
-    title: '听书变速引擎',
+    title: 'Engine đổi tốc độ nghe',
     rowBuilder: (context) => ValueListenableBuilder<AudioRateEngine>(
       valueListenable: AudioPreferences.instance.rateEngine,
       builder: (context, value, _) => GlassSettingMenu<AudioRateEngine>(
         icon: CupertinoIcons.speedometer,
-        label: '听书变速引擎',
+        label: 'Engine đổi tốc độ nghe',
         value: value,
         options: {
           for (final engine in AudioRateEngine.values) engine: engine.label,
@@ -828,14 +828,14 @@ class _SettingsPageState extends State<SettingsPage> {
   /// `open_mute_when_cold_start`，默认 false＝有声起播）。
   SettingsItem _muteWhenColdStartItem() => SettingsItem(
     icon: CupertinoIcons.volume_off,
-    title: '开启应用时默认静音',
-    subtitle: '进入短剧时静音播放，可在播放页取消',
+    title: 'Mặc định tắt tiếng khi mở ứng dụng',
+    subtitle: 'Tắt tiếng khi vào phim ngắn, có thể bật lại ở trang phát',
     rowBuilder: (context) => ValueListenableBuilder<bool>(
       valueListenable: DramaMutePreferences.instance.muteWhenColdStart,
       builder: (context, value, _) => SettingsToggleRow(
         icon: CupertinoIcons.volume_off,
-        title: '开启应用时默认静音',
-        description: '进入短剧时静音播放，可在播放页取消',
+        title: 'Mặc định tắt tiếng khi mở ứng dụng',
+        description: 'Tắt tiếng khi vào phim ngắn, có thể bật lại ở trang phát',
         value: value,
         onChanged: DramaMutePreferences.instance.set,
       ),
@@ -848,7 +848,7 @@ class _SettingsPageState extends State<SettingsPage> {
   /// 定型，所以行内说明写明需重新进入播放页。
   SettingsItem _videoDecoderItem() => SettingsItem(
     icon: CupertinoIcons.videocam,
-    title: '视频解码器',
+    title: 'Bộ giải mã video',
     rowBuilder: (context) => const _VideoDecoderMenu(),
   );
 
@@ -856,12 +856,12 @@ class _SettingsPageState extends State<SettingsPage> {
 
   SettingsItem _clearHistItem() => SettingsItem(
     icon: CupertinoIcons.trash,
-    title: '清空历史',
-    subtitle: '删除全部阅读/播放历史与累计时长',
+    title: 'Xóa lịch sử',
+    subtitle: 'Xóa toàn bộ lịch sử đọc/phát và tổng thời gian',
     onTap: (context, setState) => _confirmClear(
       context,
-      '清空历史',
-      '确定清空全部阅读/播放历史与累计时长吗？',
+      'Xóa lịch sử',
+      'Xóa toàn bộ lịch sử đọc/phát và tổng thời gian?',
       LibraryStore.instance.clearReadingData,
     ),
   );
@@ -876,7 +876,7 @@ class _SettingsPageState extends State<SettingsPage> {
       context: context,
       title: title,
       message: message,
-      confirmLabel: '清空',
+      confirmLabel: 'Xóa hết',
       destructive: true,
     );
     if (!ok || !context.mounted) return;
@@ -885,13 +885,13 @@ class _SettingsPageState extends State<SettingsPage> {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('已清空')));
+        ).showSnackBar(const SnackBar(content: Text('Đã xóa')));
       }
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('清空失败，请重试')));
+        ).showSnackBar(const SnackBar(content: Text('Xóa hết thất bại, thử lại')));
       }
     }
   }
@@ -935,7 +935,7 @@ class _VideoDecoderMenuState extends State<_VideoDecoderMenu> {
       if (context.mounted) {
         ScaffoldMessenger.of(
           context,
-        ).showSnackBar(const SnackBar(content: Text('解码器设置未能保存')));
+        ).showSnackBar(const SnackBar(content: Text('Không lưu được cài đặt bộ giải mã')));
       }
     }
   }
@@ -944,7 +944,7 @@ class _VideoDecoderMenuState extends State<_VideoDecoderMenu> {
   Widget build(BuildContext context) =>
       GlassSettingMenu<VideoDecoderPreference>(
         icon: CupertinoIcons.videocam,
-        label: '视频解码器',
+        label: 'Bộ giải mã video',
         value: _value,
         options: {
           for (final value in VideoDecoderPreference.values) value: value.label,
@@ -957,10 +957,10 @@ class _VideoDecoderMenuState extends State<_VideoDecoderMenu> {
 /// 主题模式的可选项：三种深浅色模式 + 墨水屏。墨水屏本不是 ThemeMode，
 /// 但用户眼里它就是第四种外观，所以放进同一个选择器（同 legado）。
 enum _AppearanceChoice {
-  system('跟随系统'),
-  light('浅色'),
-  dark('深色'),
-  eink('墨水屏');
+  system('Theo hệ thống'),
+  light('Sáng'),
+  dark('Tối'),
+  eink('Màn hình mực điện tử');
 
   const _AppearanceChoice(this.label);
 

@@ -64,10 +64,10 @@ extension _ReaderPageContent on _ReaderPageState {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Text('本章正文已被替换规则清空'),
+            const Text('Nội dung chương này đã bị quy tắc thay thế làm rỗng'),
             TextButton(
               onPressed: _showTextReplacement,
-              child: const Text('编辑规则'),
+              child: const Text('Sửa quy tắc'),
             ),
             TextButton(
               onPressed: () async {
@@ -77,10 +77,10 @@ extension _ReaderPageContent on _ReaderPageState {
                     rules: _replacementStore.snapshot.rules,
                   );
                 } catch (_) {
-                  if (mounted) _showMessage('替换规则保存失败');
+                  if (mounted) _showMessage('Lưu quy tắc thay thế thất bại');
                 }
               },
-              child: const Text('停用正文替换'),
+              child: const Text('Tắt thay nội dung'),
             ),
           ],
         ),
@@ -353,7 +353,7 @@ extension _ReaderPageContent on _ReaderPageState {
                     ),
                     icon: const Icon(LucideIcons.chevron_left, size: 18),
                     label: const Text(
-                      '上一章',
+                      'Chương trước',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 14, height: 1.4),
@@ -373,7 +373,7 @@ extension _ReaderPageContent on _ReaderPageState {
                     ),
                     icon: const Icon(LucideIcons.message_square, size: 18),
                     label: Text(
-                      '本章评论 ${_ideas.total}',
+                      'Bình luận chương này ${_ideas.total}',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 14, height: 1.4),
@@ -387,7 +387,7 @@ extension _ReaderPageContent on _ReaderPageState {
                     ),
                     icon: const Icon(LucideIcons.chevron_right, size: 18),
                     label: const Text(
-                      '下一章',
+                      'Chương sau',
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(fontSize: 14, height: 1.4),

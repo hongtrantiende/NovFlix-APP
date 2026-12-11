@@ -120,7 +120,7 @@ mixin _LibraryShelfViews on _LibraryShelfChrome {
         );
       }
       return ShelfFilteredEmptyState(
-        text: '没有符合筛选的书籍',
+        text: 'Không có sách khớp bộ lọc',
         onClearFilters: _clearFilters,
       );
     }
@@ -141,15 +141,15 @@ mixin _LibraryShelfViews on _LibraryShelfChrome {
         );
       }
       return ShelfFilteredEmptyState(
-        text: '没有符合筛选的收藏',
+        text: 'Không có mục yêu thích khớp bộ lọc',
         onClearFilters: _clearFilters,
       );
     }
     if (_browseHistory.isEmpty) {
-      return const ShelfEmptyHint(text: '未找到相关内容');
+      return const ShelfEmptyHint(text: 'Không tìm thấy nội dung liên quan');
     }
     return ShelfFilteredEmptyState(
-      text: '没有符合筛选的记录',
+      text: 'Không có lịch sử khớp bộ lọc',
       onClearFilters: _clearFilters,
     );
   }

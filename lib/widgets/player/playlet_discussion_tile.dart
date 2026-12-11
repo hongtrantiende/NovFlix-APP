@@ -83,7 +83,7 @@ class PlayletDiscussionTile extends StatelessWidget {
                         style: TextStyle(fontSize: 12, color: palette.muted),
                       ),
                     Semantics(
-                      label: '$diggCount 个赞',
+                      label: '$diggCount lượt thích',
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
@@ -112,7 +112,7 @@ class PlayletDiscussionTile extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(horizontal: 4),
                         ),
                         child: Text(
-                          '$replyCount 条回复',
+                          '$replyCount phản hồi',
                           style: const TextStyle(fontSize: 12),
                         ),
                       ),

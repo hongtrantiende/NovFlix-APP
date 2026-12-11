@@ -55,7 +55,7 @@ String archiveFileCode(
       : id.isEmpty
       ? '$prefix-UNFILED'
       : '$prefix-$id';
-  final marks = [if (cached) '缓存', if (fanqieImported) '番茄导入'];
+  final marks = [if (cached) 'Bộ nhớ tạm', if (fanqieImported) 'Nhập từ Fanqie'];
   return marks.isEmpty ? code : '$code · ${marks.join(' · ')}';
 }
 
@@ -130,9 +130,9 @@ class ShelfNovelRow extends StatelessWidget {
     final style = AppStyleTokens.of(context);
     final metaText = joinMetaSegments([
       shuqiMarker(item, isClassic: style.isClassic) ?? '',
-      if (cached) '缓存',
+      if (cached) 'Bộ nhớ tạm',
       if (meta != null && meta!.isNotEmpty) meta!,
-      if (fanqieImported) '番茄导入',
+      if (fanqieImported) 'Nhập từ Fanqie',
     ]);
     return Semantics(
       button: true,
@@ -306,9 +306,9 @@ class ShelfBookGridTile extends StatelessWidget {
     final style = AppStyleTokens.of(context);
     final metaText = joinMetaSegments([
       shuqiMarker(item, isClassic: style.isClassic) ?? '',
-      if (cached) '缓存',
+      if (cached) 'Bộ nhớ tạm',
       if (meta != null && meta!.isNotEmpty) meta!,
-      if (fanqieImported) '番茄导入',
+      if (fanqieImported) 'Nhập từ Fanqie',
     ]);
     return SizedBox(
       key: ValueKey('grid-metadata-${item.id}'),
@@ -450,7 +450,7 @@ class ShelfBookGridFailure extends StatelessWidget {
       height: height,
       child: Semantics(
         button: true,
-        label: '重新载入 $title',
+        label: 'Nạp lại $title',
         child: JellyTapSurface(
           onTap: onRetry,
           child: DecoratedBox(
@@ -465,7 +465,7 @@ class ShelfBookGridFailure extends StatelessWidget {
             ),
             child: const Center(
               child: AppText(
-                '重试',
+                'Thử lại',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 12, height: 1.4),

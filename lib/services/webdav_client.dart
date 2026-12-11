@@ -37,7 +37,7 @@ class WebDavConfig {
         uri.userInfo.isNotEmpty ||
         uri.hasQuery ||
         uri.hasFragment) {
-      throw const WebDavException('请输入 HTTPS WebDAV 目录地址，不要包含账号、查询参数或片段');
+      throw const WebDavException('Hãy nhập đường dẫn thư mục WebDAV HTTPS, không kèm tài khoản, tham số truy vấn hay fragment');
     }
     return uri.replace(
       path:
@@ -117,12 +117,12 @@ class WebDavClient {
       return await (() async {
         final response = await _client.send(request);
         if ((response.contentLength ?? 0) > _limit) {
-          throw const WebDavException('WebDAV 同步文件超过大小限制');
+          throw const WebDavException('Tệp đồng bộ WebDAV vượt giới hạn dung lượng');
         }
         final body = BytesBuilder(copy: false);
         await for (final chunk in response.stream) {
           if (body.length + chunk.length > _limit) {
-            throw const WebDavException('WebDAV 同步文件超过大小限制');
+            throw const WebDavException('Tệp đồng bộ WebDAV vượt giới hạn dung lượng');
           }
           body.add(chunk);
         }
@@ -133,13 +133,13 @@ class WebDavClient {
         );
       })().timeout(const Duration(seconds: 30));
     } on TimeoutException {
-      throw const WebDavException('WebDAV 请求超时，请检查网络后重试');
+      throw const WebDavException('Yêu cầu WebDAV hết thời gian, hãy kiểm tra mạng rồi thử lại');
     } on TlsException {
       throw const WebDavException(
-        'WebDAV HTTPS 证书验证失败；如使用内网自签证书，可在同步设置中开启“跳过 HTTPS 证书验证”',
+        'Xác thực chứng chỉ HTTPS WebDAV thất bại; nếu dùng chứng chỉ tự ký trong mạng nội bộ, hãy bật "Bỏ qua xác thực chứng chỉ HTTPS" trong cài đặt đồng bộ',
       );
     } on http.ClientException {
-      throw const WebDavException('无法连接 WebDAV，请检查地址和网络');
+      throw const WebDavException('Không kết nối được WebDAV, hãy kiểm tra địa chỉ và mạng');
     }
   }
 
@@ -160,7 +160,7 @@ class WebDavClient {
         etag.startsWith('W/') ||
         !etag.startsWith('"') ||
         !etag.endsWith('"')) {
-      throw const WebDavException('服务器未提供强 ETag，请选择 WebDAV 兼容模式');
+      throw const WebDavException('Server không cung cấp ETag mạnh, hãy chọn chế độ tương thích WebDAV');
     }
     return WebDavRemote(response.bodyBytes, etag);
   }
@@ -168,7 +168,7 @@ class WebDavClient {
   /// False means another device won this write; re-read and merge before retry.
   Future<bool> write(Uint8List bytes, String? etag) async {
     if (bytes.length > _limit) {
-      throw const WebDavException('WebDAV 同步文件超过大小限制');
+      throw const WebDavException('Tệp đồng bộ WebDAV vượt giới hạn dung lượng');
     }
     var response = await _request(
       'PUT',

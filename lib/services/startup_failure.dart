@@ -1,12 +1,12 @@
 import 'dart:async';
 
 enum StartupStage {
-  hive('Hive', '无法打开本地数据目录，请稍后重试。'),
-  history('历史记录', '无法读取历史记录，请重试；若仍失败，请提供应用日志。'),
-  readingStatistics('阅读统计', '无法读取阅读统计，请重试；若仍失败，请提供应用日志。'),
-  watchedEpisodes('已看集记录', '无法读取已看集记录，请重试；若仍失败，请提供应用日志。'),
-  shelf('书架', '无法读取书架，请重试；若仍失败，请提供应用日志。'),
-  sharedPreferences('SharedPreferences', '无法读取应用设置，请重试；若仍失败，请提供应用日志。');
+  hive('Hive', 'Không mở được thư mục dữ liệu cục bộ, thử lại sau.'),
+  history('Lịch sử', 'Không đọc được lịch sử, hãy thử lại; nếu vẫn lỗi, vui lòng cung cấp nhật ký ứng dụng.'),
+  readingStatistics('Thống kê đọc', 'Không đọc được thống kê đọc, thử lại; nếu vẫn lỗi hãy cung cấp nhật ký ứng dụng.'),
+  watchedEpisodes('Bản ghi tập đã xem', 'Không đọc được bản ghi tập đã xem, thử lại; nếu vẫn lỗi hãy cung cấp nhật ký ứng dụng.'),
+  shelf('Giá sách', 'Không đọc được giá sách, thử lại; nếu vẫn lỗi hãy cung cấp nhật ký ứng dụng.'),
+  sharedPreferences('SharedPreferences', 'Không đọc được cài đặt ứng dụng, thử lại; nếu vẫn lỗi hãy cung cấp nhật ký ứng dụng.');
 
   const StartupStage(this.label, this.hint);
 

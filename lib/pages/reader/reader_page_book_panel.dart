@@ -109,10 +109,10 @@ extension _ReaderBookPanel on _ReaderPageState {
         await _bookmarkStore.remove(record.key);
       }
       await _refreshPageBookmarks();
-      if (mounted && chapterId == _chapter.itemId) _showMessage('删除书签成功');
+      if (mounted && chapterId == _chapter.itemId) _showMessage('Đã xóa thẻ đánh dấu');
     } catch (_) {
       await _refreshPageBookmarks();
-      if (mounted) _showMessage('书签删除失败，请重试');
+      if (mounted) _showMessage('Xóa đánh dấu thất bại, thử lại');
     }
   }
 
@@ -162,7 +162,7 @@ extension _ReaderBookPanel on _ReaderPageState {
       if (!mounted || generation != _readerNavigationGeneration) return;
       final target = _chapters.indexWhere((c) => c.itemId == chapterId);
       if (target < 0) {
-        _showMessage('目录中已找不到这条记录的章节');
+        _showMessage('Danh mục không còn chương của bản ghi này');
         return;
       }
       if (target != _index) {
@@ -183,7 +183,7 @@ extension _ReaderBookPanel on _ReaderPageState {
       await task;
     } catch (_) {
       if (mounted && generation == _readerNavigationGeneration) {
-        _showMessage('记录暂时无法打开，请重试');
+        _showMessage('Tạm không mở được bản ghi, hãy thử lại');
       }
     } finally {
       if (identical(task, _bookmarkNavigationTask)) {

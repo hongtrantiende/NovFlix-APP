@@ -41,10 +41,10 @@ class ThemePackageDock extends StatelessWidget {
       ),
     };
     final items = [
-      ('home', icons.$1, '首页'),
-      if (showDrama) ('drama', icons.$2, '短剧'),
-      ('shelf', icons.$3, '书架'),
-      ('profile', icons.$4, '我的'),
+      ('home', icons.$1, 'Trang chủ'),
+      if (showDrama) ('drama', icons.$2, 'Phim ngắn'),
+      ('shelf', icons.$3, 'Giá sách'),
+      ('profile', icons.$4, 'Của tôi'),
     ];
     final selected = !showDrama && selectedIndex > 0
         ? selectedIndex - 1

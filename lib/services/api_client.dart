@@ -136,7 +136,7 @@ class ApiClient {
     Future<T> Function() body,
   ) {
     if (request.isCancelled) {
-      return Future<T>.error(BackendRequestAborted('请求已取消'));
+      return Future<T>.error(BackendRequestAborted('Yêu cầu đã bị hủy'));
     }
     return runZoned(body, zoneValues: {_requestZoneKey: request});
   }
@@ -251,7 +251,7 @@ class ApiClient {
         final remaining = effectiveTimeout - watch.elapsed;
         // FRB uses integer milliseconds; zero there means no deadline.
         if (remaining.inMilliseconds <= 0) {
-          throw BackendRequestAborted('请求超时', timedOut: true);
+          throw BackendRequestAborted('Hết thời gian yêu cầu', timedOut: true);
         }
         // 追加本地用途参数发生在 gate key 形成之后:同 URL 的
         // foreground/prefetch 仍共享一次在飞请求,用途代表实际发起者。
@@ -288,7 +288,7 @@ class ApiClient {
         // parameters. Keep the failure observable without logging that detail.
         AppLog.w(
           'api',
-          '$route 失败 ${watch.elapsedMilliseconds}ms (${error.runtimeType}) '
+          '$route thất bại ${watch.elapsedMilliseconds}ms (${error.runtimeType})'
               'queue=${queueTime?.inMilliseconds ?? 'waiting/shared'}'
               '$purposeSuffix',
         );
@@ -426,7 +426,7 @@ class ApiClient {
   Future<MediaItem?> lookupMediaById(String input) async {
     final id = input.trim();
     if (!isValidMediaId(id)) {
-      throw const ApiException('作品 ID 需为 1 至 20 位数字，且不能全为 0');
+      throw const ApiException('ID tác phẩm cần 1–20 chữ số và không được toàn số 0');
     }
     Exception? failure;
     StackTrace? failureStack;
@@ -461,7 +461,7 @@ class ApiClient {
   /// model) for callers and tests that only need the raw payload.
   Future<Map<String, dynamic>> detail(
     String bookId, {
-    String tab = '小说',
+    String tab = 'Tiểu thuyết',
   }) async {
     final r = await _get(
       _url('/api/v1/books/${Uri.encodeComponent(bookId)}/detail', const {}),
@@ -472,7 +472,7 @@ class ApiClient {
   /// Book directory — returns data.data.chapterListWithVolume.
   Future<Map<String, dynamic>> directory(
     String bookId, {
-    String tab = '小说',
+    String tab = 'Tiểu thuyết',
   }) async {
     final r = await _get(_directoryUrl(bookId, tab));
     return _decodeAsync(r);
@@ -482,7 +482,7 @@ class ApiClient {
   /// same background isolate.
   Future<List<List<Chapter>>> directoryChapters(
     String bookId, {
-    String tab = '小说',
+    String tab = 'Tiểu thuyết',
   }) async {
     final r = await _get(_directoryUrl(bookId, tab));
     final statusCode = r.statusCode;
@@ -506,8 +506,8 @@ class ApiClient {
   }) {
     final id = Uri.encodeComponent(itemId);
     return switch (tab) {
-      '漫画' => _url('/api/v1/manga/$id', {'book_id': ?bookId}),
-      '短剧' || '漫剧' => _url('/api/v1/videos/$id', {
+      'Truyện tranh' || '漫画' => _url('/api/v1/manga/$id', {'book_id': ?bookId}),
+      'Phim ngắn' || 'Truyện động' || '短剧' || '漫剧' => _url('/api/v1/videos/$id', {
         'mode': ?mode,
         if (transcode) 'transcode': '1',
       }),
@@ -517,7 +517,7 @@ class ApiClient {
 
   Future<Map<String, dynamic>> content(
     String itemId, {
-    String tab = '小说',
+    String tab = 'Tiểu thuyết',
     String? toneId,
     String? mode,
     PlaybackPurpose? purpose,
@@ -531,7 +531,7 @@ class ApiClient {
         mode: mode,
         transcode: transcode,
       ),
-      playbackPurpose: (tab == '短剧' || tab == '漫剧') ? purpose : null,
+      playbackPurpose: ((tab == '短剧' || tab == 'Phim ngắn') || (tab == '漫剧' || tab == 'Truyện động')) ? purpose : null,
     );
     return _decodeAsync(r);
   }
@@ -585,7 +585,8 @@ class ApiClient {
       } on FormatException catch (error) {
         // An upstream business error is final — do not fall through to the
         // legacy mget shape, which can never answer a playinfo payload.
-        if (!error.message.contains('未获取到音频地址')) {
+        if (!error.message.contains('未获取到音频地址') &&
+            !error.message.contains('Không lấy được địa chỉ âm thanh')) {
           throw ApiException(error.message);
         }
         return parseAudioSource(
@@ -602,7 +603,7 @@ class ApiClient {
   /// Optional metadata failures must not prevent playing the default voice.
   Future<List<AudioVoice>> audioVoices(String bookId) async {
     try {
-      final payload = await detail(bookId, tab: '小说');
+      final payload = await detail(bookId, tab: 'Tiểu thuyết');
       _detailHandoff = (bookId: bookId, payload: payload);
       return parseAudioVoices(payload);
     } on Exception {
@@ -878,7 +879,7 @@ class ApiClient {
         }
       }
       if (version.isEmpty) {
-        throw const ApiException('章节信息暂时无法加载');
+        throw const ApiException('Tạm không tải được thông tin chương');
       }
     }
     final response = await _get(
@@ -1167,7 +1168,7 @@ class ApiClient {
     final continuing = cursor != null && cursor.isNotEmpty;
     final route = _replyRoutes[routeKey];
     if (continuing && route == null) {
-      throw const ApiException('回复分页状态已失效，请重新打开段评');
+      throw const ApiException('Trạng thái phân trang phản hồi đã hỏng, hãy mở lại bình luận đoạn');
     }
     final attempts = [
       if (continuing)
@@ -1378,7 +1379,7 @@ class ApiClient {
         ),
       );
       if (strict && detail.isEmpty) {
-        throw const ApiException('剧集详情暂时无法加载');
+        throw const ApiException('Tạm không tải được chi tiết tập');
       }
       return detail;
     } on Exception {
@@ -1471,7 +1472,7 @@ class ApiClient {
   /// Returns comic pages in backend order with absolute HTTP(S) URLs.
   Future<List<ComicImage>> comicImages(String itemId, {String? bookId}) async {
     final response = await _get(
-      _contentUrl(itemId, tab: '漫画', bookId: bookId),
+      _contentUrl(itemId, tab: 'Truyện tranh', bookId: bookId),
       timeout: _comicTimeout,
     );
     final statusCode = response.statusCode;
@@ -1493,7 +1494,7 @@ class ApiClient {
   /// HTML cleanup in one background-isolate pass.
   Future<String> contentText(
     String itemId, {
-    String tab = '小说',
+    String tab = 'Tiểu thuyết',
     Duration? timeout,
   }) async {
     final r = await _get(_contentUrl(itemId, tab: tab), timeout: timeout);
@@ -1524,13 +1525,13 @@ class ApiClient {
         if (data is! Map ||
             data['content_decrypted'] != true ||
             data['content'] is! String) {
-          throw const ApiException('图文正文尚未解密');
+          throw const ApiException('Nội dung ảnh chữ chưa được giải mã');
         }
         final content = parseChapterContent(
           data['content'] as String,
           baseUrl: baseUrl,
         );
-        if (content.isEmpty) throw const ApiException('正文为空');
+        if (content.isEmpty) throw const ApiException('Nội dung trống');
         return content;
       });
     } on Exception {
@@ -1547,7 +1548,7 @@ class ApiClient {
             ? remaining
             : const Duration(seconds: 5),
       );
-      if (text.trim().isEmpty) throw const ApiException('正文为空');
+      if (text.trim().isEmpty) throw const ApiException('Nội dung trống');
       return ChapterContent.fromPlainText(text);
     }
   }
@@ -1755,7 +1756,7 @@ class ApiClient {
     } catch (error) {
       // 第二段是可选增强：失败就退回第一段。但静默吞掉异常会让「为什么没生效」
       // 变成谜案，所以写进应用日志（设置 → 服务 → 日志 可见），不再只靠断言。
-      AppLog.w('series-feed', '第二段拉取失败，已回退第一段: $error');
+      AppLog.w('series-feed', 'Lấy lần hai thất bại, đã quay về lần một: $error');
       return null;
     }
   }
@@ -1867,7 +1868,7 @@ Map<String, dynamic> _decodeEnvelope(int statusCode, List<int> bodyBytes) {
     );
   }
   final decoded = jsonDecode(utf8.decode(bodyBytes));
-  if (decoded is! Map) throw ApiException('响应格式错误');
+  if (decoded is! Map) throw ApiException('Định dạng phản hồi sai');
   final payload = Map<String, dynamic>.from(decoded);
   // The web bridge uses code=200; REST upstream-compatible endpoints use
   // code=0. Both are successful envelopes.
@@ -1884,12 +1885,12 @@ Map<String, dynamic> _decodeEnvelope(int statusCode, List<int> bodyBytes) {
       !isUnavailableIdeaCode(payload['code'])) {
     final code = payload['code'];
     throw ApiException(
-      '${payload['message'] ?? '请求失败'}',
+      '${payload['message'] ?? 'Yêu cầu thất bại'}',
       upstreamCode: code is int ? code : int.tryParse('$code'),
     );
   }
   if (payload['success'] == false) {
-    throw ApiException('${payload['error'] ?? payload['message'] ?? '请求失败'}');
+    throw ApiException('${payload['error'] ?? payload['message'] ?? 'Yêu cầu thất bại'}');
   }
   return payload;
 }
@@ -1905,20 +1906,20 @@ SubtitleTrack _parseSubtitleTrackPayload(Map<String, dynamic> payload) {
     // A few speech-text bridges return the data object without a wrapper.
     data = payload;
   } else {
-    throw const FormatException('字幕轨响应缺少 data');
+    throw const FormatException('Phản hồi phụ đề thiếu data');
   }
   if (data == null) return SubtitleTrack.empty;
-  if (data is! Map) throw const FormatException('字幕轨 data 类型错误');
+  if (data is! Map) throw const FormatException('Kiểu dữ liệu speech_text trong phụ đề không đúng');
   if (!data.containsKey('speech_text')) return SubtitleTrack.empty;
 
   final speechText = data['speech_text'];
   if (speechText == null) return SubtitleTrack.empty;
   if (speechText is! String) {
-    throw const FormatException('字幕轨 speech_text 类型错误');
+    throw const FormatException('Kiểu dữ liệu speech_text sai');
   }
   final track = SubtitleTrack.parse(speechText);
   if (speechText.trim().isNotEmpty && track.isEmpty) {
-    throw const FormatException('字幕轨 speech_text 无法解析');
+    throw const FormatException('Không phân tích được speech_text');
   }
   return track;
 }
@@ -1929,22 +1930,22 @@ AudioTimeTrack _parseAudioTimeTrackPayload(
 }) {
   if (isUnavailableCode(payload['code'])) return AudioTimeTrack.empty;
   if (!payload.containsKey('para_match_data') && !payload.containsKey('data')) {
-    throw const FormatException('时间轴响应缺少 data');
+    throw const FormatException('Phản hồi timeline thiếu data');
   }
   final match = payload['para_match_data'] ?? payload['data'];
   if (match == null) return AudioTimeTrack.empty;
-  if (match is! Map) throw const FormatException('时间轴 data 类型错误');
+  if (match is! Map) throw const FormatException('Kiểu dữ liệu timeline sai');
 
   final byAudio = match['audio_para_match_data'];
   if (byAudio != null && byAudio is! Map) {
-    throw const FormatException('audio_para_match_data 类型错误');
+    throw const FormatException('Kiểu dữ liệu audio_para_match_data sai');
   }
 
   final hasFlatPoints =
       match.containsKey('time_points') || match.containsKey('timePoints');
   final flatPoints = match['time_points'] ?? match['timePoints'];
   if (flatPoints != null && flatPoints is! List) {
-    throw const FormatException('time_points 类型错误');
+    throw const FormatException('Kiểu dữ liệu time_points sai');
   }
 
   final track = AudioTimeTrack.fromPayload(payload, audioItemId: audioItemId);
@@ -1959,16 +1960,16 @@ AudioTimeTrack _parseAudioTimeTrackPayload(
       return AudioTimeTrack.empty;
     }
     if (points is! List) {
-      throw const FormatException('audio_para_match_data 分片类型错误');
+      throw const FormatException('Phân mảnh audio_para_match_data sai kiểu');
     }
-    throw const FormatException('时间轴 points 无法解析');
+    throw const FormatException('Không phân tích được points');
   }
 
   if (hasFlatPoints) {
     if (flatPoints == null || (flatPoints is List && flatPoints.isEmpty)) {
       return AudioTimeTrack.empty;
     }
-    throw const FormatException('时间轴 time_points 无法解析');
+    throw const FormatException('Không phân tích được time_points');
   }
 
   const emptyKeys = {
@@ -1979,7 +1980,7 @@ AudioTimeTrack _parseAudioTimeTrackPayload(
   if (match.keys.every(emptyKeys.contains)) {
     return AudioTimeTrack.empty;
   }
-  throw const FormatException('时间轴响应缺少可识别字段');
+  throw const FormatException('Phản hồi timeline không có trường nhận dạng được');
 }
 
 String _extractChapterText(Map<String, dynamic> payload) {

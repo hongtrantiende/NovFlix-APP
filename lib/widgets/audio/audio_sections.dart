@@ -66,7 +66,7 @@ class AudioTopBar extends StatelessWidget {
                   child:
                       center ??
                       Text(
-                        '听书',
+                        'Nghe sách',
                         style: TextStyle(
                           color: colors.ink,
                           fontSize: 17,
@@ -80,7 +80,7 @@ class AudioTopBar extends StatelessWidget {
           Align(
             alignment: Alignment.centerLeft,
             child: _HeaderIconButton(
-              tooltip: '收起',
+              tooltip: 'Thu gọn',
               icon: LucideIcons.chevron_down,
               iconSize: 24,
               height: height,
@@ -92,7 +92,7 @@ class AudioTopBar extends StatelessWidget {
           Align(
             alignment: Alignment.centerRight,
             child: _HeaderIconButton(
-              tooltip: '更多',
+              tooltip: 'Thêm',
               icon: LucideIcons.ellipsis_vertical,
               iconSize: 22,
               height: height,
@@ -325,7 +325,7 @@ class _AudioBookCardState extends State<AudioBookCard> {
                   height: 35,
                   child: HomePressable(
                     key: const Key('audio_book_bar'),
-                    semanticLabel: '查看目录',
+                    semanticLabel: 'Xem mục lục',
                     onTap: widget.onOpenBook ?? () {},
                     borderRadius: BorderRadius.zero,
                     child: Container(
@@ -361,7 +361,7 @@ class _AudioBookCardState extends State<AudioBookCard> {
                 right: 8,
                 child: HomePressable(
                   key: const Key('audio_cover_switch'),
-                  semanticLabel: '切换音色',
+                  semanticLabel: 'Đổi giọng',
                   onTap: widget.onSwitch ?? () {},
                   borderRadius: BorderRadius.circular(12),
                   child: Container(
@@ -412,7 +412,7 @@ class _AudioBookCardState extends State<AudioBookCard> {
           const SizedBox(height: 2),
           HomePressable(
             key: const Key('audio_book_bar'),
-            semanticLabel: '查看目录',
+            semanticLabel: 'Xem mục lục',
             onTap: widget.onOpenBook ?? () {},
             borderRadius: BorderRadius.circular(6),
             child: SizedBox(
@@ -488,7 +488,7 @@ class _IntroSide extends StatelessWidget {
             right: 6,
             child: HomePressable(
               key: const Key('audio_cover_back'),
-              semanticLabel: '返回封面',
+              semanticLabel: 'Về ảnh bìa',
               onTap: onBack,
               borderRadius: BorderRadius.circular(12),
               child: Container(
@@ -565,7 +565,7 @@ class AudioExcerpt extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = AudioPageThemeScope.of(context);
     return HomePressable(
-      semanticLabel: '章节试读',
+      semanticLabel: 'Đọc thử chương',
       onTap: onTap ?? () {},
       borderRadius: BorderRadius.circular(8),
       child: Padding(
@@ -973,7 +973,7 @@ class AudioProgressRow extends StatelessWidget {
       children: [
         _SkipIcon(
           icon: LucideIcons.rotate_ccw,
-          tooltip: '后退15秒',
+          tooltip: 'Lùi 15 giây',
           onTap: onBack15,
         ),
         Expanded(
@@ -998,7 +998,7 @@ class AudioProgressRow extends StatelessWidget {
         ),
         _SkipIcon(
           icon: LucideIcons.rotate_cw,
-          tooltip: '前进15秒',
+          tooltip: 'Tới 15 giây',
           onTap: onForward15,
         ),
       ],
@@ -1047,7 +1047,7 @@ class AudioToneSection extends StatelessWidget {
 
   const AudioToneSection({
     super.key,
-    this.title = '智能朗读',
+    this.title = 'Đọc thông minh',
     required this.tones,
     required this.selectedId,
     required this.currentChapterTitle,
@@ -1088,7 +1088,7 @@ class AudioToneSection extends StatelessWidget {
           child: _AudioSectionCard(
             height: cardHeight,
             headerKey: const Key('audio-voice'),
-            semanticLabel: '选择音色',
+            semanticLabel: 'Chọn giọng',
             title: title,
             onHeader: onShowVoices,
             body: ordered.isEmpty
@@ -1118,8 +1118,8 @@ class AudioToneSection extends StatelessWidget {
           child: _AudioSectionCard(
             height: cardHeight,
             headerKey: const Key('audio_read_along'),
-            semanticLabel: '边听边读',
-            title: '边听边读',
+            semanticLabel: 'Vừa nghe vừa đọc',
+            title: 'Vừa nghe vừa đọc',
             onHeader: onReadAlong,
             body: _ReadAlongBody(title: currentChapterTitle),
           ),
@@ -1207,7 +1207,7 @@ class _EmptyTones extends StatelessWidget {
       child: Align(
         alignment: Alignment.centerLeft,
         child: Text(
-          '暂无可选音色',
+          'Chưa có giọng nào để chọn',
           style: TextStyle(color: theme.muted, fontSize: 12),
         ),
       ),
@@ -1263,7 +1263,7 @@ class AudioModeSwitch extends StatelessWidget {
         children: [
           _tab(
             key: const Key('audio_mode_tts'),
-            label: '智能朗读',
+            label: 'Đọc thông minh',
             selected: !realSelected,
             theme: theme,
             onTap: onSelectTts,
@@ -1276,7 +1276,7 @@ class AudioModeSwitch extends StatelessWidget {
           ),
           _tab(
             key: const Key('audio_mode_narrator'),
-            label: '真人讲书',
+            label: 'Người thật kể chuyện',
             selected: realSelected,
             theme: theme,
             onTap: onSelectNarrator,
@@ -1346,14 +1346,14 @@ class AudioVoiceRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
       child: Semantics(
-        label: '选择音色',
+        label: 'Chọn giọng',
         enabled: onTap != null,
         button: true,
         excludeSemantics: true,
         onTap: onTap,
         child: HomePressable(
           key: const Key('audio-voice'),
-          semanticLabel: '选择音色',
+          semanticLabel: 'Chọn giọng',
           onTap: onTap ?? () {},
           borderRadius: BorderRadius.circular(12),
           child: Container(
@@ -1443,7 +1443,7 @@ class _AudioIntroCardState extends State<AudioIntroCard> {
             Divider(height: 1, color: theme.line.withValues(alpha: 0.7)),
             const SizedBox(height: 10),
             Text(
-              '简介',
+              'Giới thiệu',
               style: TextStyle(
                 color: theme.muted,
                 fontSize: 12,
@@ -1465,7 +1465,7 @@ class _AudioIntroCardState extends State<AudioIntroCard> {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(
-                    _expanded ? '收起' : '展开',
+                    _expanded ? '收起' : 'Mở rộng',
                     style: TextStyle(
                       color: theme.accent,
                       fontSize: 12,

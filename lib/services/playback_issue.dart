@@ -9,17 +9,17 @@ import 'native_player.dart';
 /// User-facing explanations only. Raw exceptions can contain signed video URLs
 /// or backend response bodies and must never become the on-screen message.
 enum PlaybackIssue {
-  network('网络连接异常', '请检查 Wi-Fi 或移动网络，连接正常后重试。'),
-  timeout('加载超时', '网络或视频响应较慢，请稍后重试。'),
-  unavailable('视频暂时无法播放', '播放地址可能已失效，可以重试获取新地址，或切换其他剧集。'),
-  service('播放服务暂时不可用', '请稍后重试，或先观看其他剧集。'),
-  decoding('视频解析失败', '视频格式可能不受支持，可以重试或切换其他剧集。'),
+  network('Mạng có lỗi', 'Hãy kiểm tra Wi-Fi hoặc dữ liệu di động, khi kết nối ổn định hãy thử lại.'),
+  timeout('Tải quá thời gian', 'Mạng hoặc phản hồi video chậm, thử lại sau.'),
+  unavailable('Tạm không phát được video', 'Địa chỉ phát có thể đã hết hiệu lực, hãy thử lấy địa chỉ mới hoặc chuyển tập khác.'),
+  service('Dịch vụ phát tạm không khả dụng', 'Thử lại sau, hoặc xem tập khác trước.'),
+  decoding('Phân tích video thất bại', 'Định dạng video có thể không được hỗ trợ, hãy thử lại hoặc chuyển tập khác.'),
   unsupportedCodec(
-    '该集暂不支持播放',
-    '这一集只提供当前客户端无法解码的视频编码（bytevc2），重试也无法播放，请先观看其他剧集。',
+    'Tập này chưa hỗ trợ phát',
+    'Tập này chỉ cung cấp định dạng mã hóa (bytevc2) mà ứng dụng hiện tại không giải mã được, thử lại cũng không phát được, hãy xem tập khác.',
   ),
-  unknown('播放失败', '请重试，或切换其他剧集。'),
-  empty('暂无可播放剧集', '返回后试试其他作品。');
+  unknown('Phát thất bại', 'Hãy thử lại hoặc chuyển tập khác.'),
+  empty('Chưa có tập nào để phát', 'Quay lại và thử tác phẩm khác nhé.');
 
   final String title;
   final String message;
@@ -32,7 +32,7 @@ enum PlaybackIssue {
   /// playback-time decoding failure from a format that failed preparation.
   String titleFor({int? errorCode, bool duringPlayback = false}) {
     if (this != decoding) return title;
-    if (errorCode == 4003 && duringPlayback) return '播放中断（解码异常）';
+    if (errorCode == 4003 && duringPlayback) return 'Giữa chừng lỗi phát (lỗi giải mã)';
     return switch (errorCode) {
       2003 => '视频内容异常',
       3001 => '视频文件损坏',
@@ -51,7 +51,7 @@ enum PlaybackIssue {
   String messageFor({int? errorCode, bool duringPlayback = false}) {
     if (this != decoding) return message;
     if (errorCode == 4003 && duringPlayback) {
-      return '播放过程中解码器发生异常，请重试或切换其他剧集。';
+      return 'Bộ giải mã gặp lỗi trong khi phát, hãy thử lại hoặc chuyển tập khác.';
     }
     return switch (errorCode) {
       2003 => '播放服务返回的内容不是有效视频，请稍后重试，或切换其他剧集。',
@@ -101,7 +101,7 @@ enum PlaybackIssue {
       if (error.statusCode case final int status) {
         return _fromHttpStatus(status);
       }
-      return error.message == '获取播放地址失败' ? unavailable : service;
+      return (error.message == '获取播放地址失败' || error.message == 'Không lấy được địa chỉ phát') ? unavailable : service;
     }
     if (error is http.ClientException) {
       // API calls use a local backend. A refused loopback connection says

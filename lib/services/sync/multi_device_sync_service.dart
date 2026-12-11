@@ -49,28 +49,28 @@ class SyncProvider {
       isWebDavProvider(id) ||
       !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
   static const values = [
-    SyncProvider('webdav', 'WebDAV', '连接 WebDAV 服务并选择同步目录。'),
+    SyncProvider('webdav', 'WebDAV', 'Kết nối dịch vụ WebDAV và chọn thư mục đồng bộ.'),
     SyncProvider(
       'webdav-compat',
-      'WebDAV 兼容模式',
-      '用于坚果云等不提供强 ETag 的服务。每台设备单独写入快照，所有设备需选择此模式。',
+      'Chế độ tương thích WebDAV',
+      'Dùng cho dịch vụ như Nutstore không cung cấp ETag mạnh. Mỗi thiết bị ghi ảnh riêng, mọi thiết bị đều phải bật chế độ này.',
     ),
-    SyncProvider('ali', '阿里云盘', '官方手机网页登录，使用网页授权凭据直接读写，支持刷新令牌；登录后可验证持续同步。'),
+    SyncProvider('ali', 'Aliyun Drive', 'Đăng nhập web chính thức trên điện thoại, dùng ủy quyền web để đọc/ghi trực tiếp và có thể làm mới token; sau khi đăng nhập có thể kiểm tra đồng bộ liên tục.'),
     SyncProvider(
       'quark',
-      '夸克网盘',
-      '官方客户端授权，无需粘贴授权码，授权后返回本应用。固定快照通过双区轮换替换；夸克回收站可能保留旧快照。',
+      'Quark Drive',
+      'Ủy quyền bằng ứng dụng chính thức, không cần dán mã, ủy quyền xong quay lại app. Ảnh dựng sẵn luân phiên hai vùng; thùng rác Quark có thể giữ ảnh cũ.',
     ),
-    SyncProvider('tianyi', '天翼云盘', '官方手机网页登录，使用覆盖提交保存固定快照。'),
-    SyncProvider('mobile139', '中国移动云盘', '官方手机网页登录，登录后可运行持续同步验证。'),
+    SyncProvider('tianyi', 'Bestv Cloud', 'Đăng nhập web chính thức trên điện thoại, lưu ảnh dựng sẵn bằng ghi đè.'),
+    SyncProvider('mobile139', 'China Mobile Mcloud', 'Đăng nhập web chính thức trên điện thoại, sau khi đăng nhập có thể kiểm tra đồng bộ liên tục.'),
     SyncProvider(
       'weiyun',
-      '腾讯微云',
-      '支持从微云官网获取 API Key，或在官方网页用密码或扫码登录。固定快照按双区轮换，仅替换非当前分区。',
+      'Tencent Weiyun',
+      'Có thể lấy API Key từ trang chính thức Weiyun hoặc đăng nhập web bằng mật khẩu/mã QR. Ảnh dựng sẵn luân phiên hai vùng, chỉ thay vùng không_active.',
     ),
-    SyncProvider('ftp', 'FTP', '使用现有 FTP 服务器；账号和文件以明文传输。'),
-    SyncProvider('ftps', 'FTPS', 'FTP over TLS，验证服务器证书并加密数据连接。'),
-    SyncProvider('smb', 'SMB', '连接 NAS 或电脑的共享文件夹，需要局域网、VPN 或可达网络。'),
+    SyncProvider('ftp', 'FTP', 'Dùng máy chủ FTP hiện có; tài khoản và tệp truyền dạng rõ.'),
+    SyncProvider('ftps', 'FTPS', 'FTP qua TLS, xác minh chứng chỉ server và mã hóa kết nối dữ liệu.'),
+    SyncProvider('smb', 'SMB', 'Kết nối thư mục chia sẻ của NAS hoặc máy tính, cần LAN, VPN hoặc mạng truy cập được.'),
   ];
   static SyncProvider byId(String id) =>
       values.firstWhere((v) => v.id == id, orElse: () => values.first);
@@ -140,7 +140,7 @@ class MultiDeviceSyncService extends ChangeNotifier
   int _sequence = 0, _failures = 0;
   String _published = '';
   @override
-  String status = '未配置多端同步';
+  String status = 'Chưa cấu hình đồng bộ đa thiết bị';
   @override
   DateTime? lastSuccess;
   @override
@@ -181,7 +181,7 @@ class MultiDeviceSyncService extends ChangeNotifier
 
   Future<void> _initialize() async {
     if (!ShelfStore.instance.isReady) {
-      throw StateError('本机书架尚未准备好');
+      throw StateError('Giá sách trên máy chưa sẵn sàng');
     }
     _ready = false;
     _config = {};
@@ -228,7 +228,7 @@ class MultiDeviceSyncService extends ChangeNotifier
       LibraryStore.instance.keepHistoryForSync = hasSelectedSyncBackend;
       _ready = true;
       if (needsWebDavReview) {
-        status = '请确认 HTTPS WebDAV 配置和目录后切换到多端同步';
+        status = 'Hãy xác nhận cấu hình và thư mục WebDAV HTTPS rồi chuyển sang đồng bộ đa thiết bị';
       }
       _historySubscription = LibraryStore.instance.historyChanges.listen(
         _historyChanged,
@@ -241,7 +241,7 @@ class MultiDeviceSyncService extends ChangeNotifier
       if (enabled) unawaited(_autoSync());
     } catch (error) {
       _ready = false;
-      status = '同步初始化失败，本机阅读不受影响';
+      status = 'Khởi tạo đồng bộ thất bại, việc đọc trên máy không bị ảnh hưởng';
       notifyListeners();
       rethrow;
     }
@@ -286,24 +286,24 @@ class MultiDeviceSyncService extends ChangeNotifier
     final raw = _box?.get(profile);
     if (raw == null) return null;
     if (raw is! String) {
-      throw const FormatException('同步记录状态损坏');
+      throw const FormatException('Dữ liệu đồng bộ bị hỏng');
     }
     final decoded = jsonDecode(raw);
     if (decoded is! Map) {
-      throw const FormatException('同步记录状态损坏');
+      throw const FormatException('Dữ liệu đồng bộ bị hỏng');
     }
     final saved = Map<String, dynamic>.from(decoded);
     final actor = saved['actor'];
     if (actor is! String || !syncActorPattern.hasMatch(actor)) {
-      throw const FormatException('设备身份无效');
+      throw const FormatException('Định danh thiết bị không hợp lệ');
     }
     final document = saved['document'];
     if (document is! Map) {
-      throw const FormatException('同步记录状态损坏');
+      throw const FormatException('Dữ liệu đồng bộ bị hỏng');
     }
     final normalizedBaseline = _readValidatedSnapshot(
       saved['baseline'],
-      '同步记录状态损坏',
+      'Dữ liệu đồng bộ bị hỏng',
     );
     final sequence = saved['sequence'];
     final published = saved['published'];
@@ -311,25 +311,25 @@ class MultiDeviceSyncService extends ChangeNotifier
         sequence < 0 ||
         sequence > 9007199254740991 ||
         published is! String) {
-      throw const FormatException('同步记录状态损坏');
+      throw const FormatException('Dữ liệu đồng bộ bị hỏng');
     }
     final timestamp = saved['lastSuccess'];
     if (timestamp != null &&
         (timestamp is! int ||
             timestamp < -8640000000000000 ||
             timestamp > 8640000000000000)) {
-      throw const FormatException('同步记录时间无效');
+      throw const FormatException('Thời gian bản ghi đồng bộ không hợp lệ');
     }
     final savedPending = saved['pending'];
     final normalizedPending = savedPending == null
         ? null
-        : _readValidatedSnapshot(savedPending, '同步记录待提交状态损坏');
+        : _readValidatedSnapshot(savedPending, 'Trạng thái chờ gửi của bản ghi đồng bộ bị hỏng');
     final parsedDocument = SyncDocument.fromJson(
       Map<String, dynamic>.from(document),
     );
     final documentSnapshot = SyncSnapshot.fromDocument(parsedDocument);
     if (syncJson(documentSnapshot.values) != syncJson(parsedDocument.visible)) {
-      throw const FormatException('同步记录来源或内容无效');
+      throw const FormatException('Nguồn hoặc nội dung bản ghi đồng bộ không hợp lệ');
     }
     return (
       actor: actor,
@@ -357,7 +357,7 @@ class MultiDeviceSyncService extends ChangeNotifier
     _journalDirty = false;
     _upstreamEstablished = prepared.upstreamEstablished;
     _pendingRecovery = prepared.pending;
-    status = enabled ? '等待同步' : '未启用多端同步';
+    status = enabled ? '等待同步' : 'Chưa bật đồng bộ đa thiết bị';
   }
 
   static String _encodePreparedProfile(
@@ -397,7 +397,7 @@ class MultiDeviceSyncService extends ChangeNotifier
 
   @override
   Future<void> configure(Map<String, String> config) async {
-    if (_configuring) throw const SyncFailure('请等待当前同步设置保存完成');
+    if (_configuring) throw const SyncFailure('Hãy chờ lưu xong cài đặt đồng bộ hiện tại');
     _configuring = true;
     try {
       await _configure(config);
@@ -409,7 +409,7 @@ class MultiDeviceSyncService extends ChangeNotifier
   }
 
   Future<void> _configure(Map<String, String> config) async {
-    if (!ready) throw const SyncFailure('本机同步存储尚未准备好');
+    if (!ready) throw const SyncFailure('Kho đồng bộ trên máy chưa sẵn sàng');
     final submitted = Map<String, String>.of(config);
     final previewRevision = submitted.remove('webdavPreview');
     final key = submitted['provider']!;
@@ -425,7 +425,7 @@ class MultiDeviceSyncService extends ChangeNotifier
           ? _savedWebDav()
           : _providerConfigs[key] ?? {};
       if (followsSavedCredential && prior['profile'] != original['profile']) {
-        throw const SyncFailure('登录状态已变化，请重新打开同步设置后保存');
+        throw const SyncFailure('Trạng thái đăng nhập đã thay đổi, hãy mở lại và lưu cài đặt đồng bộ');
       }
       final effective = {
         ...submitted,
@@ -457,7 +457,7 @@ class MultiDeviceSyncService extends ChangeNotifier
           (previewRevision != null || changingWebDav)) {
         if (previewRevision == null ||
             (await _previewWebDav(effective)).revision != previewRevision) {
-          throw const SyncFailure('同步数据已变化，请重新预览后再保存');
+          throw const SyncFailure('Dữ liệu đồng bộ đã thay đổi, hãy xem lại trước khi lưu');
         }
       }
       final next = {
@@ -533,7 +533,7 @@ class MultiDeviceSyncService extends ChangeNotifier
   Future<void> setAutoSync(bool value) async {
     if (_config['provider'] == null) return;
     if (value && needsWebDavReview) {
-      throw const SyncFailure('请先重新打开同步设置，确认目标后再启用');
+      throw const SyncFailure('Hãy mở lại cài đặt đồng bộ, xác nhận đích rồi mới bật');
     }
     if (!value) {
       _timer?.cancel();
@@ -600,7 +600,7 @@ class MultiDeviceSyncService extends ChangeNotifier
       try {
         if (await _capture()) _schedule();
       } catch (_) {
-        status = '本地同步日志写入失败，记录仍保存在本机';
+        status = 'Ghi nhật ký đồng bộ cục bộ thất bại, bản ghi vẫn nằm trên máy';
         _schedule();
         notifyListeners();
       }
@@ -674,7 +674,7 @@ class MultiDeviceSyncService extends ChangeNotifier
 
   @override
   Future<WebDavSyncPreview> previewWebDav(Map<String, String> config) async {
-    if (!ready) throw const SyncFailure('本机同步存储尚未准备好');
+    if (!ready) throw const SyncFailure('Kho đồng bộ trên máy chưa sẵn sàng');
     return _serial(() => _previewWebDav(config));
   }
 
@@ -860,7 +860,7 @@ class MultiDeviceSyncService extends ChangeNotifier
 
   Future<void> _sync() async {
     busy = true;
-    status = '正在合并多端记录…';
+    status = 'Đang gộp bản ghi đa thiết bị…';
     notifyListeners();
     _timer?.cancel();
     _lastAttempt = DateTime.now();
@@ -894,7 +894,7 @@ class MultiDeviceSyncService extends ChangeNotifier
           }
         });
         _failures = 0;
-        status = '同步完成';
+        status = 'Đồng bộ xong';
         return;
       }
       transport = _transport();
@@ -938,7 +938,7 @@ class MultiDeviceSyncService extends ChangeNotifier
         }
       });
       _failures = 0;
-      status = '同步完成';
+      status = 'Đồng bộ xong';
     } catch (error) {
       _failures++;
       status = error is SyncFailure
@@ -947,7 +947,7 @@ class MultiDeviceSyncService extends ChangeNotifier
           ? error.message
           : error is FormatException
           ? error.message
-          : '同步未完成，本机记录已保留';
+          : 'Đồng bộ chưa xong, bản ghi trên máy vẫn được giữ';
       if (enabled && !_stopping) {
         _timer = Timer(
           Duration(seconds: min(300, 30 * (1 << min(_failures, 4)))),

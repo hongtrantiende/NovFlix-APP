@@ -552,7 +552,7 @@ class AiProviderProfile {
     }
     return AiProviderProfile(
       id: id,
-      label: map['label'] is String ? map['label'] as String : '自定义提供商',
+      label: map['label'] is String ? map['label'] as String : 'Nhà cung cấp tùy chỉnh',
       baseUrl: baseUrl,
       credentialRef: credentialRef,
       outputMode: AiOutputMode.parse(map['outputMode']),
@@ -1681,7 +1681,7 @@ AiRawEdit? _rawEditFromJson(Object? raw) {
   return AiRawEdit(
     original: original,
     replacement: replacement,
-    category: map['category'] is String ? map['category'] as String : '其他',
+    category: map['category'] is String ? map['category'] as String : 'Khác',
     reason: map['reason'] is String ? map['reason'] as String : '',
   );
 }

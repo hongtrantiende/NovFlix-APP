@@ -49,10 +49,10 @@ class AiChapterSnapshotBuilder {
       final block = content.blocks[i];
       if (block is! ChapterParagraph) continue;
       if (block.text.contains('\n')) {
-        throw const AiSnapshotException('章节段落包含换行，无法建立规范正文');
+        throw const AiSnapshotException('Đoạn văn chương chứa ký tự xuống dòng nên không dựng được nội dung chuẩn');
       }
       if (block.text.contains('\uFFFC')) {
-        throw const AiSnapshotException('章节正文包含图片占位符，已跳过 AI 校对');
+        throw const AiSnapshotException('Nội dung chương có ký hiệu ảnh chèn, đã bỏ qua hiệu đính AI');
       }
       paragraphs.add(block.text);
       blockIndices.add(i);

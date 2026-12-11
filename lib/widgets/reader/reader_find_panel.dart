@@ -216,14 +216,14 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
   }
 
   String get _status {
-    if (ReaderFindPanel.isComposing(_query.value)) return '完成输入后查找';
-    if (_failed) return '查找失败，请重试';
-    if (_searching) return '正在查找…';
-    if (_query.text.trim().isEmpty) return '仅查找已加载的本章正文，点按结果跳到原文。';
-    if (_query.text.trim().length > 120) return '查找文字请控制在 120 字以内';
-    if (_result.matches.isEmpty) return '本章没有匹配文字';
-    if (_result.truncated) return '显示前 500 处匹配，请缩短查找范围';
-    return '${_result.matches.length} 处匹配';
+    if (ReaderFindPanel.isComposing(_query.value)) return 'Tìm sau khi nhập xong';
+    if (_failed) return 'Tìm thất bại, hãy thử lại';
+    if (_searching) return 'Đang tìm…';
+    if (_query.text.trim().isEmpty) return 'Chỉ tìm trong nội dung chương đã tải, nhấn kết quả để nhảy tới văn gốc.';
+    if (_query.text.trim().length > 120) return 'Chữ cần tìm hãy giữ dưới 120 ký tự';
+    if (_result.matches.isEmpty) return 'Chương này không có chữ khớp';
+    if (_result.truncated) return 'Hiển thị 500 chỗ khớp đầu tiên, hãy thu hẹp phạm vi tìm';
+    return '${_result.matches.length} chỗ khớp';
   }
 
   @override
@@ -256,8 +256,8 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
     final preset = widget.preset;
     return ReaderSettingsSheetFrame(
       preset: preset,
-      title: '章内查找',
-      closeTooltip: '关闭章内查找',
+      title: 'Tìm trong chương',
+      closeTooltip: 'Đóng tìm trong chương',
       scrollKey: const ValueKey('reader-find-scroll'),
       maxHeightFactor: MediaQuery.viewInsetsOf(context).bottom > 0 ? 1 : .78,
       body: Column(
@@ -287,7 +287,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
                     style: TextButton.styleFrom(
                       foregroundColor: preset.paletteOf(context).accentColor,
                     ),
-                    child: const Text('重试'),
+                    child: const Text('Thử lại'),
                   ),
               ],
             ),
@@ -304,7 +304,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
     if (_query.text.trim().isEmpty) {
       return Center(
         child: Text(
-          '输入要找的文字',
+          'Nhập chữ cần tìm',
           style: TextStyle(color: preset.paletteOf(context).mutedTextColor),
         ),
       );
@@ -312,7 +312,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
     if (_result.matches.isEmpty) {
       return Center(
         child: Text(
-          '本章没有匹配文字',
+          'Chương này không có chữ khớp',
           style: TextStyle(color: preset.paletteOf(context).mutedTextColor),
         ),
       );
@@ -347,7 +347,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
           ),
           onSubmitted: (_) => _search(),
           decoration: InputDecoration(
-            hintText: '查找当前章节文字',
+            hintText: 'Tìm chữ trong chương hiện tại',
             hintStyle: TextStyle(
               color: preset.paletteOf(context).mutedTextColor,
             ),
@@ -359,7 +359,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
             suffixIcon: value.text.isEmpty
                 ? null
                 : IconButton(
-                    tooltip: '清空',
+                    tooltip: 'Xóa hết',
                     color: preset.paletteOf(context).mutedTextColor,
                     onPressed: () {
                       _query.clear();
@@ -411,7 +411,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              '第 ${match.paragraph + 1} 段 · 第 ${index + 1} 处',
+              'Đoạn ${match.paragraph + 1} · chỗ thứ ${index + 1}',
               style: TextStyle(
                 fontSize: 11,
                 color: preset.paletteOf(context).mutedTextColor,
@@ -468,13 +468,13 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
               children: [
                 const Expanded(
                   child: ArchiveSection(
-                    title: '章内查找',
+                    title: 'Tìm trong chương',
                     code: 'READER / TEXT QUERY',
                   ),
                 ),
                 GlassIconButton(
                   icon: CupertinoIcons.xmark,
-                  label: '关闭章内查找',
+                  label: 'Đóng tìm trong chương',
                   onPressed: () => Navigator.pop(context),
                 ),
               ],
@@ -490,7 +490,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
                 AppSearchField(
                   inputKey: const ValueKey('reader-find-field'),
                   controller: _query,
-                  hint: '查找当前章节文字',
+                  hint: 'Tìm chữ trong chương hiện tại',
                   autofocus: widget.autofocus,
                   onSubmitted: (_) => _search(),
                 ),
@@ -503,7 +503,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
                   ),
                 ),
                 if (_failed)
-                  GlassTextButton(onPressed: _search, child: const Text('重试')),
+                  GlassTextButton(onPressed: _search, child: const Text('Thử lại')),
               ],
             ),
           ),
@@ -549,7 +549,7 @@ class _ReaderFindPanelState extends State<ReaderFindPanel> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            '第 ${match.paragraph + 1} 段 · ${index + 1}',
+                            'Đoạn ${match.paragraph + 1} · ${index + 1}',
                             style: TextStyle(
                               fontSize: 12,
                               color: Theme.of(

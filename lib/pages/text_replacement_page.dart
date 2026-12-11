@@ -137,8 +137,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             SettingsToggleRow(
               key: const ValueKey('replacement-enabled'),
               icon: CupertinoIcons.textformat,
-              title: '启用正文替换',
-              description: '应用于所有小说，原始缓存保持不变',
+              title: 'Bật thay thế nội dung',
+              description: 'Áp dụng cho mọi tiểu thuyết, cache gốc không thay đổi',
               value: snapshot.enabled,
               onChanged: _saving
                   ? null
@@ -150,9 +150,9 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
       const SizedBox(height: 12),
       SettingsHint(
         supportsSystemTts
-            ? '规则从上到下执行，仅匹配每段正文。系统朗读使用替换后的文字，'
-                  '真人音频保持原样。修改规则会停止当前系统朗读。'
-            : '规则从上到下执行，仅匹配每段正文。朗读音频保持原样。',
+            ? 'Quy tắc chạy từ trên xuống, chỉ khớp từng đoạn nội dung. Giọng đọc hệ thống dùng chữ sau khi thay,'
+                  'còn âm thanh người thật giữ nguyên. Sửa quy tắc sẽ dừng giọng đọc hệ thống đang chạy.'
+            : 'Quy tắc chạy từ trên xuống, chỉ khớp từng đoạn nội dung. Âm thanh đọc giữ nguyên.',
       ),
       if (_store.warning case final warning?) ...[
         const SizedBox(height: 8),
@@ -165,8 +165,8 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             ? const SettingsNotice(
                 icon: CupertinoIcons.doc_text,
                 classicIcon: LucideIcons.file_text,
-                title: '还没有替换规则',
-                message: '点击下方「添加规则」新增一条。',
+                title: 'Chưa có quy tắc thay thế nào',
+                message: 'Nhấn "Thêm quy tắc" bên dưới để tạo một quy tắc.',
               )
             : SettingsCard(
                 children: [
@@ -183,7 +183,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
       ),
     ];
     return SettingsArchivePage(
-      title: '正文替换',
+      title: 'Thay thế nội dung',
       code: 'SYSTEM / TEXT REPLACEMENT',
       // Classic pins the add button to the bottom edge like the pre-#291 page;
       // the archive keeps the floating pill inside the body.
@@ -222,7 +222,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
                           child: GlassPillButton(
                             key: const ValueKey('replacement-add'),
                             icon: CupertinoIcons.add,
-                            label: '添加规则',
+                            label: 'Thêm quy tắc',
                             onPressed: _loading || _saving || full
                                 ? null
                                 : _edit,
@@ -247,7 +247,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
         child: SettingsAction(
           key: const ValueKey('replacement-add'),
-          label: '添加规则',
+          label: 'Thêm quy tắc',
           icon: LucideIcons.plus,
           style: SettingsActionStyle.filled,
           expand: true,
@@ -262,7 +262,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
     final enabledToggle = classic
         ? SettingsSwitch(
             value: rule.enabled,
-            semanticLabel: '第 ${i + 1} 条规则启用',
+            semanticLabel: 'Đã bật quy tắc ${i + 1}',
             onChanged: _saving
                 ? null
                 : (value) => _updateRule(i, rule, enabled: value),
@@ -270,7 +270,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
         : GlassControls.toggle(
             context,
             value: rule.enabled,
-            semanticLabel: '第 ${i + 1} 条规则启用',
+            semanticLabel: 'Đã bật quy tắc ${i + 1}',
             onChanged: _saving
                 ? null
                 : (value) => _updateRule(i, rule, enabled: value),
@@ -281,14 +281,14 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             children: [
               IconButton(
                 key: ValueKey('replacement-up-$i'),
-                tooltip: '上移',
+                tooltip: 'Di chuyển lên',
                 color: palette.muted,
                 onPressed: _saving || i == 0 ? null : () => _move(i, -1),
                 icon: const Icon(LucideIcons.arrow_up, size: 18),
               ),
               IconButton(
                 key: ValueKey('replacement-down-$i'),
-                tooltip: '下移',
+                tooltip: 'Di chuyển xuống',
                 color: palette.muted,
                 onPressed: _saving || i == _store.snapshot.rules.length - 1
                     ? null
@@ -297,7 +297,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
               ),
               IconButton(
                 key: ValueKey('replacement-delete-$i'),
-                tooltip: '删除',
+                tooltip: 'Xóa',
                 color: palette.muted,
                 onPressed: _saving
                     ? null
@@ -312,14 +312,14 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
               GlassIconButton(
                 key: ValueKey('replacement-up-$i'),
                 icon: CupertinoIcons.chevron_up,
-                label: '上移',
+                label: 'Di chuyển lên',
                 onPressed: _saving || i == 0 ? null : () => _move(i, -1),
               ),
               const SizedBox(width: 4),
               GlassIconButton(
                 key: ValueKey('replacement-down-$i'),
                 icon: CupertinoIcons.chevron_down,
-                label: '下移',
+                label: 'Di chuyển xuống',
                 onPressed: _saving || i == _store.snapshot.rules.length - 1
                     ? null
                     : () => _move(i, 1),
@@ -328,7 +328,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
               GlassIconButton(
                 key: ValueKey('replacement-delete-$i'),
                 icon: CupertinoIcons.trash,
-                label: '删除',
+                label: 'Xóa',
                 onPressed: _saving
                     ? null
                     : () => _update([..._store.snapshot.rules]..removeAt(i)),
@@ -342,7 +342,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
             key: ValueKey('replacement-edit-$i'),
             title: rule.pattern,
             subtitle:
-                '${rule.isRegex ? '正则' : '普通文本'} → '
+                '${rule.isRegex ? '正则' : 'Văn bản thường'} → '
                 '${rule.replacement.isEmpty ? '（删除）' : rule.replacement}',
             trailing: enabledToggle,
             onTap: _saving ? null : () => _edit(i),
@@ -375,7 +375,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
                       ),
                       const SizedBox(height: 5),
                       AppText(
-                        '${rule.isRegex ? '正则' : '普通文本'} → '
+                        '${rule.isRegex ? '正则' : 'Văn bản thường'} → '
                         '${rule.replacement.isEmpty ? '（删除）' : rule.replacement}',
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -418,7 +418,7 @@ class _TextReplacementPageState extends State<TextReplacementPage> {
 }
 
 String _errorText(Object error) =>
-    error is FormatException ? error.message : '替换规则保存失败，请重试';
+    error is FormatException ? error.message : 'Lưu quy tắc thay thế thất bại, thử lại';
 
 class _RuleEditor extends StatefulWidget {
   const _RuleEditor({this.rule, required this.onSave});
@@ -508,7 +508,7 @@ class _RuleEditorState extends State<_RuleEditor> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text(widget.rule == null ? '添加规则' : '编辑规则'),
+    title: Text(widget.rule == null ? '添加规则' : 'Sửa quy tắc'),
     content: SizedBox(
       width: 460,
       child: SingleChildScrollView(
@@ -521,7 +521,7 @@ class _RuleEditorState extends State<_RuleEditor> {
               controller: _pattern,
               enabled: !_busy,
               maxLength: 2048,
-              decoration: const InputDecoration(labelText: '匹配内容'),
+              decoration: const InputDecoration(labelText: 'Nội dung khớp'),
             ),
             TextField(
               key: const ValueKey('replacement-value'),
@@ -529,23 +529,23 @@ class _RuleEditorState extends State<_RuleEditor> {
               enabled: !_busy,
               maxLength: 2048,
               decoration: const InputDecoration(
-                labelText: '替换内容',
-                helperText: '留空表示删除匹配文字',
+                labelText: 'Nội dung thay thế',
+                helperText: 'Để trống sẽ xóa chữ đã khớp',
               ),
             ),
             _regexToggle(context),
             if (_regex)
-              const Text(r'使用 Dart 正则语法，仅匹配当前段落。替换支持 $0、$1…$99 和 $$。'),
+              const Text(r'Dùng cú pháp regex Dart, chỉ khớp đoạn hiện tại. Thay thế hỗ trợ $0, $1…$99 và $$.'),
             TextField(
               controller: _sample,
               enabled: !_busy,
               maxLines: 3,
               maxLength: 10000,
-              decoration: const InputDecoration(labelText: '测试文本'),
+              decoration: const InputDecoration(labelText: 'Văn bản thử'),
             ),
             TextButton(
               onPressed: _busy ? null : () => _run(preview: true),
-              child: const Text('预览本条规则'),
+              child: const Text('Xem trước quy tắc này'),
             ),
             if (_preview != null)
               SelectableText(_preview!.isEmpty ? '（替换结果为空）' : _preview!),
@@ -567,11 +567,11 @@ class _RuleEditorState extends State<_RuleEditor> {
     actions: [
       TextButton(
         onPressed: () => Navigator.pop(context),
-        child: const Text('取消'),
+        child: const Text('Hủy'),
       ),
       FilledButton(
         onPressed: _busy ? null : () => _run(preview: false),
-        child: const Text('保存'),
+        child: const Text('Lưu'),
       ),
     ],
   );
@@ -583,7 +583,7 @@ class _RuleEditorState extends State<_RuleEditor> {
       children: [
         Expanded(
           child: Text(
-            '使用正则表达式',
+            'Dùng biểu thức chính quy',
             style: TextStyle(
               fontSize: 15,
               color: classic
@@ -595,14 +595,14 @@ class _RuleEditorState extends State<_RuleEditor> {
         if (classic)
           SettingsSwitch(
             value: _regex,
-            semanticLabel: '使用正则表达式',
+            semanticLabel: 'Dùng biểu thức chính quy',
             onChanged: onChanged,
           )
         else
           GlassControls.toggle(
             context,
             value: _regex,
-            semanticLabel: '使用正则表达式',
+            semanticLabel: 'Dùng biểu thức chính quy',
             onChanged: onChanged,
           ),
       ],

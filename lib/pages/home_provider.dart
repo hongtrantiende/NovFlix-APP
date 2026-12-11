@@ -330,7 +330,7 @@ const int _maxFilteredVideoPages = 3;
 /// and feed before the first await, so switching tabs can never redirect a
 /// late response into a different tab's cache.
 class HomeNotifier extends Notifier<HomeState> {
-  static const tabs = ['全部', '小说', '短剧', '漫剧', '漫画', '听书', '短篇', '视频'];
+  static const tabs = ['Tất cả', 'Tiểu thuyết', 'Phim ngắn', 'Truyện động', 'Truyện tranh', 'Nghe sách', 'Truyện ngắn', 'Video'];
   static const tabKinds = {
     '小说': 'book',
     '短剧': 'video',
@@ -503,42 +503,42 @@ class HomeNotifier extends Notifier<HomeState> {
            (searchLoader == null
                ? _searchAudio
                : ({int offset = 0}) =>
-                     searchLoader('听书', page: offset ~/ 10 + 1)),
+                     searchLoader('Nghe sách', page: offset ~/ 10 + 1)),
        _mangaSearchLoader =
            mangaSearchLoader ??
            (searchLoader == null
                ? _searchManga
                : ({int offset = 0}) =>
-                     searchLoader('漫画', page: offset ~/ 10 + 1)),
+                     searchLoader('Truyện tranh', page: offset ~/ 10 + 1)),
        _manjuSearchLoader =
            manjuSearchLoader ??
            (searchLoader == null
                ? _searchManju
                : ({int offset = 0}) =>
-                     searchLoader('漫剧', page: offset ~/ 10 + 1));
+                     searchLoader('Truyện động', page: offset ~/ 10 + 1));
 
   static Future<List<SearchTab>> _searchAudio({int offset = 0}) =>
-      ApiClient.instance.searchTabs('听书', tabType: 2, offset: offset);
+      ApiClient.instance.searchTabs('Nghe sách', tabType: 2, offset: offset);
 
   Future<List<SearchTab>> _requestAudioSearch({int offset = 0}) {
-    AppLog.d('home', '听书搜索请求 offset=$offset');
+    AppLog.d('home', 'Yêu cầu tìm kiếm nghe sách offset=$offset');
     return _audioSearchLoader(offset: offset);
   }
 
   static Future<List<SearchTab>> _searchManga({int offset = 0}) =>
-      ApiClient.instance.searchTabs('漫画', tabType: 8, offset: offset);
+      ApiClient.instance.searchTabs('Truyện tranh', tabType: 8, offset: offset);
 
   static Future<List<SearchTab>> _searchManju({int offset = 0}) =>
-      ApiClient.instance.searchTabs('漫剧', tabType: 11, offset: offset);
+      ApiClient.instance.searchTabs('Truyện động', tabType: 11, offset: offset);
 
   Future<List<SearchTab>> _searchByType(
     String name, {
     int page = 1,
     int offset = 0,
   }) => switch (name) {
-    '听书' => _requestAudioSearch(offset: offset),
-    '漫画' => _mangaSearchLoader(offset: offset),
-    '漫剧' => _manjuSearchLoader(offset: offset),
+    'Nghe sách' || '听书' => _requestAudioSearch(offset: offset),
+    'Truyện tranh' || '漫画' => _mangaSearchLoader(offset: offset),
+    'Truyện động' || '漫剧' => _manjuSearchLoader(offset: offset),
     _ => _searchLoader(name, page: page),
   };
 
@@ -701,7 +701,7 @@ class HomeNotifier extends Notifier<HomeState> {
       _writeSnapshot(tabIndex);
       AppLog.d(
         'home',
-        '整页落地 tab=$tabIndex resume=$resume items=${feed.items.length} '
+        'Ghi nhận nguyên trang tab=$tabIndex resume=$resume items=${feed.items.length}'
             'cells=${describeHomeCells(feed.cells)} '
             'kinds=${_kindCounts(feed.items)}',
       );
@@ -809,7 +809,7 @@ class HomeNotifier extends Notifier<HomeState> {
       );
       AppLog.d(
         'home',
-        '追加落地 tab=$tabIndex items=${feed.items.length} '
+        'Ghi nhận bổ sung tab=$tabIndex items=${feed.items.length}'
             'cells=${describeHomeCells(feed.cells)} '
             'kinds=${_kindCounts(feed.items)}',
       );
@@ -914,7 +914,7 @@ class HomeNotifier extends Notifier<HomeState> {
   Future<_FetchedFeed> _loadInitial(int tabIndex) async {
     final identity = identityOf(tabIndex);
     final name = identity.name;
-    if (name == '全部') return _loadAllInitial();
+    if ((name == '全部' || name == 'Tất cả')) return _loadAllInitial();
 
     final kind = identity.kind;
     final tabType = identity.tabType;
@@ -932,7 +932,7 @@ class HomeNotifier extends Notifier<HomeState> {
           if (!_answersTab(page, tabType, kind)) {
             // 上游回答的是别的分类：这份 cells/items 不是这一页的内容。宁可退回
             // 搜索，也不要画别人的榜和书（再经 `_forceKind` 重标成本分类）。
-            loaderFailure = StateError('响应不属于 tab_type=$tabType');
+            loaderFailure = StateError('Phản hồi không thuộc tab_type=$tabType');
             break;
           }
 
@@ -998,14 +998,14 @@ class HomeNotifier extends Notifier<HomeState> {
     final search = await _searchByType(searchName);
     final items = _searchItems(search, searchName, kind);
     final progress = _searchProgress(search, searchName, items, offset: 0);
-    if (searchName == '听书') {
+    if ((searchName == '听书' || searchName == 'Nghe sách')) {
       AppLog.d(
         'home',
-        '听书搜索兜底 offset=0 items=${items.length} '
+        'Tìm nghe sách dự phòng offset=0 items=${items.length}'
             'next=${progress.nextOffset} hasMore=${progress.hasMore}',
       );
     }
-    final audioCursorAfterFailure = searchName == '听书' && progress.hasCursor;
+    final audioCursorAfterFailure = (searchName == '听书' || searchName == 'Nghe sách') && progress.hasCursor;
     if (items.isEmpty && loaderFailure != null && !audioCursorAfterFailure) {
       throw loaderFailure;
     }
@@ -1061,7 +1061,7 @@ class HomeNotifier extends Notifier<HomeState> {
     _Attempt<_FetchedFeed> recommendation,
   ) => _assembleAllSources(
     recommendationFuture: Future.value(recommendation),
-    videoFuture: _attempt(_searchLoader('短剧')),
+    videoFuture: _attempt(_searchLoader('Phim ngắn')),
     manjuFuture: _attempt(_loadAllManju()),
     mangaFuture: _attempt(_mangaSearchLoader()),
     audioFuture: _attempt(_requestAudioSearch()),
@@ -1098,30 +1098,30 @@ class HomeNotifier extends Notifier<HomeState> {
           manju.error ??
           manga.error ??
           audio.error ??
-          StateError(initial ? '首页加载失败' : '首页分页失败');
+          StateError(initial ? '首页加载失败' : 'Phân trang trang chủ thất bại');
     }
 
     final manjuGroup = manju.value;
     final manjuItems = manjuGroup?.items ?? const <MediaItem>[];
     final mangaItems = _searchItems(
       manga.value ?? const <SearchTab>[],
-      '漫画',
+      'Truyện tranh',
       'manga',
     );
     final mangaProgress = _searchProgress(
       manga.value ?? const <SearchTab>[],
-      '漫画',
+      'Truyện tranh',
       mangaItems,
       offset: previous?.searchOffsets['漫画'] ?? 0,
     );
     final audioItems = _searchItems(
       audio.value ?? const <SearchTab>[],
-      '听书',
+      'Nghe sách',
       'audio',
     );
     final audioProgress = _searchProgress(
       audio.value ?? const <SearchTab>[],
-      '听书',
+      'Nghe sách',
       audioItems,
       offset: previous?.searchOffsets['听书'] ?? 0,
     );
@@ -1137,7 +1137,7 @@ class HomeNotifier extends Notifier<HomeState> {
         recommendation.value?.items ?? const <MediaItem>[];
     final videoItems = video.value == null
         ? const <MediaItem>[]
-        : _searchItems(video.value!, '短剧', 'video');
+        : _searchItems(video.value!, 'Phim ngắn', 'video');
     final nonAudioGroups = <List<MediaItem>>[
       recommendationItems,
       videoItems,
@@ -1153,7 +1153,7 @@ class HomeNotifier extends Notifier<HomeState> {
         items.isEmpty &&
         recommendationPage == null &&
         !audioProgress.hasCursor) {
-      throw recommendation.error ?? StateError('翻页失败');
+      throw recommendation.error ?? StateError('Lật trang thất bại');
     }
     final novelPage = recommendationPage?.searchPage ?? (initial ? 0 : null);
     return _FetchedFeed(
@@ -1229,8 +1229,8 @@ class HomeNotifier extends Notifier<HomeState> {
   /// fallback when the dedicated stream has no cards.
   Future<_AllManjuGroup> _loadManjuSearch({int offset = 0}) async {
     final tabs = await _manjuSearchLoader(offset: offset);
-    final items = _searchItems(tabs, '漫剧', 'manju');
-    final progress = _searchProgress(tabs, '漫剧', items, offset: offset);
+    final items = _searchItems(tabs, 'Truyện động', 'manju');
+    final progress = _searchProgress(tabs, 'Truyện động', items, offset: offset);
     return (
       items: items,
       searchOffset: progress.nextOffset,
@@ -1257,7 +1257,7 @@ class HomeNotifier extends Notifier<HomeState> {
   Future<_FetchedFeed> _loadNext(int tabIndex, _TabFeed feed) async {
     final identity = identityOf(tabIndex);
     final name = identity.name;
-    if (name == '全部') return _loadAllNext(feed);
+    if ((name == '全部' || name == 'Tất cả')) return _loadAllNext(feed);
 
     final kind = identity.kind;
     final searchName = identity.tabType == 2 ? '小说' : name;
@@ -1277,7 +1277,7 @@ class HomeNotifier extends Notifier<HomeState> {
           // 追加页同样要认领归属：拿回别的分类的下一页并追加进来，就是
           // 「听书」翻页后冒出一堆推荐/小说卡片的直接渠道。
           if (!_answersTab(page, tabType, kind)) {
-            throw StateError('响应不属于 tab_type=$tabType');
+            throw StateError('Phản hồi không thuộc tab_type=$tabType');
           }
 
           latestSessionId = page.sessionId ?? latestSessionId;
@@ -1315,8 +1315,8 @@ class HomeNotifier extends Notifier<HomeState> {
         // in which case the original error surfaces (see below).
         AppLog.w(
           'home',
-          'tab_type=$tabType 流翻页失败（offset=${feed.offset}），'
-              '改走搜索兜底: $loaderError',
+          'Lật trang luồng tab_type=$tabType thất bại (offset=${feed.offset}),'
+              'chuyển sang tìm kiếm dự phòng: $loaderError',
         );
         loaderFailure = loaderError;
       }
@@ -1332,8 +1332,8 @@ class HomeNotifier extends Notifier<HomeState> {
     final items = _searchItems(searchTabs, searchName, kind);
     AppLog.d(
       'home',
-      'tab=$tabIndex 搜索兜底 query=$searchName page=$pageNumber '
-          'buckets=${_searchBuckets(searchTabs)} 取到=${items.length}',
+      'Dự phòng tìm kiếm tab=$tabIndex query=$searchName page=$pageNumber'
+          'buckets=${_searchBuckets(searchTabs)} lấy được=${items.length}',
     );
     final progress = _searchProgress(
       searchTabs,
@@ -1341,14 +1341,14 @@ class HomeNotifier extends Notifier<HomeState> {
       items,
       offset: searchOffset,
     );
-    if (searchName == '听书') {
+    if ((searchName == '听书' || searchName == 'Nghe sách')) {
       AppLog.d(
         'home',
-        '听书搜索兜底 offset=$searchOffset items=${items.length} '
+        'Dự phòng tìm nghe sách offset=$searchOffset items=${items.length}'
             'next=${progress.nextOffset} hasMore=${progress.hasMore}',
       );
     }
-    final audioCursorAfterFailure = searchName == '听书' && progress.hasCursor;
+    final audioCursorAfterFailure = (searchName == '听书' || searchName == 'Nghe sách') && progress.hasCursor;
     if (items.isEmpty && loaderFailure != null && !audioCursorAfterFailure) {
       throw loaderFailure;
     }
@@ -1383,7 +1383,7 @@ class HomeNotifier extends Notifier<HomeState> {
     final audioOffset = feed.searchOffsets['听书'] ?? 0;
     return _assembleAllSources(
       recommendationFuture: _attempt(_loadNext(1, bookFeed)),
-      videoFuture: _attempt(_searchLoader('短剧', page: videoPage)),
+      videoFuture: _attempt(_searchLoader('Phim ngắn', page: videoPage)),
       manjuFuture: feed.manjuSearchExhausted
           ? Future.value(const _Attempt<_AllManjuGroup>.value(_emptyManjuGroup))
           : _attempt(_loadManjuSearch(offset: manjuOffset)),
@@ -1525,12 +1525,12 @@ class HomeNotifier extends Notifier<HomeState> {
     List<MediaItem> items, {
     required int offset,
   }) {
-    if (label != '漫剧' && label != '漫画' && label != '听书') {
+    if ((label != '漫剧' && label != 'Truyện động') && (label != '漫画' && label != 'Truyện tranh') && (label != '听书' && label != 'Nghe sách')) {
       return (hasMore: items.isNotEmpty, nextOffset: null, hasCursor: false);
     }
     for (final tab in separateManjuSearchTabs(tabs)) {
       final matchesLabel =
-          tab.title == label || (label == '听书' && tab.title == '有声');
+          tab.title == label || ((label == '听书' || label == 'Nghe sách') && tab.title == '有声');
       if (!matchesLabel || (tab.hasMore == null && tab.nextOffset == null)) {
         continue;
       }

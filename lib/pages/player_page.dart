@@ -146,8 +146,8 @@ class PlayerPage extends StatefulWidget {
 class _DramaDisabledPlayerState extends State<PlayerPage> {
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('短剧')),
-    body: const Center(child: Text('短剧功能已关闭，可在外观设置中开启。')),
+    appBar: AppBar(title: const Text('Phim ngắn')),
+    body: const Center(child: Text('Tính năng phim ngắn đang tắt, bật lại trong Cài đặt giao diện.')),
   );
 }
 
@@ -316,7 +316,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
             await (widget.contentLoader?.call(episode) ??
                 ApiClient.instance.content(
                   episode.itemId,
-                  tab: '短剧',
+                  tab: 'Phim ngắn',
                   mode: 'stream',
                   // 装了内置转码器就声明自己吃 bytevc2:核心才会把这一档的
                   // 地址给出来(#466),否则仍是原来的拒绝结论。
@@ -796,7 +796,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
           (sourceUri.scheme == 'http' || sourceUri.scheme == 'https') &&
           sourceUri.host.isNotEmpty;
       if (!isRemote && sourceUri?.scheme != 'file') {
-        throw const ApiException('获取播放地址失败');
+        throw const ApiException('Không lấy được địa chỉ phát');
       }
       trace.stage('releaseWait');
       await release;
@@ -1384,7 +1384,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
         onQualitySelected: widget.shortSeries
             ? (variant) {
                 // 官方 `bgw`：切换的 Toast 立即出，不等换流完成。
-                PlayerToast.show(context, '清晰度已成功切换至${variant.name}');
+                PlayerToast.show(context, 'Đã chuyển độ phân giải sang ${variant.name}');
                 unawaited(_switchVariant(variant));
               }
             : null,
@@ -1510,8 +1510,8 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
             key: ValueKey('player-loading-$generation'),
             label: waiting
                 ? widget.eps[_index].hasKnownIndex
-                      ? '正在加载第 ${_index + 1} 集'
-                      : '正在加载当前视频'
+                      ? 'Đang tải tập ${_index + 1}'
+                      : 'Đang tải video hiện tại'
                 : null,
             onRetry: retry,
           ),

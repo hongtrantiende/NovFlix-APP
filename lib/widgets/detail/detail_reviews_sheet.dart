@@ -139,7 +139,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
       if (!mounted) return;
       setState(() {
         _loading = false;
-        _error = '加载书评失败，点击重试';
+        _error = 'Tải đánh giá thất bại, nhấn để thử lại';
       });
     }
   }
@@ -175,7 +175,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        _total > 0 ? '全部书评 · $_total' : '全部书评',
+                        _total > 0 ? '全部书评 · $_total' : 'Mọi đánh giá',
                         style: TextStyle(
                           color: palette.ink,
                           fontSize: 18,
@@ -196,7 +196,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
                   ),
                 ),
                 IconButton(
-                  tooltip: '关闭',
+                  tooltip: 'Đóng',
                   onPressed: () => Navigator.pop(context),
                   icon: Icon(LucideIcons.x, color: palette.muted, size: 20),
                 ),
@@ -210,7 +210,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
                 ? HomeStateView(
                     key: const Key('detail_reviews_state'),
                     icon: LucideIcons.message_square,
-                    title: _error ?? '暂无书评',
+                    title: _error ?? 'Chưa có đánh giá',
                     actionLabel: _error != null ? '重试' : null,
                     actionIcon: _error != null ? LucideIcons.refresh_cw : null,
                     onAction: _error != null ? _loadMore : null,
@@ -254,7 +254,7 @@ class _DetailReviewsSheetState extends State<DetailReviewsSheet> {
           constraints: const BoxConstraints(minHeight: 44),
           child: Center(
             child: Text(
-              '加载更多',
+              'Tải thêm',
               style: TextStyle(fontSize: 12, height: 1.2, color: palette.muted),
             ),
           ),
