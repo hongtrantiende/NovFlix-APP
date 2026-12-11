@@ -1553,9 +1553,16 @@ class _VideoPlayerChromeState extends State<VideoPlayerChrome>
                         children: const [
                           Icon(Icons.swap_horiz, size: 16, color: Colors.white),
                           SizedBox(width: 4),
-                          Text(
-                            'Vuốt trái phải để chỉnh tiến độ',
-                            style: TextStyle(fontSize: 14, color: Colors.white),
+                          Flexible(
+                            child: Text(
+                              'Vuốt trái phải để chỉnh tiến độ',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: 14,
+                                color: Colors.white,
+                              ),
+                            ),
                           ),
                         ],
                       ),

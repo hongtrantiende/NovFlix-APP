@@ -437,7 +437,7 @@ extension _AudioListeningLayout on _AudioPageState {
     AudioIconAction(
       key: 'audio_shelf',
       icon: real ? LucideIcons.book_plus : LucideIcons.book_open_check,
-      label: c._inShelf ? '已在书架' : 'Thêm vào giá sách',
+      label: c._inShelf ? 'Đã ở giá sách' : 'Thêm vào giá sách',
       active: c._inShelf,
       onTap: _toggleShelf,
     ),

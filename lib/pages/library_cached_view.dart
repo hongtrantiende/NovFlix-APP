@@ -266,7 +266,9 @@ class _LibraryCachedViewState extends State<LibraryCachedView>
             SliverToBoxAdapter(
               child: TextButton(
                 onPressed: _reload,
-                child: Text('${snapshot.failedKinds.join('、')}缓存读取失败，点击重试'),
+                child: Text(
+                  '${snapshot.failedKinds.join(', ')} đọc bộ nhớ đệm thất bại, chạm để thử lại',
+                ),
               ),
             ),
           if (snapshot == null)

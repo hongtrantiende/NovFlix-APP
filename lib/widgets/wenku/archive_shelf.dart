@@ -541,7 +541,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                         ),
                         Semantics(
                           label:
-                              '第 ${index % widget.entries.length + 1} 本，共 ${widget.entries.length} 本${widget.repeatFill ? '，循环浏览' : ''}',
+                              'Quyển ${index % widget.entries.length + 1} / ${widget.entries.length}${widget.repeatFill ? ' · lướt vòng' : ''}',
                           child: ArchiveCode(
                             '${(index % widget.entries.length + 1).toString().padLeft(2, '0')} / ${widget.entries.length.toString().padLeft(2, '0')}',
                             decorative: false,
@@ -724,7 +724,7 @@ class ArchiveFileCarouselState extends State<ArchiveFileCarousel>
                 icon: direct
                     ? CupertinoIcons.play_fill
                     : CupertinoIcons.arrow_up_right,
-                label: direct ? (read ? '继续阅读' : 'Bắt đầu đọc') : 'Xem chi tiết',
+                label: direct ? (read ? 'Đọc tiếp' : 'Bắt đầu đọc') : 'Xem chi tiết',
                 onPressed: () => _open(_pose.focus.round()),
               ),
             ),

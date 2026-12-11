@@ -344,7 +344,7 @@ class _ReaderClassicControlsState extends State<ReaderClassicControls> {
           child: Semantics(
             key: const ValueKey('reader-classic-chapter-seek-semantics'),
             label: 'Chọn chương toàn sách',
-            value: count == 0 ? '没有章节' : 'Chương ${index + 1} / tổng $count chương',
+            value: count == 0 ? 'Chưa có chương' : 'Chương ${index + 1} / tổng $count chương',
             increasedValue: count == 0
                 ? null
                 : 'Chương ${(index + 2).clamp(1, count)} / tổng $count chương',

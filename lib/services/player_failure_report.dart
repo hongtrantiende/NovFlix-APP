@@ -57,16 +57,16 @@ class PlayerFailureReport {
       duringPlayback ? 'playback' : sample?.failureStage ?? 'other';
 
   String get stageLabel => switch (stage) {
-    'address' => '获取播放地址',
-    'releaseWait' => '释放上一播放器',
-    'history' => '读取播放进度',
-    'pagingBeforeCreate' || 'pagingBeforePlay' => '等待切集',
-    'create' => '创建播放器',
-    'initialize' => '初始化播放器',
-    'autoplayWait' => '等待播放',
-    'firstFrame' => '等待首帧',
-    'playback' => '播放中',
-    _ => '未知阶段',
+    'address' => 'Lấy địa chỉ phát',
+    'releaseWait' => 'Giải phóng trình phát trước',
+    'history' => 'Đọc tiến độ phát',
+    'pagingBeforeCreate' || 'pagingBeforePlay' => 'Chờ chuyển tập',
+    'create' => 'Tạo trình phát',
+    'initialize' => 'Khởi tạo trình phát',
+    'autoplayWait' => 'Chờ phát',
+    'firstFrame' => 'Chờ khung hình đầu',
+    'playback' => 'Đang phát',
+    _ => 'Giai đoạn không rõ',
   };
 
   String get summary => [
@@ -98,8 +98,8 @@ class PlayerFailureReport {
       'Chẩn đoán phát — Thập Cẩm Phố',
       'Phiên bản ứng dụng: $version',
       if (Platform.isAndroid)
-        '设备：${_safeText(environment['model'] as String? ?? 'Chưa lấy')}',
-      '系统：${_safeText(environment['system'] as String? ?? '${Platform.operatingSystem} ${Platform.operatingSystemVersion}')}',
+        'Thiết bị: ${_safeText(environment['model'] as String? ?? 'Chưa lấy')}',
+      'Hệ thống: ${_safeText(environment['system'] as String? ?? '${Platform.operatingSystem} ${Platform.operatingSystemVersion}')}',
       'Thời điểm lỗi: ${time.toIso8601String()}',
       'Tác phẩm: $title',
       'ID tác phẩm: $bookId',

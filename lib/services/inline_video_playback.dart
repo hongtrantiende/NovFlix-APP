@@ -163,7 +163,7 @@ class InlineVideoPlayback {
 
   /// The tab a directory/content request must use. Only one activation runs at
   /// a time, so a single field is enough for the shared address cache loader.
-  String _tab = 'Phim ngắn';
+  String _tab = '短剧';
 
   final Map<String, List<Chapter>> _directories = {};
 
@@ -331,7 +331,7 @@ class InlineVideoPlayback {
     }
     final generation = ++_generation;
     final contentId = series.seriesId ?? series.id;
-    final tab = series.kind == 'manju' ? '漫剧' : 'Phim ngắn';
+    final tab = series.kind == 'manju' ? '漫剧' : '短剧';
     // The drama being left still belongs to the old player, so its progress is
     // captured before the state below is replaced. Writes queue behind each
     // other per store, so the next read still sees this entry.
@@ -626,7 +626,7 @@ class InlineVideoPlayback {
     if (_disposed) return;
     final generation = _generation;
     final contentId = nextSeries.seriesId ?? nextSeries.id;
-    final tab = nextSeries.kind == 'manju' ? '漫剧' : 'Phim ngắn';
+    final tab = nextSeries.kind == 'manju' ? '漫剧' : '短剧';
     try {
       final episodes = await _episodesFor(contentId, tab, nextSeries);
       if (_disposed || generation != _generation || episodes.isEmpty) return;

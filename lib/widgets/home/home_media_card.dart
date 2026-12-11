@@ -13,11 +13,11 @@ import 'home_design.dart';
 import '../shelf/shelf_cover_image.dart' show applyThemeCoverStyle;
 
 String homeKindLabel(String kind) => switch (kind) {
-  'video' => '短剧',
-  'manju' => '漫剧',
-  'manga' => '漫画',
-  'audio' => '听书',
-  _ => '小说',
+  'video' => 'Phim ngắn',
+  'manju' => 'Truyện động',
+  'manga' => 'Truyện tranh',
+  'audio' => 'Nghe sách',
+  _ => 'Tiểu thuyết',
 };
 
 IconData homeKindIcon(String kind) => switch (kind) {

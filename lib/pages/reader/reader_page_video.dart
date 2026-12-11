@@ -70,7 +70,7 @@ extension _ReaderPageVideo on _ReaderPageState {
       });
       final episodes = await loadVideoCatalogue(
         seriesId: seriesId,
-        tab: 'Phim ngắn',
+        tab: '短剧',
         loader: () => parseDirectoryAsync(directory),
       );
       if (episodes.isEmpty) throw const ApiException('Chưa có tập chuyển thể để phát');

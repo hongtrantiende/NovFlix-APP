@@ -61,13 +61,19 @@ class DetailCastRow extends StatelessWidget {
       children: [
         Row(
           children: [
-            Text(
-              'Diễn viên',
-              style: TextStyle(
-                color: palette.ink,
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                letterSpacing: -0.2,
+            // Nhãn Việt dài hơn chữ Hán: ở cỡ chữ lớn hàng đầu dễ tràn, nên cho
+            // tiêu đề co trước, số lượng vẫn giữ nguyên bên phải.
+            Flexible(
+              child: Text(
+                'Diễn viên',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  color: palette.ink,
+                  fontSize: 15,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: -0.2,
+                ),
               ),
             ),
             const SizedBox(width: 8),
@@ -118,7 +124,7 @@ class _CastTile extends StatelessWidget {
           ),
           const SizedBox(height: 7),
           Text(
-            member.actor.isEmpty ? '未知' : member.actor,
+            member.actor.isEmpty ? 'Chưa rõ' : member.actor,
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,

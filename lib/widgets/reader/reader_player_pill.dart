@@ -32,7 +32,7 @@ class ReaderPlayerPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final label = playing ? '暂停播放' : 'Tiếp tục phát';
+    final label = playing ? 'Tạm dừng' : 'Tiếp tục phát';
     // 页脚位（weak）以前是无底 + 半透明深字，在正文上常常糊成一片、看起来
     // 像「没有背景」。统一给胶囊实底，弱态也用实色字，深底上才读得清。
     final foreground = preset.playerText;

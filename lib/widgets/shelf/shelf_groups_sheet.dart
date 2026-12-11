@@ -405,7 +405,7 @@ class _GroupNameSheetState extends State<_GroupNameSheet> {
       mainAxisSize: MainAxisSize.min,
       children: [
         ArchiveSection(
-          title: widget.id == null ? '新建分类' : 'Đổi tên nhóm',
+          title: widget.id == null ? 'Tạo nhóm mới' : 'Đổi tên nhóm',
           code: 'LIBRARY / CATEGORY',
         ),
         const SizedBox(height: 20),

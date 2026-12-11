@@ -295,9 +295,15 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
             // 版式稿的倒序图标是 Lucide 双箭头（#i-sort）。
             Icon(LucideIcons.arrow_up_down, size: 14, color: color),
             const SizedBox(width: 2),
-            Text(
-              'Đảo ngược',
-              style: TextStyle(fontSize: 12, height: 1.5, color: color),
+            // 越南语「Đảo ngược」比中文「倒序」宽一倍多，窄屏大字号下必须
+            // 允许收缩，否则整行（分段条 + 倒序钮）会溢出。
+            Flexible(
+              child: Text(
+                'Đảo ngược',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 12, height: 1.5, color: color),
+              ),
             ),
           ],
         ),
@@ -381,7 +387,7 @@ class _SeriesDetailEpisodesState extends State<SeriesDetailEpisodes> {
         : (cardMode && !palette.eink ? palette.soft : palette.surface);
     return Semantics(
       key: ValueKey('series-episode-$index'),
-      label: episode.hasKnownIndex ? '第 ${index + 1} 集' : 'Video hiện tại',
+      label: episode.hasKnownIndex ? 'Tập ${index + 1}' : 'Video hiện tại',
       button: true,
       selected: isCurrent,
       enabled: !episode.disabled,

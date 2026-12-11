@@ -183,7 +183,7 @@ class _DesktopHotkeyRecorderDialogState
       onKeyEvent: _handleKeyEvent,
       child: AlertDialog(
         scrollable: true,
-        title: Text(widget.playback ? '设置全局播放/暂停快捷键' : 'Đặt phím ẩn nhanh'),
+        title: Text(widget.playback ? 'Đặt phím phát/tạm dừng toàn cục' : 'Đặt phím ẩn nhanh'),
         content: SizedBox(
           width: 360,
           child: Column(

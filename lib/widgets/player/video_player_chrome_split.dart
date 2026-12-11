@@ -449,7 +449,7 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
               sideBySide: !vertical,
             ),
       child: Semantics(
-        label: vertical ? '上下拖动调整分屏比例，点击收起' : 'Kéo trái phải để chỉnh tỉ lệ chia màn hình, nhấn để thu',
+        label: vertical ? 'Kéo trên dưới để chỉnh tỉ lệ chia màn hình, nhấn để thu' : 'Kéo trái phải để chỉnh tỉ lệ chia màn hình, nhấn để thu',
         child: MouseRegion(
           cursor: vertical
               ? SystemMouseCursors.resizeRow
@@ -651,7 +651,7 @@ extension _VideoPlayerChromeSplit on _VideoPlayerChromeState {
                     _playbackRequested
                         ? Icons.pause_rounded
                         : Icons.play_arrow_rounded,
-                    _playbackRequested ? '暂停' : 'Phát',
+                    _playbackRequested ? 'Tạm dừng' : 'Phát',
                     _togglePlayback,
                   ),
                   if (widget.episodes.length > 1)

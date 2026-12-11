@@ -114,9 +114,9 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
             : switch (error) {
                 FormatException() => error.message,
                 StateError() => error.message,
-                PlatformException() => error.message ?? '文件操作失败，请重试',
-                MissingPluginException() => '当前运行环境不支持系统文件选择器',
-                _ => '无法完成操作，请确认本机数据已加载、存储空间充足后重试',
+                PlatformException() => error.message ?? 'Thao tác tệp thất bại, hãy thử lại',
+                MissingPluginException() => 'Môi trường hiện tại không hỗ trợ hộp chọn tệp hệ thống',
+                _ => 'Không hoàn tất được, hãy xác nhận dữ liệu máy đã nạp và còn đủ dung lượng',
               };
       });
     } finally {
@@ -243,7 +243,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
     });
   }
 
-  Future<void> _pick() => _run('请选择备份文件，读取后会显示预览…', () async {
+  Future<void> _pick() => _run('Hãy chọn tệp sao lưu, sau khi đọc sẽ hiện xem trước…', () async {
     setState(() => _preview = null);
     final backup = await _service.pick();
     if (!mounted) return;
@@ -433,7 +433,7 @@ class _LibraryBackupPageState extends State<LibraryBackupPage> {
         key: const ValueKey('backup-fanqie'),
         icon: LucideIcons.book_open,
         title: 'Nhập giá sách Fanqie',
-        subtitle: isLinuxDesktop ? '仅支持已保存的番茄历史 JSON 文件' : 'Đăng nhập web, lần thu gần nhất và tệp lịch sử bản cũ',
+        subtitle: isLinuxDesktop ? 'Chỉ hỗ trợ tệp JSON lịch sử đã lưu' : 'Đăng nhập web, lần thu gần nhất và tệp lịch sử bản cũ',
         enabled: enabled,
         onTap: () => Navigator.push(
           context,

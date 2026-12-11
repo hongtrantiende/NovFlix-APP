@@ -70,7 +70,7 @@ void main() {
         find.byKey(const ValueKey('windows-player-search')),
         findsOneWidget,
       );
-      expect(find.text('第1集'), findsOneWidget);
+      expect(find.text('Tập 1'), findsOneWidget);
       expect(
         find.byKey(const Key('windows-player-video-surface')),
         findsOneWidget,
@@ -84,11 +84,11 @@ void main() {
                 .height,
         closeTo(9 / 16, .01),
       );
-      expect(find.byTooltip('收起面板'), findsOneWidget);
+      expect(find.byTooltip('Thu bảng điều khiển'), findsOneWidget);
       expect(find.byKey(const ValueKey('desktop-nav-pane')), findsOneWidget);
       final drawer = find.byKey(const Key('windows-hongguo-player-drawer'));
       await tester.tap(
-        find.descendant(of: drawer, matching: find.textContaining('评论 952')),
+        find.descendant(of: drawer, matching: find.textContaining('Bình luận 952')),
       );
       await tester.pump();
       expect(find.byType(PlayletCommentPanel), findsOneWidget);
@@ -97,15 +97,15 @@ void main() {
       );
       expect(comments.seriesId, 'series-1');
       expect(comments.embedded, isTrue);
-      await tester.tap(find.byTooltip('收起面板'));
+      await tester.tap(find.byTooltip('Thu bảng điều khiển'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip('展开面板'));
+      await tester.tap(find.byTooltip('Mở bảng'));
       await tester.pump();
       expect(find.byType(PlayletCommentPanel), findsOneWidget);
-      await tester.tap(find.text('弹幕').last);
+      await tester.tap(find.text('Bình luận chạy').last);
       await tester.pump();
-      expect(find.text('当前已加载弹幕'), findsOneWidget);
-      await tester.tap(find.text('选集').last);
+      expect(find.text('Bình luận chạy đã tải'), findsOneWidget);
+      await tester.tap(find.text('Chọn tập').last);
       await tester.pumpAndSettle();
       final episode = find.byKey(const ValueKey('windows-player-episode-1'));
       expect(episode, findsOneWidget);

@@ -173,7 +173,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
   Future<void> _clear([CachedBook? book]) async {
     final confirmed = await showSettingsConfirmDialog(
       context: context,
-      title: book == null ? '清空全部章节缓存' : 'Xóa bộ nhớ đệm của sách này',
+      title: book == null ? 'Xóa toàn bộ cache chương' : 'Xóa bộ nhớ đệm của sách này',
       message: 'Dọn nội dung, minh họa và mục lục đã lưu. Lịch sử đọc và cài đặt kiểu chữ vẫn giữ.',
       confirmLabel: 'Xóa',
       destructive: true,
@@ -350,7 +350,7 @@ class _CachedBooksPageState extends State<CachedBooksPage> {
         if (progress != null)
           IconButton(
             key: Key('cached_book_export_$bookId'),
-            tooltip: progress.writing ? '正在保存文件' : 'Hủy xuất',
+            tooltip: progress.writing ? 'Đang lưu tệp' : 'Hủy xuất',
             onPressed: progress.canCancel ? _cancelExport : null,
             icon: SizedBox.square(
               dimension: 20,

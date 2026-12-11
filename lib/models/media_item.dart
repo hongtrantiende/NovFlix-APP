@@ -1195,6 +1195,8 @@ String serverTabName(String label) => switch (label) {
   'Đề xuất' => '推荐',
   'Gần đây' => '最近',
   'Yêu thích' => '收藏',
+  'Video' => '视频',
+  'Truyện ngắn' => '短篇',
   _ => label,
 };
 

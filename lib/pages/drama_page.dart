@@ -176,8 +176,11 @@ final ValueNotifier<bool> dramaLightPageNotifier = ValueNotifier<bool>(false);
 /// 返回 null（宁可不显示，也不要放一个点了没反应的频道）。
 DramaChannel? serverChannelOf(ChannelTab tab) {
   // 服务端没给名字时用官方同义的中文兜底，避免出现空标签。
-  String label(String fallback) =>
-      tab.title.trim().isEmpty ? fallback : tab.title;
+  // 给了名字的走越南语对照表（推荐→Đề xuất），服务端自造的名字原样显示。
+  String label(String fallback) {
+    final title = tab.title.trim();
+    return title.isEmpty ? fallback : appTabName(title);
+  }
   switch (tab.type) {
     case kChannelVideoFeed:
       return DramaChannel(
@@ -2345,7 +2348,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
                   shortSeries: true,
                   onSelectEpisode: (index) =>
                       _inline.activate(item, startEpisodeIndex: index),
-                  onError: (_) => _inline.error.value = '播放失败，请重试',
+                  onError: (_) => _inline.error.value = 'Phát thất bại, hãy thử lại',
                   series: PlayerSeriesChromeMeta(
                     seriesTitle: item.title,
                     synopsis: item.intro,
@@ -2409,16 +2412,23 @@ class _DramaPageState extends ConsumerState<DramaPage>
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      TextButton.icon(
-                        style: TextButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          disabledForegroundColor: Colors.white38,
+                      Flexible(
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            disabledForegroundColor: Colors.white38,
+                          ),
+                          onPressed: _screenIndex > 0
+                              ? () => _desktopNextDrama(items, -1)
+                              : null,
+                          icon: const Icon(Icons.keyboard_arrow_up),
+                          // Nhãn Việt dài hơn nhiều: co lại thay vì tràn hàng.
+                          label: const Text(
+                            'Nội dung trước (Page Up)',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                        onPressed: _screenIndex > 0
-                            ? () => _desktopNextDrama(items, -1)
-                            : null,
-                        icon: const Icon(Icons.keyboard_arrow_up),
-                        label: const Text('Nội dung trước (Page Up)'),
                       ),
                       const SizedBox(width: 20),
                       Container(
@@ -2439,16 +2449,22 @@ class _DramaPageState extends ConsumerState<DramaPage>
                         ),
                       ),
                       const SizedBox(width: 20),
-                      TextButton.icon(
-                        style: TextButton.styleFrom(
-                          foregroundColor: Colors.white,
-                          disabledForegroundColor: Colors.white38,
+                      Flexible(
+                        child: TextButton.icon(
+                          style: TextButton.styleFrom(
+                            foregroundColor: Colors.white,
+                            disabledForegroundColor: Colors.white38,
+                          ),
+                          onPressed: _screenIndex + 1 < items.length
+                              ? () => _desktopNextDrama(items, 1)
+                              : null,
+                          icon: const Icon(Icons.keyboard_arrow_down),
+                          label: const Text(
+                            'Nội dung sau (Page Down)',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                        onPressed: _screenIndex + 1 < items.length
-                            ? () => _desktopNextDrama(items, 1)
-                            : null,
-                        icon: const Icon(Icons.keyboard_arrow_down),
-                        label: const Text('Nội dung sau (Page Down)'),
                       ),
                     ],
                   ),
@@ -2493,7 +2509,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
     if (!mounted) return;
     _modalOpen = true;
     final contentId = item.seriesId ?? item.id;
-    final tab = item.kind == 'manju' ? '漫剧' : 'Phim ngắn';
+    final tab = item.kind == 'manju' ? '漫剧' : '短剧';
     try {
       final loader = widget.directoryLoader;
       // `tab` is a named parameter of the client, so the real call passes it by
@@ -2581,7 +2597,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
                   ? null
                   : (sid) => widget.directoryLoader!(
                       sid,
-                      item.kind == 'manju' ? '漫剧' : 'Phim ngắn',
+                      item.kind == 'manju' ? '漫剧' : '短剧',
                     ),
               historyStore: widget.historyStore,
               seriesLoader: widget.seriesDetailLoader,
@@ -2637,7 +2653,7 @@ class _DramaPageState extends ConsumerState<DramaPage>
             kind: entry.kind,
             author: '',
             badge: '',
-            ep: entry.episodeCount > 0 ? '共 ${entry.episodeCount} 集' : '',
+            ep: entry.episodeCount > 0 ? '${entry.episodeCount} tập' : '',
           ),
         ),
       );
@@ -2733,6 +2749,13 @@ class _TopBarState extends State<_TopBar> {
   /// 每个频道 tab 的预留宽度（首页选中态字体 + padding × 2）。
   /// 缓存后 build 阶段不再为每个 tab 创建/销毁 TextPainter。
   List<double> _reservedWidths = const [];
+
+  /// 当前生效的标签宽度（[_reservedWidths] 按本帧可用宽度调整后的结果）。
+  /// 下划线宽度跟着它走，否则缩字号之后 underline 会比文字宽。
+  List<double> _layoutWidths = const [];
+
+  /// 字号还能缩到多小；再小就宁可横向滚动（首页 17sp × 0.62 ≈ 10.5sp）。
+  static const double _minLabelScale = 0.62;
   double? _stripViewport;
 
   @override
@@ -2814,7 +2837,8 @@ class _TopBarState extends State<_TopBar> {
     ];
   }
 
-  /// 手机端放得下时均分可用宽度；窄屏、大字号仍使用自然宽度横向滚动。
+  /// 手机端放得下时均分可用宽度；越南语的长标签按同一比例缩字号，
+  /// 只有缩到不可读时才使用自然宽度横向滚动。
   Widget _buildChannelStrip(BuildContext context, BoxConstraints constraints) {
     final count = _reservedWidths.length;
     final available = constraints.maxWidth - ClassicHomeTabBar.sidePadding * 2;
@@ -2824,10 +2848,38 @@ class _TopBarState extends State<_TopBar> {
         cellWidth.isFinite &&
         cellWidth > 0 &&
         _reservedWidths.every((width) => width <= cellWidth);
-    final widths = spread
-        ? List<double>.filled(count, cellWidth)
-        : _reservedWidths;
-    final gap = spread ? 0.0 : ClassicHomeTabBar.tabSpacing;
+    // 每格左右各 6dp 的内边距不参与缩放，只有文字宽度缩。
+    final gutter = _ChannelTab._labelPadding * 2;
+    final needed = _reservedWidths.fold<double>(0.0, (a, b) => a + b);
+    final textWidth = needed - gutter * count;
+    final shrink = !isWindowsDesktop &&
+            cellWidth > 0 &&
+            textWidth > 0
+        ? (available - gutter * count) / textWidth
+        : null;
+    var widths = spread ? List<double>.filled(count, cellWidth) : _reservedWidths;
+    var scale = 1.0;
+    // 只有「缩字号也装不下」才滚动；其余三种排布都铺满整行、间距为 0。
+    // 桌面端不做自适应排布，仍旧用自然宽度 + 固定间距。
+    var scrolls = isWindowsDesktop;
+    if (!spread && !isWindowsDesktop && cellWidth > 0) {
+      if (needed <= available) {
+        // 长度不齐（中文 2 字与越南语 11 字混排）：自然宽度 + 瓜分剩余，
+        // 整条仍然铺满，不会挤在左边。
+        final extra = (available - needed) / count;
+        widths = [for (final width in _reservedWidths) width + extra];
+      } else if (shrink != null && shrink >= _minLabelScale) {
+        scale = shrink;
+        widths = [
+          for (final width in _reservedWidths)
+            (width - gutter) * scale + gutter,
+        ];
+      } else {
+        scrolls = true;
+      }
+    }
+    final gap = scrolls ? ClassicHomeTabBar.tabSpacing : 0.0;
+    _layoutWidths = widths;
     // 标签和下划线使用同一帧的布局宽度；选中字号变化不会移动中心。
     _tabCentres = SlidingTabStrip.centres(widths, gap: gap);
     if (_stripViewport != constraints.maxWidth) {
@@ -2855,6 +2907,7 @@ class _TopBarState extends State<_TopBar> {
                   selected: index == widget.selected,
                   light: widget.light,
                   width: widths[index],
+                  scale: scale,
                   onTap: () => widget.onSelect(index),
                 ),
               ],
@@ -2891,9 +2944,9 @@ class _TopBarState extends State<_TopBar> {
   /// Scales with the reserved tab widths so longer labels (e.g. 漫剧) get
   /// a proportionally longer underline. Lerp smoothly between tabs.
   double _indicatorWidthAt(double position) {
-    if (_reservedWidths.isEmpty) return _indicatorMinWidth;
+    if (_layoutWidths.isEmpty) return _indicatorMinWidth;
     return SlidingTabStrip.indicatorWidth(
-      widths: _reservedWidths,
+      widths: _layoutWidths,
       position: position,
       ratio: 0.5,
       min: _indicatorMinWidth,
@@ -2932,9 +2985,14 @@ class _TopBarState extends State<_TopBar> {
       final viewStart = position.pixels;
       final viewEnd = viewStart + position.viewportDimension;
       if (tabLeft >= viewStart && tabRight <= viewEnd) return;
+      // 标签比视口还宽（240dp + 大字号下的越南语长标签）时，居中会把两头都
+      // 裁掉；这种情况贴起始边，至少保证选中项从可见区第一像素开始。
+      final alignment = tabBox.size.width > position.viewportDimension
+          ? 0.0
+          : 0.5;
       Scrollable.ensureVisible(
         target,
-        alignment: 0.5,
+        alignment: alignment,
         duration: animate ? const Duration(milliseconds: 220) : Duration.zero,
         curve: Curves.easeOutCubic,
       );
@@ -3116,12 +3174,17 @@ class _ChannelTab extends StatelessWidget {
   /// 按选中字体预留固定宽度，文字缩放时保持标签中心不变。
   final double width;
 
+  /// 整条共用的字号缩放（见 `_TopBarState._buildChannelStrip`）：中文标签
+  /// 是 1.0，窄屏上的越南语长标签一起变小，字号差仍然保持 17/15 的比例。
+  final double scale;
+
   const _ChannelTab({
     super.key,
     required this.label,
     required this.selected,
     required this.onTap,
     required this.width,
+    required this.scale,
     this.light = false,
   });
 
@@ -3164,7 +3227,9 @@ class _ChannelTab extends StatelessWidget {
                       duration: duration,
                       curve: Curves.easeOutCubic,
                       style: TextStyle(
-                        fontSize: selected ? _selectedSize : _unselectedSize,
+                        fontSize:
+                            (selected ? _selectedSize : _unselectedSize) *
+                            scale,
                         height: 1,
                         fontWeight: selected
                             ? FontWeight.w700
@@ -3743,15 +3808,17 @@ class _MuteHintState extends State<_MuteHint> {
                   ),
                   if (_expanded) const SizedBox(width: 6),
                   if (_expanded)
-                    const Text(
-                      'Bỏ tắt tiếng',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.white,
-                        fontWeight: FontWeight.w500,
-                        height: 1.1,
+                    const Flexible(
+                      child: Text(
+                        'Bỏ tắt tiếng',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: Colors.white,
+                          fontWeight: FontWeight.w500,
+                          height: 1.1,
+                        ),
                       ),
                     ),
                   if (_expanded) const SizedBox(width: 10),
@@ -4107,7 +4174,12 @@ class _InfoPanelState extends State<_InfoPanel> {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _EpisodePill(item: item, onTap: widget.onFullscreen!),
+                Flexible(
+                  child: _EpisodePill(
+                    item: item,
+                    onTap: widget.onFullscreen!,
+                  ),
+                ),
                 if (widget.onQuickCatalog != null) ...[
                   const SizedBox(width: 8),
                   _QuickCatalogButton(onTap: widget.onQuickCatalog!),
@@ -4264,7 +4336,7 @@ class _EpisodePill extends StatelessWidget {
     final count = int.tryParse(item.ep) ?? 0;
     // `nk3.c.d()`：episodeCnt > 1 → `@string/e7v`=「观看全集·%s集」，
     // 否则 `@string/e7w`=「观看全片」。
-    final label = count > 1 ? '观看全集·$count集' : 'Xem trọn bộ';
+    final label = count > 1 ? 'Trọn bộ · $count tập' : 'Trọn bộ';
     return GestureDetector(
       key: const Key('drama_episode_pill'),
       onTap: onTap,
@@ -4290,13 +4362,17 @@ class _EpisodePill extends StatelessWidget {
           children: [
             const Icon(LucideIcons.play, size: 12, color: Colors.white),
             const SizedBox(width: 6),
-            Text(
-              label,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                letterSpacing: 0.2,
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  fontSize: 13,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                  letterSpacing: 0.2,
+                ),
               ),
             ),
           ],
@@ -4515,10 +4591,14 @@ class _SwipeUpHint extends StatelessWidget {
                 fit: BoxFit.contain,
               ),
               const SizedBox(width: 4),
-              const Text(
-                'Vuốt lên để xem thêm video',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: Colors.white),
+              const Flexible(
+                child: Text(
+                  'Vuốt lên để xem thêm video',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontSize: 14, color: Colors.white),
+                ),
               ),
             ],
           ),
@@ -4985,7 +5065,7 @@ class _BrowseCard extends StatelessWidget {
   String? get _subtitle {
     final cats = item.categories.take(2).join('·');
     final ep = item.ep.trim();
-    final epText = RegExp(r'^\d+$').hasMatch(ep) ? '$ep集' : ep;
+    final epText = RegExp(r'^\d+$').hasMatch(ep) ? '$ep tập' : ep;
     final parts = [if (cats.isNotEmpty) cats, if (epText.isNotEmpty) epText];
     if (parts.isEmpty) return null;
     return parts.join('·');
@@ -5229,25 +5309,26 @@ class _LocalListState extends State<_LocalList> {
   /// 官方 `Ee()`（编辑头标题）在 DynamicComicContentTypeCompatConfig（线上开）
   /// 下的取值：全部→视频、短剧、漫剧、其他视频。
   String get _filterTitle => switch (_filter) {
-    'other' => '其他视频',
-    'manju' => '漫剧',
-    'video' => '短剧',
-    _ => '视频',
+    'other' => 'Video khác',
+    'manju' => 'Truyện động',
+    'video' => 'Phim ngắn',
+    _ => 'Video',
   };
 
   /// 收藏频道官方 `ye()`：全部→「全部」（与最近不同，最近是「视频」）。
   String get _shelfFilterTitle => switch (_filter) {
-    'manju' => '漫剧',
-    'video' => '短剧',
-    'other' => '视频',
-    _ => '全部',
+    'manju' => 'Truyện động',
+    'video' => 'Phim ngắn',
+    'other' => 'Video',
+    _ => 'Tất cả',
   };
 
   /// 官方 `De()`/`xe()`（已选择后缀）：漫剧/短剧，其余一律「视频」。
+  /// 这里是短剧筛选行的量词短语，用小写以保持句子自然。
   String get _selectionSuffix => switch (_filter) {
-    'manju' => '漫剧',
-    'video' => '短剧',
-    _ => '视频',
+    'manju' => 'truyện động',
+    'video' => 'phim ngắn',
+    _ => 'video',
   };
 
   @override
@@ -5270,11 +5351,11 @@ class _LocalListState extends State<_LocalList> {
           };
           final editingList = _editing && filtered.isNotEmpty;
           final empty = _HistoryEmpty(
-            key: Key('drama_${widget.channel.label}_empty'),
+            key: Key(fromShelf ? 'drama_shelf_empty' : 'drama_recent_empty'),
             // 官方空态：最近「暂无浏览历史」；收藏 = 「暂无」+f()+「内容」。
-            message: fromShelf ? '暂无收藏内容' : 'Chưa có lịch sử xem',
+            message: fromShelf ? 'Chưa có nội dung đã yêu thích' : 'Chưa có lịch sử xem',
             onFind: widget.onFind,
-            buttonLabel: fromShelf ? '找视频' : 'Tìm phim ngắn',
+            buttonLabel: fromShelf ? 'Tìm video' : 'Tìm phim ngắn',
           );
           // 桌面端跟看剧/漫剧同口径铺列（[dramaDesktopColumns]，行距也放到
           // 16）；手机保持官方的双列 8dp。原先这里恒写 2 列，桌面上两列会被
@@ -5287,7 +5368,7 @@ class _LocalListState extends State<_LocalList> {
           final body = filtered.isEmpty
               ? empty
               : GridView.builder(
-                  key: Key('drama_${widget.channel.label}_grid'),
+                  key: Key(fromShelf ? 'drama_shelf_grid' : 'drama_recent_grid'),
                   // 官方 staggered 网格间距（`j0`）：左右 12dp、行/列间距 8dp。
                   padding: EdgeInsets.fromLTRB(
                     desktopGrid && isWindowsDesktop ? 20 : 12,
@@ -5313,7 +5394,7 @@ class _LocalListState extends State<_LocalList> {
                     final item = filtered[index];
                     return _HistoryCard(
                       key: ValueKey(
-                        'drama_local_${widget.channel.label}_${item.id}',
+                        'drama_local_${item.id}',
                       ),
                       item: item,
                       editing: editingList,
@@ -5453,30 +5534,41 @@ class _LocalListState extends State<_LocalList> {
         child: Stack(
           children: [
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                GestureDetector(
-                  key: const Key('drama_recent_select_all'),
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () => setState(() {
-                    if (allSelected) {
-                      _selected.clear();
-                    } else {
-                      _selected
-                        ..clear()
-                        ..addAll(filtered.map(_keyOf));
-                    }
-                  }),
-                  child: Text(
-                    allSelected ? '取消全选' : 'Chọn tất cả',
-                    style: TextStyle(fontSize: 16, color: palette.ink),
+                Flexible(
+                  child: GestureDetector(
+                    key: const Key('drama_recent_select_all'),
+                    behavior: HitTestBehavior.opaque,
+                    onTap: () => setState(() {
+                      if (allSelected) {
+                        _selected.clear();
+                      } else {
+                        _selected
+                          ..clear()
+                          ..addAll(filtered.map(_keyOf));
+                      }
+                    }),
+                    // Nhãn Việt dài hơn chữ Hán khá nhiều: thu chữ xuống thay
+                    // vì cắt đuôi để người dùng vẫn đọc trọn hai vế của hàng này.
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả',
+                        maxLines: 1,
+                        style: TextStyle(fontSize: 16, color: palette.ink),
+                      ),
+                    ),
                   ),
                 ),
-                const Spacer(),
+                const SizedBox(width: 12),
                 GestureDetector(
                   behavior: HitTestBehavior.opaque,
                   onTap: () => _setEditing(false),
                   child: Text(
                     'Hoàn tất',
+                    maxLines: 1,
                     style: TextStyle(fontSize: 16, color: palette.ink),
                   ),
                 ),
@@ -5543,7 +5635,7 @@ class _LocalListState extends State<_LocalList> {
               if (!fromShelfEdit) ...[
                 _barAction(
                   key: const Key('drama_recent_follow'),
-                  label: _filter == 'manju' ? '追漫' : 'Theo dõi phim',
+                  label: _filter == 'manju' ? 'Theo dõi truyện động' : 'Theo dõi phim',
                   color: palette.ink,
                   enabled: enabled,
                   onTap: enabled
@@ -5614,7 +5706,7 @@ class _LocalListState extends State<_LocalList> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(_filter == 'manju' ? '追漫后可在书架找到该漫剧' : 'Theo dõi phim sẽ thấy trên giá sách'),
+        content: Text(_filter == 'manju' ? 'Theo dõi truyện động sẽ thấy trên giá sách' : 'Theo dõi phim sẽ thấy trên giá sách'),
       ),
     );
     Timer(const Duration(milliseconds: 300), () {
@@ -5676,7 +5768,7 @@ class _LocalListState extends State<_LocalList> {
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(SnackBar(content: Text(removed > 0 ? '删除成功' : 'Xóa thất bại')));
+    ).showSnackBar(SnackBar(content: Text(removed > 0 ? 'Đã xóa' : 'Xóa thất bại')));
     // 官方删除两条路径都在 500ms 后退编辑（`ThreadUtils.postInForeground(500)`）。
     Timer(const Duration(milliseconds: 500), () {
       if (mounted) _setEditing(false);

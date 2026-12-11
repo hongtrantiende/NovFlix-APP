@@ -161,7 +161,7 @@ class _DesktopLoginState extends State<DesktopLogin> {
                 const SizedBox(width: 16),
                 FilledButton(
                   onPressed: _reading ? null : _read,
-                  child: Text(_reading ? '正在读取…' : 'Đọc giá sách'),
+                  child: Text(_reading ? 'Đang đọc…' : 'Đọc giá sách'),
                 ),
               ],
             ),

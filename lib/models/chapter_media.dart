@@ -270,7 +270,7 @@ List<AudioVoice> parseAudioVoices(Map<String, dynamic> payload) {
   }
   return List.unmodifiable([
     for (final id in ids)
-      AudioVoice(id: id, label: id == '0' ? '默认音色' : 'Giọng $id'),
+      AudioVoice(id: id, label: id == '0' ? 'Giọng mặc định' : 'Giọng $id'),
   ]);
 }
 

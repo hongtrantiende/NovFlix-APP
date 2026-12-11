@@ -224,7 +224,7 @@ void main() {
       expect(series.cast.first.actor, '张楸梓');
       expect(series.cast.first.role, '林汐');
       expect(series.cast.first.avatar, 'https://example.test/a.heic');
-      expect(series.cast.first.label, '张楸梓 饰 林汐');
+      expect(series.cast.first.label, '张楸梓 vai 林汐');
     });
 
     test('reads the series level metadata', () {
@@ -234,7 +234,7 @@ void main() {
       expect(series.episodeCount, 66);
       expect(series.episodeLabel, '全66集');
       expect(series.playCount, 19483737);
-      expect(series.playLabel, '1948.4万');
+      expect(series.playLabel, '1948.4 vạn');
       expect(series.categories, ['爱情']);
       expect(series.originalBook, isNull);
     });
@@ -380,17 +380,17 @@ void main() {
 
     testWidgets('renders the heading, actors and roles', (tester) async {
       await pump(tester, SeriesDetail.fromPayload(_payload()).cast);
-      expect(find.text('演员表'), findsOneWidget);
-      expect(find.text('2 位'), findsOneWidget);
+      expect(find.text('Diễn viên'), findsOneWidget);
+      expect(find.text('2 người'), findsOneWidget);
       expect(find.text('张楸梓'), findsOneWidget);
-      expect(find.text('饰 林汐'), findsOneWidget);
+      expect(find.text('vai 林汐'), findsOneWidget);
       expect(find.text('金佳遇'), findsOneWidget);
-      expect(find.text('饰 霍临川'), findsOneWidget);
+      expect(find.text('vai 霍临川'), findsOneWidget);
     });
 
     testWidgets('collapses to nothing without a cast', (tester) async {
       await pump(tester, const []);
-      expect(find.text('演员表'), findsNothing);
+      expect(find.text('Diễn viên'), findsNothing);
       expect(find.byKey(const Key('detail_cast_row')), findsNothing);
     });
 
@@ -450,7 +450,7 @@ void main() {
         },
       );
       expect(requested, ['series-1']);
-      expect(find.text('演员表'), findsOneWidget);
+      expect(find.text('Diễn viên'), findsOneWidget);
       expect(find.text('张楸梓'), findsOneWidget);
     });
 
@@ -465,7 +465,7 @@ void main() {
         },
       );
       expect(requested, isEmpty);
-      expect(find.text('演员表'), findsNothing);
+      expect(find.text('Diễn viên'), findsNothing);
     });
 
     testWidgets('a failed cast load leaves the page usable', (tester) async {
@@ -474,7 +474,7 @@ void main() {
         kind: 'video',
         seriesLoader: (_) async => throw StateError('offline'),
       );
-      expect(find.text('演员表'), findsNothing);
+      expect(find.text('Diễn viên'), findsNothing);
       expect(tester.takeException(), isNull);
       // The page still renders its playable parts.
       expect(find.byKey(const Key('detail_read_button')), findsOneWidget);
@@ -486,7 +486,7 @@ void main() {
         kind: 'video',
         seriesLoader: (_) async => SeriesDetail.empty,
       );
-      expect(find.text('演员表'), findsNothing);
+      expect(find.text('Diễn viên'), findsNothing);
     });
   });
 }

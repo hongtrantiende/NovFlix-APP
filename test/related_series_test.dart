@@ -85,7 +85,7 @@ void main() {
       );
       await tester.tap(find.text('选系列'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('重试'));
+      await tester.tap(find.text('Thử lại'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('待上线'));
       await tester.pumpAndSettle();
@@ -128,7 +128,7 @@ void main() {
 
     // 独立弹层统一走 HomeSheetFrame：标题、Lucide 关闭键都由 frame 提供。
     expect(find.byType(HomeSheetFrame), findsOneWidget);
-    expect(find.text('同系列剧'), findsOneWidget);
+    expect(find.text('Phim cùng loạt'), findsOneWidget);
     expect(find.byIcon(LucideIcons.x), findsOneWidget);
 
     final first = tester.getTopLeft(
@@ -181,7 +181,7 @@ void main() {
     expect(panel.right, closeTo(800, .5));
     expect(panel.width, closeTo(800 / 3, .5));
     expect(panel.height, closeTo(600, .5));
-    expect(find.text('同系列剧'), findsOneWidget);
+    expect(find.text('Phim cùng loạt'), findsOneWidget);
     final title = tester.widget<Text>(find.text('第二季'));
     expect(title.style?.color, Colors.white);
     await tester.tap(find.byKey(const ValueKey('related-series-2')));

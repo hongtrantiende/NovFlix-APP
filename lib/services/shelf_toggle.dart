@@ -31,7 +31,7 @@ Future<void> toggleShelf(
   }
   final added = await ShelfStore.instance.toggle(item);
   if (!context.mounted) return;
-  final message = added ? '已加入书架' : 'Đã gỡ khỏi giá sách';
+  final message = added ? 'Đã thêm vào giá sách' : 'Đã gỡ khỏi giá sách';
   if (onMessage != null) {
     onMessage(message);
     return;

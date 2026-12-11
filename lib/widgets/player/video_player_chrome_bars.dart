@@ -671,7 +671,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
             widget.duration > Duration.zero ? () => _seekBy(-10) : null,
           ),
           _transportButton(
-            _playbackRequested ? '暂停' : 'Phát',
+            _playbackRequested ? 'Tạm dừng' : 'Phát',
             _playbackRequested ? Icons.pause_rounded : Icons.play_arrow_rounded,
             _togglePlayback,
           ),
@@ -701,7 +701,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
             ),
           ],
           _transportButton(
-            _fullScreen ? '退出全屏' : 'Toàn màn hình',
+            _fullScreen ? 'Thoát toàn màn hình' : 'Toàn màn hình',
             _fullScreen ? Icons.fullscreen_exit : Icons.fullscreen,
             _toggleFullScreen,
           ),
@@ -835,7 +835,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
                   _playbackRequested
                       ? Icons.pause_rounded
                       : Icons.play_arrow_rounded,
-                  _playbackRequested ? '暂停' : 'Phát',
+                  _playbackRequested ? 'Tạm dừng' : 'Phát',
                   _togglePlayback,
                   minSize: 40,
                 ),
@@ -1068,7 +1068,7 @@ extension _VideoPlayerChromeBars on _VideoPlayerChromeState {
         ignoring: !_lockVisible,
         child: Semantics(
           button: true,
-          label: _locked ? '解锁屏幕' : 'Khóa màn hình',
+          label: _locked ? 'Mở khóa' : 'Khóa màn hình',
           child: GestureDetector(
             key: const ValueKey('landscape-lock'),
             behavior: HitTestBehavior.opaque,
@@ -1280,7 +1280,7 @@ class _PortraitControlsLayout extends MultiChildLayoutDelegate {
 
 /// 官方倍速文案（`SingleVideoHolder.java:1155-1171`）：1.0 显示「倍速」，
 /// 其余 `数值x`（如 `1.5x`）。
-String _rateText(double rate) => rate == 1 ? '倍速' : '${_rateLabel(rate)}x';
+String _rateText(double rate) => rate == 1 ? 'Tốc độ' : '${_rateLabel(rate)}x';
 
 /// 官方档位 chip 文案（`ShortSeriesMorePanelDialogV2.java:873-892`）：
 /// `0.75x / 1x / 1.25x / 1.5x / 1.75x / 2x`。

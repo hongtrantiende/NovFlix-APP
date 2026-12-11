@@ -461,7 +461,7 @@ class ApiClient {
   /// model) for callers and tests that only need the raw payload.
   Future<Map<String, dynamic>> detail(
     String bookId, {
-    String tab = 'Tiểu thuyết',
+    String tab = '小说',
   }) async {
     final r = await _get(
       _url('/api/v1/books/${Uri.encodeComponent(bookId)}/detail', const {}),
@@ -472,7 +472,7 @@ class ApiClient {
   /// Book directory — returns data.data.chapterListWithVolume.
   Future<Map<String, dynamic>> directory(
     String bookId, {
-    String tab = 'Tiểu thuyết',
+    String tab = '小说',
   }) async {
     final r = await _get(_directoryUrl(bookId, tab));
     return _decodeAsync(r);
@@ -482,7 +482,7 @@ class ApiClient {
   /// same background isolate.
   Future<List<List<Chapter>>> directoryChapters(
     String bookId, {
-    String tab = 'Tiểu thuyết',
+    String tab = '小说',
   }) async {
     final r = await _get(_directoryUrl(bookId, tab));
     final statusCode = r.statusCode;
@@ -517,7 +517,7 @@ class ApiClient {
 
   Future<Map<String, dynamic>> content(
     String itemId, {
-    String tab = 'Tiểu thuyết',
+    String tab = '小说',
     String? toneId,
     String? mode,
     PlaybackPurpose? purpose,
@@ -603,7 +603,7 @@ class ApiClient {
   /// Optional metadata failures must not prevent playing the default voice.
   Future<List<AudioVoice>> audioVoices(String bookId) async {
     try {
-      final payload = await detail(bookId, tab: 'Tiểu thuyết');
+      final payload = await detail(bookId, tab: '小说');
       _detailHandoff = (bookId: bookId, payload: payload);
       return parseAudioVoices(payload);
     } on Exception {
@@ -1472,7 +1472,7 @@ class ApiClient {
   /// Returns comic pages in backend order with absolute HTTP(S) URLs.
   Future<List<ComicImage>> comicImages(String itemId, {String? bookId}) async {
     final response = await _get(
-      _contentUrl(itemId, tab: 'Truyện tranh', bookId: bookId),
+      _contentUrl(itemId, tab: '漫画', bookId: bookId),
       timeout: _comicTimeout,
     );
     final statusCode = response.statusCode;
@@ -1494,7 +1494,7 @@ class ApiClient {
   /// HTML cleanup in one background-isolate pass.
   Future<String> contentText(
     String itemId, {
-    String tab = 'Tiểu thuyết',
+    String tab = '小说',
     Duration? timeout,
   }) async {
     final r = await _get(_contentUrl(itemId, tab: tab), timeout: timeout);

@@ -13,7 +13,10 @@ List<Chapter> _withPositionTitles(List<Chapter> episodes) {
     for (final (index, episode) in episodes.indexed)
       if (episode.hasKnownIndex &&
           _episodeTitleOrdinal.hasMatch(episode.title) &&
-          episode.title.replaceFirst(_episodeTitleOrdinal, '第${index + 1}集') !=
+          episode.title.replaceFirst(
+            _episodeTitleOrdinal,
+            'Tập ${index + 1}',
+          ) !=
               episode.title)
         Chapter(
           itemId: episode.itemId,

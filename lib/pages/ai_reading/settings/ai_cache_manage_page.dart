@@ -223,7 +223,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
     final palette = HomePalette.of(context);
     final canSelect = !_loading && _books.isNotEmpty;
     return SettingsScaffold(
-      title: _selecting ? '已选 ${_selected.length} 本' : 'Cache hiệu đính AI',
+      title: _selecting ? 'Đã chọn ${_selected.length} sách' : 'Cache hiệu đính AI',
       actions: [
         if (canSelect)
           TextButton(
@@ -233,7 +233,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
                     _selecting = !_selecting;
                     if (!_selecting) _selected.clear();
                   }),
-            child: Text(_selecting ? '取消' : 'Hàng loạt'),
+            child: Text(_selecting ? 'Hủy' : 'Hàng loạt'),
           ),
         if (canSelect && !_selecting)
           PopupMenuButton<String>(
@@ -255,7 +255,7 @@ class _AiCacheManagePageState extends State<AiCacheManagePage> {
                   children: [
                     TextButton(
                       onPressed: _busy ? null : _toggleSelectAll,
-                      child: Text(_allSelected ? '取消全选' : 'Chọn tất cả'),
+                      child: Text(_allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả'),
                     ),
                     const Spacer(),
                     TextButton(
@@ -586,7 +586,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
     final palette = HomePalette.of(context);
     final canSelect = !_loading && _chapters.isNotEmpty;
     return SettingsScaffold(
-      title: _selecting ? '已选 ${_selected.length} 章' : 'Cache hiệu đính của sách này',
+      title: _selecting ? 'Đã chọn ${_selected.length} chương' : 'Cache hiệu đính của sách này',
       actions: [
         if (canSelect)
           TextButton(
@@ -596,7 +596,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
                     _selecting = !_selecting;
                     if (!_selecting) _selected.clear();
                   }),
-            child: Text(_selecting ? '取消' : 'Hàng loạt'),
+            child: Text(_selecting ? 'Hủy' : 'Hàng loạt'),
           ),
         if (!_selecting && !_loading)
           PopupMenuButton<String>(
@@ -619,7 +619,7 @@ class _AiCacheBookPageState extends State<AiCacheBookPage> {
                   children: [
                     TextButton(
                       onPressed: _busy ? null : _toggleSelectAll,
-                      child: Text(_allSelected ? '取消全选' : 'Chọn tất cả'),
+                      child: Text(_allSelected ? 'Bỏ chọn tất cả' : 'Chọn tất cả'),
                     ),
                     const Spacer(),
                     TextButton(

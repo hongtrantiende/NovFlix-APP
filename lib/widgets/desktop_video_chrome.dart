@@ -868,7 +868,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                     ),
                     IconButton(
                       key: const ValueKey('desktop-player-clear-screen'),
-                      tooltip: _clearScreen ? '退出清屏 (C / Esc)' : 'Xem thu gọn (C)',
+                      tooltip: _clearScreen ? 'Thoát thu gọn (C / Esc)' : 'Xem thu gọn (C)',
                       visualDensity: VisualDensity.compact,
                       constraints: const BoxConstraints.tightFor(
                         width: 34,
@@ -1080,7 +1080,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
 
   Widget _buildMiniPlayer(BuildContext context, Widget pictureContent) {
     final seriesName = c.seriesTitle.isNotEmpty ? c.seriesTitle : c.title;
-    final episodeTag = c.episodes.isNotEmpty ? '第${c.currentIndex + 1}集' : '';
+    final episodeTag = c.episodes.isNotEmpty ? 'Tập ${c.currentIndex + 1}' : '';
     final headerTitle = episodeTag.isEmpty
         ? seriesName
         : seriesName.contains(episodeTag)
@@ -1161,7 +1161,7 @@ class _DesktopVideoChromeState extends State<DesktopVideoChrome> {
                             valueListenable: DesktopPlatform.alwaysOnTop,
                             builder: (context, pinned, _) => _MiniIconButton(
                               key: const ValueKey('desktop-player-mini-pin'),
-                              tooltip: pinned ? '取消置顶' : 'Ghim cửa sổ',
+                              tooltip: pinned ? 'Bỏ ghim cửa sổ' : 'Ghim cửa sổ',
                               icon: pinned
                                   ? LucideIcons.pin
                                   : LucideIcons.pin_off,

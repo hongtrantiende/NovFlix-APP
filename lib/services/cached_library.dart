@@ -30,7 +30,7 @@ class CachedContent {
 
   String get key => '${item.kind}:${item.id}:${toneId ?? ''}';
   String get progress =>
-      '${cachedIds.length} ${isVideoKind(item.kind) ? '集' : 'Chương'}';
+      '${cachedIds.length} ${isVideoKind(item.kind) ? 'tập' : 'Chương'}';
   int get firstCachedIndex =>
       chapters.indexWhere((chapter) => cachedIds.contains(chapter.itemId));
 }

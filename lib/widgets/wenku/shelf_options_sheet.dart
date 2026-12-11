@@ -77,9 +77,9 @@ class ShelfViewOptions extends StatelessWidget {
     children: [
       ArchiveSection(
         title: switch (target) {
-          ShelfViewTarget.all => '整体布局',
-          ShelfViewTarget.shelf => '立体书架视图',
-          ShelfViewTarget.collection => '列表与宫格',
+          ShelfViewTarget.all => 'Bố cục tổng thể',
+          ShelfViewTarget.shelf => 'Xem giá sách 3D',
+          ShelfViewTarget.collection => 'Danh sách và ô lưới',
         },
         code: 'COLLECTION / VIEW',
       ),

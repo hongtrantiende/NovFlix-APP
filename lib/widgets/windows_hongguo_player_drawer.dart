@@ -101,7 +101,7 @@ class _WindowsHongguoPlayerDrawerState
                     child: Text(
                       [
                         'Chọn tập',
-                        c.commentCount > 0 ? '评论 ${c.commentCount}' : 'Bình luận',
+                        c.commentCount > 0 ? 'Bình luận ${c.commentCount}' : 'Bình luận',
                         'Bình luận chạy',
                       ][i],
                       textAlign: TextAlign.center,

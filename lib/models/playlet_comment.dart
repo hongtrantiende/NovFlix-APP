@@ -108,9 +108,9 @@ class PlayletComment {
   // Note: 映射曾被写成 1/2 档，2026-09-27 主源码复核后翻正 —
   // 见 .agents/notes/implemented/bug-fix/2026-09-27-playlet-evidence-flips.md
   String get rolePrefix => switch (playletRoleType) {
-    0 => '主演说：',
-    1 => '演员说：',
-    _ => '热评：',
+    0 => 'Diễn viên chính: ',
+    1 => 'Diễn viên: ',
+    _ => 'Bình luận nóng: ',
   };
 
   String relativeTime({DateTime? now}) => BookComment(
@@ -227,7 +227,7 @@ class PlayletCommentPage {
 
   /// 官方空态：计数 >0 用「无相关剧评」，==0 用「期待你的第一条剧评」
   /// （`gx1/n0.java:698-708`）。
-  String get emptyText => totalCount > 0 ? '无相关剧评' : 'Hãy viết đánh giá phim đầu tiên của bạn';
+  String get emptyText => totalCount > 0 ? 'Không có đánh giá liên quan' : 'Hãy viết đánh giá phim đầu tiên của bạn';
 
   /// 官方入口计数：0 时「抢首评」/「评论」（`SeriesCommentView.java:182-188`）。
   static String entryLabel(int count) {

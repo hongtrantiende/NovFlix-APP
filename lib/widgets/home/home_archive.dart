@@ -196,9 +196,15 @@ class HomeSectionAction extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
-              label,
-              style: TextStyle(fontSize: 12, height: 1.2, color: palette.muted),
+            // 越南语入口文案（「Xem thêm」「Cùng loạt」）比中文长，窄屏大字号
+            // 下要能收缩，否则整行溢出。
+            Flexible(
+              child: Text(
+                label,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 12, height: 1.2, color: palette.muted),
+              ),
             ),
             const SizedBox(width: 2),
             Icon(LucideIcons.chevron_right, size: 13, color: palette.muted),

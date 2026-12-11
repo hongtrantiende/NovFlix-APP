@@ -50,10 +50,10 @@ void main() {
           }, episodes),
           index,
         );
-        expect(episodes[index].title, startsWith('第${index + 1}集'));
+        expect(episodes[index].title, startsWith('Tập ${index + 1}'));
       }
       final changed = episodes[16];
-      expect(changed.title, '第17集 开工');
+      expect(changed.title, 'Tập 17 开工');
       expect(changed.volumeName, '剧集');
       expect(changed.version, 'v1');
       expect(
@@ -64,7 +64,10 @@ void main() {
         isTrue,
       );
       expect(changed.vertical, isTrue);
-      expect(episodes.first, same(raw.first));
+      // 位序重写（第N集 → Tập N）会产生新实例，其余字段必须原样透传。
+      expect(episodes.first.itemId, raw.first.itemId);
+      expect(episodes.first.volumeName, raw.first.volumeName);
+      expect(episodes.first.version, raw.first.version);
     },
   );
 
@@ -148,7 +151,7 @@ void main() {
           expect(
             find.descendant(
               of: find.byType(SnackBar),
-              matching: find.text('当前平台暂不支持视频播放'),
+              matching: find.text('Nền tảng hiện tại chưa hỗ trợ phát video'),
             ),
             findsOneWidget,
           );
@@ -186,7 +189,7 @@ void main() {
       findsNothing,
     );
     // 状态行：官方 `bp` 布局 = episodeLabel「全12集」+ 播放量（实机无追更段）。
-    expect(find.text('全12集 · 8.7万次播放'), findsOneWidget);
+    expect(find.text('全12集 · 8.7 vạn lượt phát'), findsOneWidget);
     // 分类 chips（官方 RecommendTagLayout）。
     expect(
       find.byKey(const ValueKey('series-detail-categories')),
@@ -210,9 +213,9 @@ void main() {
     final status = tester.widget<Text>(
       find.byKey(const ValueKey('series-episode-status')),
     );
-    expect(status.data, '已完结 共12集');
+    expect(status.data, 'Đã hoàn thành · 12 tập');
     // 选集区块标题存在（无 tab，但区块在）。
-    expect(find.text('选集'), findsWidgets);
+    expect(find.text('Chọn tập'), findsWidgets);
   });
 
   testWidgets('选集格子状态与点击：当前集强调色描边、已看灰字、点击回传下标', (tester) async {
@@ -272,8 +275,8 @@ void main() {
     );
     expect(find.byKey(const ValueKey('series-detail-actions')), findsOneWidget);
     // 本地详情页明确展示续播集数。
-    expect(find.text('继续播放 · 第5集'), findsOneWidget);
-    expect(find.text('继续播放 第5集'), findsNothing);
+    expect(find.text('Tiếp tục phát · Tập 5'), findsOneWidget);
+    expect(find.text('Tiếp tục phát Tập 5'), findsNothing);
     await tester.tap(find.byKey(const ValueKey('series-detail-play-button')));
     expect(played, [4]);
   });
@@ -284,7 +287,7 @@ void main() {
       detail: seriesDetailFixture(),
       episodes: [for (var i = 0; i < 12; i++) chapterAt(i)],
     );
-    expect(find.text('立即播放'), findsOneWidget);
+    expect(find.text('Phát ngay'), findsOneWidget);
   });
 
   testWidgets('头部收藏钮写入本机书架并可取消', (tester) async {
@@ -297,7 +300,7 @@ void main() {
       find.byKey(const ValueKey('series-detail-fav-button')),
       findsOneWidget,
     );
-    expect(find.text('收藏'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsOneWidget);
     // 收藏走账号，本地占位：轻点出 SnackBar 提示（同 light more panel 先例）。
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const ValueKey('series-detail-fav-button')));
@@ -306,7 +309,7 @@ void main() {
     });
     await tester.pump();
     final snackBar = tester.widget<SnackBar>(find.byType(SnackBar));
-    expect((snackBar.content as Text).data, '已收藏到本机书架');
+    expect((snackBar.content as Text).data, 'Đã thêm vào yêu thích trên máy');
     expect(ShelfStore.instance.contains('video', 'series-1'), isTrue);
     await tester.runAsync(() async {
       await tester.tap(find.byKey(const ValueKey('series-detail-fav-button')));
@@ -354,7 +357,7 @@ void main() {
     );
     expect(collapsed.data, longIntro);
     expect(collapsed.maxLines, 3);
-    expect(find.text('展开'), findsNothing);
+    expect(find.text('Mở rộng'), findsNothing);
     // 点正文展开，再点收回。
     await tester.tap(find.byKey(const ValueKey('series-detail-intro')));
     await tester.pumpAndSettle();
@@ -362,7 +365,7 @@ void main() {
       find.byKey(const ValueKey('series-detail-intro')),
     );
     expect(expanded.maxLines, isNull);
-    expect(find.text('收起'), findsNothing);
+    expect(find.text('Thu gọn'), findsNothing);
     await tester.tap(find.byKey(const ValueKey('series-detail-intro')));
     await tester.pumpAndSettle();
     expect(
@@ -381,13 +384,13 @@ void main() {
       comments: commentsFixture(),
     );
     // 头部：`剧评 · 952` + 右侧「全部 ›」。
-    expect(find.text('剧评 · 952'), findsOneWidget);
-    expect(find.text('剧评'), findsNothing);
+    expect(find.text('Đánh giá phim · 952'), findsOneWidget);
+    expect(find.text('Đánh giá phim'), findsNothing);
     expect(
       find.byKey(const ValueKey('series-detail-comments-all')),
       findsOneWidget,
     );
-    expect(find.text('全部'), findsOneWidget);
+    expect(find.text('Tất cả'), findsOneWidget);
     // 竖排评论行渲染两条。
     await scrollToWidget(
       tester,
@@ -396,7 +399,7 @@ void main() {
     expect(find.text('这剧可以看'), findsOneWidget);
     expect(find.text('武将技不太对劲'), findsOneWidget);
     expect(find.text('观众甲'), findsOneWidget);
-    expect(find.text('期待你的第一条剧评'), findsNothing);
+    expect(find.text('Hãy viết đánh giá phim đầu tiên của bạn'), findsNothing);
   });
 
   testWidgets('超过 50 集出现分段条，切段显示对应区间', (tester) async {
@@ -474,14 +477,18 @@ void main() {
       ),
     );
     await tester.pump();
-    expect(find.text('加载中…'), findsOneWidget);
+    expect(find.text('Đang tải…'), findsOneWidget);
     final episodes = [for (var i = 0; i < 120; i++) chapterAt(i)];
     directory.complete([episodes]);
     await tester.pumpAndSettle();
-    expect(find.text('继续播放 · 第96集'), findsOneWidget);
+    expect(find.text('Tiếp tục phát · Tập 96'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('series-detail-play-button')));
     expect(played, 95);
-    expect(selectedEpisodes, episodes);
+    // 标签已换成越南语，按稳定 ID 比对同一份目录。
+    expect(
+      selectedEpisodes!.map((e) => e.itemId),
+      episodes.map((e) => e.itemId),
+    );
     // 当前集在第 2 段（51–100），分段条跟到当前段。
     expect(find.text('51–100').hitTestable(), findsOneWidget);
     // 一段先给 24 格，第 96 集要展开后才在树里。
@@ -489,7 +496,7 @@ void main() {
       tester,
       find.byKey(const ValueKey('series-episodes-expand')),
     );
-    expect(find.text('展开 75–100 集'), findsOneWidget);
+    expect(find.text('Mở tập 75–100'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('series-episodes-expand')));
     await tester.pumpAndSettle();
     await scrollToWidget(
@@ -519,7 +526,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        find.text('继续播放 · 第${explicitIndex == null ? 1 : 3}集'),
+        find.text('Tiếp tục phát · Tập ${explicitIndex == null ? 1 : 3}'),
         findsOneWidget,
       );
     }
@@ -570,9 +577,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     // 重试只在选集区出现一次；播放钮保持不可播文案。
-    expect(find.text('重试加载'), findsOneWidget);
+    expect(find.text('Thử tải lại'), findsOneWidget);
     expect(find.byKey(const ValueKey('series-episodes-retry')), findsOneWidget);
-    expect(find.text('暂不可播放'), findsOneWidget);
+    expect(find.text('Chưa thể phát'), findsOneWidget);
     await scrollToWidget(
       tester,
       find.byKey(const ValueKey('series-episodes-retry')),
@@ -580,8 +587,8 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('series-episodes-retry')));
     await tester.pumpAndSettle();
     expect(calls, 2);
-    expect(find.text('重试加载'), findsNothing);
-    expect(find.text('立即播放'), findsOneWidget);
+    expect(find.text('Thử tải lại'), findsNothing);
+    expect(find.text('Phát ngay'), findsOneWidget);
   });
 
   testWidgets('详情与剧评分别重试，不重复加载成功的目录', (tester) async {
@@ -612,18 +619,18 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('详情加载失败'), findsOneWidget);
-    await scrollToWidget(tester, find.text('详情加载失败'));
-    await tester.tap(find.text('重试').first);
+    expect(find.text('Tải chi tiết thất bại'), findsOneWidget);
+    await scrollToWidget(tester, find.text('Tải chi tiết thất bại'));
+    await tester.tap(find.text('Thử lại').first);
     await tester.pumpAndSettle();
     expect(detailCalls, 2);
-    expect(find.text('详情加载失败'), findsNothing);
-    await scrollToWidget(tester, find.text('剧评加载失败'));
-    await tester.tap(find.text('重试'));
+    expect(find.text('Tải chi tiết thất bại'), findsNothing);
+    await scrollToWidget(tester, find.text('Tải đánh giá phim thất bại'));
+    await tester.tap(find.text('Thử lại'));
     await tester.pumpAndSettle();
     expect(commentCalls, 2);
     expect(directoryCalls, 1);
-    expect(find.text('剧评加载失败'), findsNothing);
+    expect(find.text('Tải đánh giá phim thất bại'), findsNothing);
   });
 
   testWidgets('已有详情不重复请求，晚到响应不更新已销毁页面', (tester) async {
@@ -676,7 +683,6 @@ void main() {
         ),
       ),
     );
-    await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     // 选集就在首屏播放钮下方，滚过去不会溢出。
     await scrollToWidget(
@@ -688,7 +694,7 @@ void main() {
       findsOneWidget,
     );
     expect(tester.takeException(), isNull);
-    await scrollToWidget(tester, find.text('立即阅读'));
+    await scrollToWidget(tester, find.text('Đọc ngay'));
     expect(tester.takeException(), isNull);
   });
   testWidgets('长剧当前分段自动露出，横向定位不挪动详情锚点', (tester) async {

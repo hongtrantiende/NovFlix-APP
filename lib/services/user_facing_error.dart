@@ -6,7 +6,13 @@ import 'package:http/http.dart' as http;
 import 'api_client.dart';
 import 'backend_transport.dart';
 
-final _hasCuratedText = RegExp(r'[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]');
+// Bản án gốc chỉ nhận chữ Hán là "câu chữ người soạn". Sau khi Việt hoá, mọi
+// thông điệp soạn sẵn đều là tiếng Việt có dấu — phải nhận cả ký tự Latin mở
+// rộng (Latin-1, Latin Extended-A/B), nếu không chúng bị nuốt thành câu chung
+// và người dùng mất đúng thông tin cần hiển thị.
+final _hasCuratedText = RegExp(
+  r'[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef\u00c0-\u024f\u1e00-\u1eff]',
+);
 
 /// The message a content page (search, ranks, author, comic, home, detail)
 /// shows when a load fails. Raw exceptions can carry signed URLs or backend

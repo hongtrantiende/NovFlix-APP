@@ -356,7 +356,7 @@ class _StoryPlayerPanelState extends State<StoryPlayerPanel> {
                   children: [
                     Flexible(
                       child: Text(
-                        widget.seriesTitle.isEmpty ? '短剧' : widget.seriesTitle,
+                        widget.seriesTitle.isEmpty ? 'Phim ngắn' : widget.seriesTitle,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -796,8 +796,8 @@ class _StoryPlayerPanelState extends State<StoryPlayerPanel> {
     );
     return Semantics(
       key: ValueKey('story-episode-$index'),
-      label: episode.hasKnownIndex ? '第 ${index + 1} 集' : 'Video hiện tại',
-      value: active ? (widget.playing ? '正在播放' : 'Tập hiện tại') : null,
+      label: episode.hasKnownIndex ? 'Tập ${index + 1}' : 'Video hiện tại',
+      value: active ? (widget.playing ? 'Đang phát' : 'Tập hiện tại') : null,
       button: true,
       selected: active,
       excludeSemantics: true,
@@ -1018,7 +1018,7 @@ class _StoryEpisodeDrawerState extends State<StoryEpisodeDrawer> {
                             ? 'Tập ${index + 1}'
                             : 'Video hiện tại',
                         value: active
-                            ? (widget.playing ? '正在播放' : 'Tập hiện tại')
+                            ? (widget.playing ? 'Đang phát' : 'Tập hiện tại')
                             : null,
                         button: true,
                         selected: active,

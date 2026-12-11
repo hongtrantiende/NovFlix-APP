@@ -345,7 +345,8 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
               child: Row(
                 children: [
-                  TextButton(
+                  Flexible(
+                    child: TextButton(
                     key: const ValueKey('download-select-all'),
                     onPressed: pendingCount == 0
                         ? null
@@ -366,17 +367,28 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
                             }
                           }),
                     child: Text(
-                      _groupAllSelected(groupEpisodes) ? '取消全选' : 'Chọn tất cả',
+                      _groupAllSelected(groupEpisodes)
+                          ? 'Bỏ chọn tất cả'
+                          : 'Chọn tất cả',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  ),
                   const Spacer(),
-                  FilledButton(
-                    key: const ValueKey('download-confirm'),
-                    style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFFFA6725),
+                  Flexible(
+                    child: FilledButton(
+                      key: const ValueKey('download-confirm'),
+                      style: FilledButton.styleFrom(
+                        backgroundColor: const Color(0xFFFA6725),
+                      ),
+                      onPressed: _selected.isEmpty ? null : _confirmDownload,
+                      child: Text(
+                        'Tải xuống (${_selected.length})',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
                     ),
-                    onPressed: _selected.isEmpty ? null : _confirmDownload,
-                    child: Text('Tải xuống (${_selected.length})'),
                   ),
                 ],
               ),
@@ -412,7 +424,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
               padding: const EdgeInsets.only(right: 8),
               child: HomeChip(
                 key: ValueKey('download-ahead-$count'),
-                label: count == remaining ? '剩余 $count 集' : '$count tập tiếp theo',
+                label: count == remaining ? 'Còn $count tập' : '$count tập tiếp theo',
                 selected: false,
                 onTap: () => unawaited(_cacheAhead(count)),
               ),
@@ -590,10 +602,10 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
         label: switch (task.status) {
           DramaDownloadStatus.downloading =>
             progress != null ? '${(progress * 100).round()}%' : 'Đang tải',
-          DramaDownloadStatus.waiting => '排队中',
-          DramaDownloadStatus.paused => '已暂停',
-          DramaDownloadStatus.failed => '失败',
-          DramaDownloadStatus.completed => '已缓存',
+          DramaDownloadStatus.waiting => 'Đang xếp hàng',
+          DramaDownloadStatus.paused => 'Đang tạm dừng',
+          DramaDownloadStatus.failed => 'Lỗi',
+          DramaDownloadStatus.completed => 'Đã tải',
         },
         foreground: task.status == DramaDownloadStatus.failed
             ? const Color(0xFFD33918)
@@ -620,7 +632,7 @@ class _DramaDownloadSheetState extends State<DramaDownloadSheet> {
     final selected = _selected.contains(itemId);
     return _cellContainer(
       key: ValueKey('download-cell-$itemId'),
-      label: episode.hasKnownIndex ? '第 $number 集' : 'Video hiện tại',
+      label: episode.hasKnownIndex ? 'Tập $number' : 'Video hiện tại',
       foreground: selected ? const Color(0xFFFA6725) : palette.ink,
       background: selected ? const Color(0x14FA6725) : idleBackground,
       border: selected ? const Color(0xFFFA6725) : Colors.transparent,

@@ -123,7 +123,7 @@ class _PlayletQuickCatalogSheetState extends State<PlayletQuickCatalogSheet> {
 
     final item = widget.item;
     final contentId = item.seriesId ?? item.id;
-    final tab = item.kind == 'manju' ? '漫剧' : 'Phim ngắn';
+    final tab = item.kind == 'manju' ? '漫剧' : '短剧';
 
     try {
       final loader = widget.directoryLoader;

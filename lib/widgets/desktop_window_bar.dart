@@ -223,7 +223,7 @@ class _DesktopWindowBarState extends State<DesktopWindowBar> {
                     padding: const EdgeInsets.only(left: 2),
                     child: _TitleBarIconButton(
                       key: const Key('desktop-sidebar-toggle'),
-                      tooltip: widget.sidebarExpanded ? '收起导航栏' : 'Mở rộng thanh điều hướng',
+                      tooltip: widget.sidebarExpanded ? 'Thu thanh điều hướng' : 'Mở rộng thanh điều hướng',
                       icon: LucideIcons.panel_left,
                       color: palette.ink,
                       hoverColor: hoverColor,
@@ -453,7 +453,7 @@ class _WindowCaptionButtons extends StatelessWidget {
           valueListenable: DesktopPlatform.maximized,
           builder: (context, maximized, _) => _CaptionButton(
             key: const Key('desktop-window-maximize'),
-            tooltip: maximized ? '还原' : 'Phóng to',
+            tooltip: maximized ? 'Khôi phục kích cỡ' : 'Phóng to',
             ink: ink,
             hoverColor: hoverColor,
             eink: eink,

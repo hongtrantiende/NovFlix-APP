@@ -124,7 +124,7 @@ class _CoreLibraryPageState extends State<CoreLibraryPage> {
                     SettingsRow(
                       icon: CupertinoIcons.folder_badge_plus,
                       iconTile: true,
-                      title: _busy ? '正在校验…' : 'Nhập nhân lõi',
+                      title: _busy ? 'Đang kiểm tra…' : 'Nhập nhân lõi',
                       subtitle: 'Kiểm tra theo nền tảng, kiến trúc, giao diện và khả năng nạp của máy',
                       onTap: _busy ? null : _import,
                     ),

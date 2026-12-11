@@ -34,7 +34,7 @@ void main() {
     await pumpReaderAndSettle(tester);
     expect(find.byType(ArchiveFeaturePage), findsOneWidget);
     expect(find.text('小说离线缓存'), findsOneWidget);
-    expect(find.text('暂无缓存章节'), findsOneWidget);
+    expect(find.text('Chưa có chương nào được cache'), findsOneWidget);
     expect(find.byType(ArchiveSection), findsOneWidget);
     expect(find.byType(SettingsSectionHeader), findsNothing);
   });
@@ -248,7 +248,7 @@ void main() {
       await pumpReaderAndSettle(tester);
       await tester.tap(find.widgetWithText(FilledButton, '删除'));
       await pumpReaderAndSettle(tester);
-      expect(find.textContaining('暂无缓存章节'), findsOneWidget);
+      expect(find.textContaining('Chưa có chương nào được cache'), findsOneWidget);
       expect(history.entry?['chapterId'], '1');
       expect(await cache.cachedChapterIds('cached'), isEmpty);
       await pumpReaderWidget(tester, const SizedBox.shrink());
@@ -263,7 +263,7 @@ void main() {
     expect(find.byType(ArchiveFeaturePage), findsNothing);
     expect(find.byType(CacheSummaryCard), findsOneWidget);
     expect(find.text('已缓存 1 本 · 共 1 章'), findsOneWidget);
-    expect(find.textContaining('占用空间：'), findsOneWidget);
+    expect(find.textContaining('Dung lượng: '), findsOneWidget);
     expect(find.byType(ArchiveSection), findsNothing);
     expect(find.byTooltip('清空全部缓存'), findsOneWidget);
     expect(find.byKey(const Key('cached_book_export_cached')), findsOneWidget);
@@ -275,7 +275,7 @@ void main() {
     final cache = await _oneCachedBook();
     final styles = await pumpCacheBooksWithStyle(tester, cache, classic: false);
 
-    expect(find.textContaining('占用空间：30 B'), findsOneWidget);
+    expect(find.textContaining('Dung lượng: 30 B'), findsOneWidget);
     final row = find.byKey(const ValueKey('cached-book-row-cached'));
     expect(
       find.descendant(
@@ -292,7 +292,7 @@ void main() {
       url: 'https://images.example.test/chapter.png',
     );
     await pumpReaderAndSettle(tester);
-    expect(find.textContaining('占用空间：70 B'), findsOneWidget);
+    expect(find.textContaining('Dung lượng: 70 B'), findsOneWidget);
     expect(
       find.descendant(
         of: row,
@@ -303,7 +303,7 @@ void main() {
 
     await styles.select(AppThemeStyle.classic);
     await pumpReaderAndSettle(tester);
-    expect(find.textContaining('占用空间：70 B'), findsOneWidget);
+    expect(find.textContaining('Dung lượng: 70 B'), findsOneWidget);
     expect(find.textContaining('正文 30 B · 插图 40 B'), findsNWidgets(2));
   });
 
@@ -319,7 +319,7 @@ void main() {
 
     expect(await cache.cachedChapterIds('cached'), isEmpty);
     expect(find.byType(CacheEmptyState), findsOneWidget);
-    expect(find.textContaining('暂无缓存章节'), findsOneWidget);
+    expect(find.textContaining('Chưa có chương nào được cache'), findsOneWidget);
     expect(find.byType(CacheSummaryCard), findsNothing);
   });
 

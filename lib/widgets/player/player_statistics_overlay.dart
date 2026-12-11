@@ -287,21 +287,21 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
   }
 
   String _loadSource(String? source) => switch (source) {
-    'network' => '网络',
-    'cacheHit' => '本地缓存',
-    'pending' => '等待缓存',
-    'prefetchHit' => '预热命中',
-    'prefetchPending' => '预热中',
-    'offline' => '离线',
-    'warm' => '预热',
+    'network' => 'Mạng',
+    'cacheHit' => 'Bộ nhớ đệm máy',
+    'pending' => 'Chờ bộ nhớ đệm',
+    'prefetchHit' => 'Khởi tạo sẵn trúng',
+    'prefetchPending' => 'Đang khởi tạo sẵn',
+    'offline' => 'Ngoại tuyến',
+    'warm' => 'Khởi tạo sẵn',
     _ => _unsupported,
   };
 
   String _loadOutcome(String? outcome) => switch (outcome) {
-    'firstFrame' => '首帧已显示',
-    'error' => '加载失败',
-    'disposed' => '已取消',
-    'superseded' => '已替换',
+    'firstFrame' => 'Đã hiện khung hình đầu',
+    'error' => 'Tải thất bại',
+    'disposed' => 'Đã hủy',
+    'superseded' => 'Đã thay thế',
     _ => _unsupported,
   };
 
@@ -501,7 +501,7 @@ class _PlayerStatisticsOverlayState extends State<PlayerStatisticsOverlay>
         ),
         IconButton(
           key: const ValueKey('player-statistics-copy'),
-          tooltip: _copied ? '已复制' : 'Sao chép',
+          tooltip: _copied ? 'Đã sao chép' : 'Sao chép',
           onPressed: _copyVisibleRows,
           visualDensity: VisualDensity.compact,
           iconSize: 18,

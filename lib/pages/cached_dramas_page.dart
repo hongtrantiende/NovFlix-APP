@@ -327,7 +327,7 @@ class _CachedDramasPageState extends State<CachedDramasPage> {
             title: 'Đã cache ${_dramas.length} bộ · tổng $episodeCount tập',
             subtitle:
                 'Dung lượng: ${formatCacheBytes(bytes)}'
-                '${supportsPlayback ? ' · 加密离线播放' : ''}',
+                '${supportsPlayback ? ' · phát ngoại tuyến, đã mã hóa' : ''}',
           ),
           const SizedBox(height: 12),
           for (final task in _looseTasks(tasks))

@@ -32,15 +32,15 @@ class CoreLibraryImportException implements Exception {
   final CoreLibraryImportFailure failure;
 
   String get message => switch (failure) {
-    CoreLibraryImportFailure.unsupportedPlatform => '当前平台不支持导入核心库',
-    CoreLibraryImportFailure.formatMismatch => '核心库格式与当前平台不匹配',
-    CoreLibraryImportFailure.architectureMismatch => '核心库架构与本机不匹配',
-    CoreLibraryImportFailure.incompleteFile => '核心库文件不完整或头部损坏',
-    CoreLibraryImportFailure.loadRejected => '系统无法加载该核心库',
-    CoreLibraryImportFailure.incompatible => '核心接口与当前 App 不兼容',
-    CoreLibraryImportFailure.macOSPolicy => 'macOS 系统策略拒绝加载该核心库；未修改系统签名设置',
-    CoreLibraryImportFailure.fileAccess => '无法读取或复制核心库文件',
-    CoreLibraryImportFailure.permission => '无法将核心库设为只读',
+    CoreLibraryImportFailure.unsupportedPlatform => 'Nền tảng hiện tại không hỗ trợ nhập nhân lõi',
+    CoreLibraryImportFailure.formatMismatch => 'Định dạng nhân lõi không khớp nền tảng',
+    CoreLibraryImportFailure.architectureMismatch => 'Kiến trúc nhân lõi không khớp máy',
+    CoreLibraryImportFailure.incompleteFile => 'Tệp nhân lõi không đầy đủ hoặc hỏng phần đầu',
+    CoreLibraryImportFailure.loadRejected => 'Hệ thống không nạp được nhân lõi này',
+    CoreLibraryImportFailure.incompatible => 'Giao diện nhân lõi không tương thích ứng dụng',
+    CoreLibraryImportFailure.macOSPolicy => 'Chính sách macOS từ chối nạp nhân lõi; chưa đổi thiết lập chữ ký',
+    CoreLibraryImportFailure.fileAccess => 'Không đọc hoặc sao chép được tệp nhân lõi',
+    CoreLibraryImportFailure.permission => 'Không đặt được nhân lõi ở chế độ chỉ đọc',
   };
 
   @override
@@ -71,8 +71,8 @@ class CoreLibraryState {
   final bool recoveryNotice;
 
   String get activeSourceLabel => switch (activeSource) {
-    CoreLibrarySource.bundled => '内置核心',
-    CoreLibrarySource.imported => '导入核心',
+    CoreLibrarySource.bundled => 'Nhân lõi tích hợp',
+    CoreLibrarySource.imported => 'Nhân lõi nhập vào',
   };
 }
 

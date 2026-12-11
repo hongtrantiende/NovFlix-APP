@@ -19,10 +19,10 @@ extension _PlayerPageOverlays on _PlayerPageState {
     // 由数据驱动显隐，见 res/layout/cjs.xml:11 与 SeriesCommentView.java:479-491）。
     if (series.commentCount > 0) _commentCount = series.commentCount;
     final status = switch (series.status) {
-      1 => '已完结',
-      0 => '连载中',
-      3 => '今日更新',
-      4 => '断更',
+      1 => 'Đã hoàn thành',
+      0 => 'Đang ra',
+      3 => 'Cập nhật hôm nay',
+      4 => 'Ngừng cập nhật',
       _ => null,
     };
     final book = series.originalBook;

@@ -1061,7 +1061,7 @@ class HomeNotifier extends Notifier<HomeState> {
     _Attempt<_FetchedFeed> recommendation,
   ) => _assembleAllSources(
     recommendationFuture: Future.value(recommendation),
-    videoFuture: _attempt(_searchLoader('Phim ngắn')),
+    videoFuture: _attempt(_searchLoader('短剧')),
     manjuFuture: _attempt(_loadAllManju()),
     mangaFuture: _attempt(_mangaSearchLoader()),
     audioFuture: _attempt(_requestAudioSearch()),
@@ -1383,7 +1383,7 @@ class HomeNotifier extends Notifier<HomeState> {
     final audioOffset = feed.searchOffsets['听书'] ?? 0;
     return _assembleAllSources(
       recommendationFuture: _attempt(_loadNext(1, bookFeed)),
-      videoFuture: _attempt(_searchLoader('Phim ngắn', page: videoPage)),
+      videoFuture: _attempt(_searchLoader('短剧', page: videoPage)),
       manjuFuture: feed.manjuSearchExhausted
           ? Future.value(const _Attempt<_AllManjuGroup>.value(_emptyManjuGroup))
           : _attempt(_loadManjuSearch(offset: manjuOffset)),

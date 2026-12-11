@@ -866,7 +866,7 @@ class DramaDownloader extends ValueNotifier<List<DramaDownloadTask>> {
   static Future<EpisodeSource> _defaultResolve(Chapter episode) async {
     final response = await ApiClient.instance.content(
       episode.itemId,
-      tab: 'Phim ngắn',
+      tab: '短剧',
       mode: 'stream',
       purpose: PlaybackPurpose.other,
     );

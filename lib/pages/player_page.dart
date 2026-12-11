@@ -316,7 +316,7 @@ class _PlayerPageState extends State<PlayerPage> with WidgetsBindingObserver {
             await (widget.contentLoader?.call(episode) ??
                 ApiClient.instance.content(
                   episode.itemId,
-                  tab: 'Phim ngắn',
+                  tab: '短剧',
                   mode: 'stream',
                   // 装了内置转码器就声明自己吃 bytevc2:核心才会把这一档的
                   // 地址给出来(#466),否则仍是原来的拒绝结论。

@@ -175,7 +175,14 @@ class _PlayletHotCommentBarState extends State<PlayletHotCommentBar>
             height: 16,
           ),
           const SizedBox(width: 2),
-          const Text('Bình luận nổi bật', style: TextStyle(fontSize: 14, color: Colors.white)),
+          const Flexible(
+            child: Text(
+              'Bình luận nổi bật',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 14, color: Colors.white),
+            ),
+          ),
           Container(
             width: 1,
             height: 14,

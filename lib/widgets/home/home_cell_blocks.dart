@@ -176,7 +176,7 @@ class _HomeRankCellState extends State<HomeRankCell> {
     final loading = _loading && selected >= 0;
     void selectVisible(int index) => _select(visibleBoards[index]);
     final palette = HomePalette.of(context);
-    final title = cell.name.isEmpty ? '排行榜' : cell.name;
+    final title = cell.name.isEmpty ? 'Bảng xếp hạng' : cell.name;
     if (AppStyleTokens.of(context).isClassic) {
       return ClassicHomeRankRail(
         title: title,

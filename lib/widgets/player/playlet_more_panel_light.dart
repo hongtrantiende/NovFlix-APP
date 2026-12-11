@@ -178,7 +178,7 @@ class PlayletMorePanelLight extends StatelessWidget {
                         context,
                         key: 'player-more-light-clear',
                         icon: 'more_clear',
-                        label: clearScreen ? '退出清屏' : 'Phát thu gọn',
+                        label: clearScreen ? 'Thoát thu gọn' : 'Phát thu gọn',
                         onTap: () {
                           onToggleClearScreen!();
                           Navigator.pop(context);
@@ -320,7 +320,14 @@ class PlayletMorePanelLight extends StatelessWidget {
                 _PanelIconLight(name: icon, color: _foreground(context)),
                 const SizedBox(width: 8),
               ],
-              Text(label, style: _labelStyle(context)),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: _labelStyle(context),
+                ),
+              ),
               const Spacer(),
               if (trailing != null) ...[
                 Text(

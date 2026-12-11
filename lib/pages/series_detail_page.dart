@@ -257,7 +257,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
       final episodes = await _request(
         () => loadVideoCatalogue(
           seriesId: widget.seriesId,
-          tab: widget.kind == 'manju' ? '漫剧' : 'Phim ngắn',
+          tab: widget.kind == 'manju' ? '漫剧' : '短剧',
           loader: widget.directoryLoader == null
               ? null
               : () => widget.directoryLoader!(widget.seriesId),
@@ -295,10 +295,10 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
         ? _detail.episodeCount
         : _episodes.length;
     return switch (_detail.status) {
-      SeriesStatus.finished => count > 0 ? '已完结 共$count集' : '已完结',
-      SeriesStatus.updating => count > 0 ? '更新至$count集' : '更新中',
-      SeriesStatus.updateToday => '今日更新',
-      SeriesStatus.updateStop => '断更',
+      SeriesStatus.finished => count > 0 ? 'Đã hoàn thành · $count tập' : 'Đã hoàn thành',
+      SeriesStatus.updating => count > 0 ? 'Đến tập $count' : 'Đang cập nhật',
+      SeriesStatus.updateToday => 'Cập nhật hôm nay',
+      SeriesStatus.updateStop => 'Ngừng cập nhật',
       _ => null,
     };
   }
@@ -307,7 +307,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
   /// 这里只是不可播。
   String get _playLabel {
     if (!_episodesDone || !_historyDone) return 'Đang tải…';
-    if (_episodes.isEmpty) return _episodesFailed ? '暂不可播放' : 'Chưa có tập nào';
+    if (_episodes.isEmpty) return _episodesFailed ? 'Chưa thể phát' : 'Chưa có tập nào';
     if (_episodes[_currentIndex].disabled) return 'Tạm không phát được';
     if (!_hasProgress) return 'Phát ngay';
     return _episodes[_currentIndex].hasKnownIndex
@@ -366,7 +366,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
           builder: (_) => PlayerPage(
             bookId: widget.seriesId,
             kind: widget.kind,
-            title: _titleText.isEmpty ? '当前视频' : _titleText,
+            title: _titleText.isEmpty ? 'Video hiện tại' : _titleText,
             cover: _coverText,
             eps: _episodes,
             startIndex: target,
@@ -637,7 +637,7 @@ class _SeriesDetailPageState extends State<SeriesDetailPage> {
       if (!mounted) return;
       ScaffoldMessenger.of(
         context,
-      ).showSnackBar(SnackBar(content: Text(added ? '已收藏到本机书架' : 'Đã bỏ yêu thích')));
+      ).showSnackBar(SnackBar(content: Text(added ? 'Đã thêm vào yêu thích trên máy' : 'Đã bỏ yêu thích')));
     } catch (_) {
       if (!mounted) return;
       ScaffoldMessenger.of(

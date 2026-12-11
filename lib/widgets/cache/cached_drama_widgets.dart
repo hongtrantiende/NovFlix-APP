@@ -10,11 +10,11 @@ import '../shelf/shelf_design.dart';
 
 /// 下载状态的中文标签（管理页与任务行共用）。
 String dramaTaskLabel(DramaDownloadStatus status) => switch (status) {
-  DramaDownloadStatus.waiting => '排队中',
-  DramaDownloadStatus.downloading => '下载中',
-  DramaDownloadStatus.paused => '已暂停',
-  DramaDownloadStatus.completed => '已完成',
-  DramaDownloadStatus.failed => '失败',
+  DramaDownloadStatus.waiting => 'Đang xếp hàng',
+  DramaDownloadStatus.downloading => 'Đang tải',
+  DramaDownloadStatus.paused => 'Đang tạm dừng',
+  DramaDownloadStatus.completed => 'Hoàn tất',
+  DramaDownloadStatus.failed => 'Lỗi',
 };
 
 Color _deleteColor(HomePalette palette) =>
@@ -155,11 +155,11 @@ class _CachedDramaCardState extends State<CachedDramaCard> {
       key: ValueKey('drama-episode-${episode.itemId}'),
       icon: LucideIcons.play,
       title:
-          '${position == null ? '集号未知' : 'Tập ${position + 1}'}'
+          '${position == null ? 'Chưa rõ tập' : 'Tập ${position + 1}'}'
           '${episode.title.isEmpty ? '' : ' · ${episode.title}'}',
       subtitle:
           '${formatCacheBytes(episode.bytes)} · '
-          '${episode.variantName.isEmpty ? '默认画质' : episode.variantName}',
+          '${episode.variantName.isEmpty ? 'Chất lượng mặc định' : episode.variantName}',
       trailing: IconButton(
         key: ValueKey('drama-episode-delete-${episode.itemId}'),
         tooltip: 'Xóa tập này',

@@ -26,7 +26,7 @@ class HomeThemeButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     final dark = Theme.of(context).brightness == Brightness.dark;
-    final label = dark ? '切换浅色模式' : 'Chuyển sang chế độ tối';
+    final label = dark ? 'Chuyển sang chế độ sáng' : 'Chuyển sang chế độ tối';
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: themeModeNotifier,
       builder: (context, mode, _) => MenuAnchor(

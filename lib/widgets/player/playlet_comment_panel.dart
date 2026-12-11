@@ -446,7 +446,7 @@ class _PlayletCommentPanelState extends State<PlayletCommentPanel> {
                   : TextButton(
                       key: const ValueKey('playlet-comment-more'),
                       onPressed: () => unawaited(_load(reset: false)),
-                      child: Text(_error == null ? '加载更多' : 'Tải thất bại, chạm để thử lại'),
+                      child: Text(_error == null ? 'Tải thêm' : 'Tải thất bại, chạm để thử lại'),
                     ),
             ),
           );

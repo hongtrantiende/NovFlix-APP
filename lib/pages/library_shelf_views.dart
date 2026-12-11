@@ -133,9 +133,9 @@ mixin _LibraryShelfViews on _LibraryShelfChrome {
       if (_collection.isEmpty || onlyTypeFilter) {
         return ShelfCollectionEmptyState(
           text: switch (_collectionFilter) {
-            'video' => '暂无短剧',
-            'manju' => '暂无漫剧',
-            _ => '暂无收藏内容',
+            'video' => 'Chưa có phim ngắn',
+            'manju' => 'Chưa có truyện động',
+            _ => 'Chưa có nội dung đã yêu thích',
           },
           onFindDrama: widget.onFindDrama,
         );

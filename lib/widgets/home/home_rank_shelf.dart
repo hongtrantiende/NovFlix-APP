@@ -757,9 +757,9 @@ class _InfoRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = HomePalette.of(context);
     final status = switch (book.creationStatus) {
-      0 => '完结',
-      1 => '连载中',
-      4 => '停更',
+      0 => 'Hoàn thành',
+      1 => 'Đang ra',
+      4 => 'Ngừng cập nhật',
       _ => '',
     };
     final meta = [

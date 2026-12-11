@@ -256,7 +256,7 @@ class PlayletMorePanelSide extends StatelessWidget {
       if (onToggleClearScreen != null)
         PlayerSidePanelTile(
           tileKey: 'player-more-clear',
-          label: clearScreen ? '退出清屏' : 'Phát thu gọn',
+          label: clearScreen ? 'Thoát thu gọn' : 'Phát thu gọn',
           icon: clearScreen ? 'clear_exit' : 'clear',
           onTap: onToggleClearScreen,
         ),

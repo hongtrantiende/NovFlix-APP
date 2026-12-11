@@ -58,8 +58,8 @@ class ArchiveShelfEntry {
       return ep.isEmpty ? null : ep;
     }
     return switch (item.creationStatus) {
-      0 => '已完结',
-      1 => '连载中',
+      0 => 'Đã hoàn thành',
+      1 => 'Đang ra',
       _ => null,
     };
   }
@@ -129,10 +129,10 @@ String? archiveSourceLabel(MediaItem item, {required bool local}) {
   if (local) return 'Cục bộ';
   if (item.source == 'shuqi') return 'Shuqi';
   return switch (item.kind) {
-    'video' => '短剧',
-    'manju' => '漫剧',
-    'manga' => '漫画',
-    'audio' => '听书',
+    'video' => 'Phim ngắn',
+    'manju' => 'Truyện động',
+    'manga' => 'Truyện tranh',
+    'audio' => 'Nghe sách',
     _ => '番茄',
   };
 }

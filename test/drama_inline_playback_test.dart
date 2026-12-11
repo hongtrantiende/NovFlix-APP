@@ -491,7 +491,7 @@ void main() {
     await session.drama.load();
     await _flush(tester);
 
-    expect(find.text('暂无符合条件的短剧'), findsOneWidget);
+    expect(find.text('Chưa có phim ngắn khớp điều kiện'), findsOneWidget);
     // release 是入池不是销毁：滑回来还要复用同一个解码器。
     expect(first.disposed, isFalse);
     expect(first.calls, contains('pause'));
@@ -672,7 +672,7 @@ void main() {
 
     final historyWrite = Completer<void>();
     session.store.writeGate = historyWrite;
-    await tester.tap(find.text('看剧'));
+    await tester.tap(find.text('Xem phim'));
     await _flush(tester);
     await _flush(tester);
 
@@ -686,7 +686,7 @@ void main() {
 
     historyWrite.complete();
     await _flush(tester);
-    await tester.tap(find.text('推荐'));
+    await tester.tap(find.text('Đề xuất'));
     // 切回推荐会触发横向 pager 的 260ms 到位动画，_channelScrolling 要等动画
     // 结束的 ScrollEnd 才放行起播；单帧 _flush 只推进 ~16ms 等不到。把这段动画
     // 时间逐帧泵过去（与真机「点选频道后最多 260ms 才恢复内联播放」一致），
@@ -751,7 +751,7 @@ void main() {
     await _flush(tester);
     expect(session.players.single.calls, contains('rate:2.0'));
     expect(find.byKey(const Key('drama_rate_hint')), findsOneWidget);
-    expect(find.text('2倍速快进中'), findsOneWidget);
+    expect(find.text('Đang tua nhanh 2×'), findsOneWidget);
 
     await gesture.up();
     await _flush(tester);
@@ -789,22 +789,22 @@ void main() {
       find.byKey(const ValueKey('player-more-light-panel')),
       findsOneWidget,
     );
-    expect(find.text('倍速'), findsOneWidget);
+    expect(find.text('Tốc độ'), findsOneWidget);
     // feed 面板与官方同一条 oi3/k 行集（2026-10-11 补齐）：清晰度要会话
     // 真有多档流（本夹具单流 → 行隐藏，官方 oi3/k.P() 门），其余行都是
     // 真功能入口。
-    expect(find.text('清晰度'), findsNothing);
-    expect(find.text('清屏播放'), findsOneWidget);
-    expect(find.text('弹幕'), findsOneWidget);
-    expect(find.text('离线缓存'), findsOneWidget);
-    expect(find.text('听视频'), findsOneWidget);
-    expect(find.text('字体大小'), findsOneWidget);
+    expect(find.text('Độ phân giải'), findsNothing);
+    expect(find.text('Phát thu gọn'), findsOneWidget);
+    expect(find.text('Bình luận chạy'), findsOneWidget);
+    expect(find.text('Bộ nhớ ngoại tuyến'), findsOneWidget);
+    expect(find.text('Nghe video'), findsOneWidget);
+    expect(find.text('Cỡ phông chữ'), findsOneWidget);
     // 浅色支没有取消行（官方 aae 布局同款）。
-    expect(find.text('取消'), findsNothing);
+    expect(find.text('Hủy'), findsNothing);
 
     // 选 1.25x：面板的「倍速」入口行先收起面板，再级联开档位弹层，选中
     // 即落地并写入全局速率配置（全页播放页读同一份）。
-    await tester.tap(find.text('倍速'));
+    await tester.tap(find.text('Tốc độ'));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 300));
     await _flush(tester);
@@ -859,7 +859,7 @@ void main() {
     final sheet = tester.widget<BottomSheet>(find.byType(BottomSheet));
     expect(sheet.backgroundColor, const Color(0xFF1C1C1C));
     expect(
-      tester.widget<Text>(find.text('倍速')).style?.color,
+      tester.widget<Text>(find.text('Tốc độ')).style?.color,
       const Color(0xCCFFFFFF),
     );
     expect(tester.takeException(), isNull);
@@ -889,12 +889,12 @@ void main() {
     await _flush(tester);
     // 官方 cj3.xml：InfoPanelHotCommentView(drs) 与简介 ExtendTextView(m6)
     // 同槽约束，热评在场时整行替换简介。
-    expect(find.text('热评'), findsOneWidget);
+    expect(find.text('Bình luận nổi bật'), findsOneWidget);
     expect(
       find.byKey(const ValueKey('playlet-hot-comment-hot-1')),
       findsOneWidget,
     );
-    expect(find.textContaining('第1集丨'), findsNothing);
+    expect(find.textContaining('Tập 1 |'), findsNothing);
 
     // 点击 = 官方 SeriesHotCommentView.E：打开评论面板并定点到该条。
     await tester.tap(find.byKey(const ValueKey('playlet-hot-comment-hot-1')));
@@ -906,7 +906,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 300));
     await _flush(tester);
-    expect(find.text('热评'), findsOneWidget);
+    expect(find.text('Bình luận nổi bật'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -919,9 +919,9 @@ void main() {
     session.players.single.emitDuration(const Duration(minutes: 2));
     await _flush(tester);
     // 无热评：简介行照旧；声明行来自 video_detail.ai_usage_type。
-    expect(find.textContaining('第1集丨'), findsOneWidget);
-    expect(find.text('热评'), findsNothing);
-    expect(find.text('作者声明：内容由AI生成'), findsOneWidget);
+    expect(find.textContaining('Tập 1 |'), findsOneWidget);
+    expect(find.text('Bình luận nổi bật'), findsNothing);
+    expect(find.text('Tác giả tuyên bố: nội dung do AI tạo'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -942,14 +942,14 @@ void main() {
     await _flush(tester);
     expect(session.players.single.calls, contains('volume:0.0'));
     expect(find.byKey(const Key('drama_mute_hint')), findsOneWidget);
-    expect(find.text('取消静音'), findsOneWidget);
+    expect(find.text('Bỏ tắt tiếng'), findsOneWidget);
 
     await tester.tap(find.byKey(const Key('drama_mute_hint')));
     await _flush(tester);
     // 从未选过音量：解除静音落在 50%，不跳到系统满音量。
     expect(session.players.single.calls, contains('volume:0.5'));
     expect(find.byKey(const Key('drama_mute_hint')), findsNothing);
-    expect(find.text('已开启声音'), findsOneWidget);
+    expect(find.text('Đã bật âm thanh'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -966,10 +966,10 @@ void main() {
     await tester.longPress(find.byKey(const Key('drama_card_gestures')));
     await tester.pump(const Duration(milliseconds: 300));
     await _flush(tester);
-    expect(find.text('清晰度'), findsOneWidget);
+    expect(find.text('Độ phân giải'), findsOneWidget);
     // 档位不再内联铺开：点入口行才开档位弹层。
     expect(find.text('540P'), findsNothing);
-    await tester.tap(find.text('清晰度'));
+    await tester.tap(find.text('Độ phân giải'));
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 300));
     await _flush(tester);
@@ -980,7 +980,7 @@ void main() {
     // 选 1080P（官方 bgw）：Toast 立即出，不等换流完成。
     await tester.tap(find.byKey(const ValueKey('player-quality-sheet-0')));
     await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('清晰度已成功切换至1080P'), findsOneWidget);
+    expect(find.text('Đã chuyển độ phân giải sang 1080P'), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 400));
     await tester.pump(const Duration(milliseconds: 300));
     await _flush(tester);
@@ -1024,7 +1024,7 @@ void main() {
     session.players.single.emitDuration(const Duration(minutes: 2));
     await _flush(tester);
     expect(find.byKey(const Key('drama_seek_bar')), findsOneWidget);
-    expect(find.text('观看全片'), findsOneWidget);
+    expect(find.text('Trọn bộ'), findsOneWidget);
 
     await tester.longPress(find.byKey(const Key('drama_card_gestures')));
     await tester.pump(const Duration(milliseconds: 300));
@@ -1038,17 +1038,17 @@ void main() {
     // 清屏态：进度条与信息层整批隐藏，出口只剩面板行（官方旧底栏形态）。
     expect(find.byKey(const ValueKey('player-more-light-panel')), findsNothing);
     expect(find.byKey(const Key('drama_seek_bar')), findsNothing);
-    expect(find.text('观看全片'), findsNothing);
+    expect(find.text('Trọn bộ'), findsNothing);
 
     await tester.longPress(find.byKey(const Key('drama_card_gestures')));
     await tester.pump(const Duration(milliseconds: 300));
     await _flush(tester);
-    expect(find.text('退出清屏'), findsOneWidget);
+    expect(find.text('Thoát thu gọn'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('player-more-light-clear-row')));
     await tester.pump(const Duration(milliseconds: 300));
     await _flush(tester);
     expect(find.byKey(const Key('drama_seek_bar')), findsOneWidget);
-    expect(find.text('观看全片'), findsOneWidget);
+    expect(find.text('Trọn bộ'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -1068,7 +1068,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 300));
     await _flush(tester);
-    expect(find.text('弹幕已关闭，长按视频可开启'), findsOneWidget);
+    expect(find.text('Đã tắt bình luận chạy, nhấn giữ video để bật'), findsOneWidget);
     expect(await DanmakuPreference.load(), isFalse);
 
     // Scaffold 同时只显示一条 snackbar：入口动画（250ms）完成后才开始
@@ -1081,7 +1081,7 @@ void main() {
     );
     await tester.pump(const Duration(milliseconds: 300));
     await _flush(tester);
-    expect(find.text('弹幕已开启'), findsOneWidget);
+    expect(find.text('Đã bật bình luận chạy'), findsOneWidget);
     expect(await DanmakuPreference.load(), isTrue);
     expect(tester.takeException(), isNull);
   });

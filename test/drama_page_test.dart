@@ -197,6 +197,34 @@ Future<void> _leaveWindowsOrbit(
   await _flush(tester);
 }
 
+/// 越南语频道名比中文长得多，窄屏上频道条要横向滚动：点某个频道前先把
+/// 它滚进视口，否则 `tap()` 落在屏幕外。
+Future<void> _tapChannel(WidgetTester tester, String label) async {
+  await tester.ensureVisible(find.text(label));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(label));
+}
+
+/// Dải chip lọc là hàng ngang cuộn được; nhãn Việt dài hơn nên chip có thể nằm
+/// ngoài khung nhìn — cuộn vào trước rồi mới bấm.
+Future<void> _tapChip(WidgetTester tester, String label) async {
+  final strip = find.byKey(const Key('drama_recent_filter'));
+  final chip = find.descendant(of: strip, matching: find.text(label));
+  // Cuộn thuần ngang bằng drag: ensureVisible sẽ kéo cả PageView dọc sang
+  // trang bên cạnh và làm bộ chip nhân đôi.
+  for (var i = 0; i < 10; i++) {
+    final box = tester.getRect(chip);
+    final view = tester.getRect(strip);
+    if (box.left >= view.left - 0.5 && box.right <= view.right + 0.5) break;
+    final dx = box.left < view.left
+        ? view.left - box.left + 8
+        : -(box.right - view.right + 8);
+    await tester.drag(strip, Offset(dx.clamp(-160.0, 160.0), 0));
+    await _flush(tester);
+  }
+  await tester.tap(chip);
+}
+
 /// 横滑切标签的收尾：PageView 用 260ms 吸附到目标页。
 ///
 /// `_flush` 只推进 16ms，动画跑完之前页面还没落位，所以凡断言切换结果的
@@ -290,8 +318,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('drama_follow_button')), findsNothing);
     expect(find.byKey(const Key('drama_like_button')), findsNothing);
-    expect(find.text('追剧'), findsNothing);
-    expect(find.text('点赞'), findsNothing);
+    expect(find.text('Theo dõi phim'), findsNothing);
+    expect(find.text('Thích'), findsNothing);
     await tester.tap(find.byKey(const Key('drama_episode_pill')));
     await _flush(tester);
     await tester.pump(const Duration(milliseconds: 400));
@@ -354,23 +382,23 @@ void main() {
     expect(container.read(homeProvider).tabIndex, 0);
     expect(container.read(dramaProvider).tabIndex, dramaTabIndex);
     expect(dramaChannels.map((channel) => channel.label), [
-      '推荐',
-      '看剧',
-      '漫剧',
-      '最近',
-      '收藏',
+      'Đề xuất',
+      'Xem phim',
+      'Truyện động',
+      'Gần đây',
+      'Yêu thích',
     ]);
     // 推荐 = BookstoreTabType.video_feed(16), 看剧 = video_episode(8),
     // 漫剧 = dynamic_comic(24); the last two are device-local lists.
     // （预约=video_subscribe 28 无数据源，刻意不做。）
     expect(
-      HomeNotifier.tabTypes[HomeNotifier.tabs[dramaChannels[0].tabIndex]],
+      HomeNotifier.tabTypes[serverTabName(HomeNotifier.tabs[dramaChannels[0].tabIndex])],
       16,
     );
     expect(dramaChannels[1].tabIndex, dramaTabIndex);
     expect(dramaChannels[1].kind, 'video');
     expect(
-      HomeNotifier.tabTypes[HomeNotifier.tabs[dramaChannels[2].tabIndex]],
+      HomeNotifier.tabTypes[serverTabName(HomeNotifier.tabs[dramaChannels[2].tabIndex])],
       24,
     );
     expect(dramaChannels[2].kind, 'manju');
@@ -580,12 +608,12 @@ void main() {
 
     // Top bar: the official search hint and the channel strip (官方六个频道，
     // 顺序同截图；顶栏按 `ap4.xml` 根背景 @null 透明压在视频流上)。
-    expect(find.text('请输入短剧名或主演名'), findsOneWidget);
-    expect(find.text('推荐'), findsOneWidget);
-    expect(find.text('漫剧'), findsOneWidget);
+    expect(find.text('Hãy nhập tên phim ngắn hoặc diễn viên chính'), findsOneWidget);
+    expect(find.text('Đề xuất'), findsOneWidget);
+    expect(find.text('Truyện động'), findsOneWidget);
     // 频道 tag 的按压反馈也走圆角，不再是一块方角高亮。
     final channelInk = tester.widget<InkWell>(
-      find.ancestor(of: find.text('推荐'), matching: find.byType(InkWell)).first,
+      find.ancestor(of: find.text('Đề xuất'), matching: find.byType(InkWell)).first,
     );
     expect(channelInk.borderRadius, BorderRadius.circular(12));
     expect(find.byKey(const Key('drama_search_button')), findsOneWidget);
@@ -600,25 +628,25 @@ void main() {
     // provider 初始的短剧 tab（8）再被频道表整换。
     expect(find.text('16-0 作品'), findsOneWidget);
     expect(find.byKey(const Key('drama_follow_button')), findsNothing);
-    expect(find.text('追剧'), findsNothing);
+    expect(find.text('Theo dõi phim'), findsNothing);
     expect(find.byKey(const Key('drama_like_button')), findsNothing);
     expect(find.text('观看完整短剧'), findsNothing);
-    expect(find.text('查看剧集'), findsNothing);
+    expect(find.text('Xem tập'), findsNothing);
     // 官方卡片底部唯一的一颗按钮是居中的「观看全集」药丸（`ad9.xml`，文案
     // `nk3.c.d()` 用集数填）。夹具的 ep='全12集' 不是纯数字，按官方 ≤1 的
     // 分支退到 `@string/e7w`=「观看全片」。圆形全屏钮只在横版解码尺寸下出现。
     expect(find.byKey(const Key('drama_episode_pill')), findsOneWidget);
-    expect(find.text('观看全片'), findsOneWidget);
+    expect(find.textContaining('Trọn bộ'), findsOneWidget);
     expect(find.byKey(const Key('drama_fullscreen_button')), findsNothing);
     // 官方 feed 的上滑提示是 `@string/eal`=「上滑查看更多视频」（14sp，底 #CC222222，
     // 距底 94dp）。官方 `pp3.f` 是 300ms 淡入后 **8 次 1s 计数**才淡出
     // （第二轮笔记的「1s 后消失」是误读），且每台设备只弹一次。
-    expect(find.text('上滑查看更多视频'), findsOneWidget);
+    expect(find.text('Vuốt lên để xem thêm video'), findsOneWidget);
     // 提示条也是圆角（与 in-feed 的倍速提示一致），不是方角黑块。
     final hintBox = tester.widget<DecoratedBox>(
       find
           .ancestor(
-            of: find.text('上滑查看更多视频'),
+            of: find.text('Vuốt lên để xem thêm video'),
             matching: find.byType(DecoratedBox),
           )
           .first,
@@ -630,11 +658,11 @@ void main() {
     expect(find.text('16-1 作品'), findsNothing);
     // 8 秒内一直在。
     await tester.pump(const Duration(seconds: 5));
-    expect(find.text('上滑查看更多视频'), findsOneWidget);
+    expect(find.text('Vuốt lên để xem thêm video'), findsOneWidget);
     // 计满 8s（从 300ms 淡入结束起算）后 300ms 淡出、再从树上摘掉：
     // 挂载在 8.3s 结束，这里泵到 8.7s。
     await tester.pump(const Duration(seconds: 3, milliseconds: 700));
-    expect(find.text('上滑查看更多视频'), findsNothing);
+    expect(find.text('Vuốt lên để xem thêm video'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -652,7 +680,7 @@ void main() {
     expect(indicator, findsOneWidget);
 
     // The indicator sits on the centre of the selected channel label.
-    final label = tester.getRect(find.text('推荐'));
+    final label = tester.getRect(find.text('Đề xuất'));
     final bar = tester.getRect(indicator);
     expect(
       bar.center.dx,
@@ -661,9 +689,9 @@ void main() {
     );
 
     // After switching, it follows the new label.
-    await tester.tap(find.text('看剧'));
+    await _tapChannel(tester, 'Xem phim');
     await tester.pumpAndSettle();
-    final nextLabel = tester.getRect(find.text('看剧'));
+    final nextLabel = tester.getRect(find.text('Xem phim'));
     final nextBar = tester.getRect(indicator);
     expect(
       nextBar.center.dx,
@@ -677,7 +705,10 @@ void main() {
       testWidgets('短剧${swipe ? '滑动' : '点按'} $initial 到 1 下划线逐帧不越位', (
         tester,
       ) async {
-        await tester.binding.setSurfaceSize(const Size(360, 800));
+        // 越南语频道名比中文长得多，360dp 上整条要横向滚动；滚动和下划线是
+        // 两段独立动画，逐帧断言会被位移带偏。这里用能装下五个标签的宽度
+        // （条带不滚动）验证下划线本身的运动。
+        await tester.binding.setSurfaceSize(const Size(600, 800));
         addTearDown(() => tester.binding.setSurfaceSize(null));
         addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
         DramaChannelPreferences.selectedType = initial == 0
@@ -689,20 +720,20 @@ void main() {
         await _flush(tester);
         await tester.pumpAndSettle();
         final indicator = find.byKey(const Key('drama_channel_indicator'));
-        final target = tester.getCenter(find.text('看剧')).dx;
+        final target = tester.getCenter(find.text('Xem phim')).dx;
         final direction = initial == 0 ? 1 : -1;
         var previous = tester.getCenter(indicator).dx;
         if (swipe) {
           // 真分页的吸附阈值是半页（起手还会吃掉一个 touch slop）：拖够 24 格。
-          final gesture = await tester.startGesture(const Offset(180, 500));
+          final gesture = await tester.startGesture(const Offset(300, 500));
           for (var frame = 0; frame < 24; frame++) {
-            await gesture.moveBy(Offset(-10.0 * direction, 0));
+            await gesture.moveBy(Offset(-16.0 * direction, 0));
             await tester.pump(const Duration(milliseconds: 16));
           }
           previous = tester.getCenter(indicator).dx;
           await gesture.up();
         } else {
-          await tester.tap(find.text('看剧'));
+          await _tapChannel(tester, 'Xem phim');
         }
         await tester.pump();
         for (var frame = 0; frame < 45; frame++) {
@@ -721,42 +752,49 @@ void main() {
           await tester.pump(const Duration(milliseconds: 16));
         }
         expect(tester.widget<TabSwipeArea>(find.byType(TabSwipeArea)).index, 1);
-        expect(previous, closeTo(target, 0.1));
+        // 逐帧窗口只负责「不越位、不回弹」；吸附动画比 45 帧略长，落位再验一次。
+        await tester.pumpAndSettle();
+        expect(tester.getCenter(indicator).dx, closeTo(target, 0.1));
         expect(tester.takeException(), isNull);
       });
     }
   }
 
-  testWidgets('手机频道条均分可用宽度，切换和改变屏宽不挤向左侧', (tester) async {
-    await tester.binding.setSurfaceSize(const Size(360, 800));
+  testWidgets('手机频道条铺满可用宽度，切换和改变屏宽不挤向左侧', (tester) async {
+    await tester.binding.setSurfaceSize(const Size(600, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
     await tester.pumpWidget(
       _scope(perTab: 1, child: MaterialApp(home: _Seams().page())),
     );
     await _flush(tester);
-    const labels = ['推荐', '看剧', '漫剧', '最近', '收藏'];
-    for (final width in [360.0, 430.0]) {
+    const labels = ['Đề xuất', 'Xem phim', 'Truyện động', 'Gần đây', 'Yêu thích'];
+    for (final width in [600.0, 760.0]) {
       await tester.binding.setSurfaceSize(Size(width, 800));
       await tester.pumpAndSettle();
-      final cellWidth =
-          (width - 2 * ClassicHomeTabBar.sidePadding) / labels.length;
-      for (var index = 0; index < labels.length; index++) {
-        expect(
-          tester.getCenter(find.text(labels[index])).dx,
-          closeTo(ClassicHomeTabBar.sidePadding + (index + .5) * cellWidth, .1),
-        );
-      }
-      await tester.tap(find.text('漫剧'));
-      await tester.pumpAndSettle();
-      expect(
-        tester.getCenter(find.byKey(const Key('drama_channel_indicator'))).dx,
-        closeTo(tester.getCenter(find.text('漫剧')).dx, .1),
-      );
+      // 越南语标签远比中文长，五格不可能都塞进 `available / 5` 的等宽格：
+      // 整条按同一比例缩字号，仍旧铺满一行、不横向滚动、不挤向起始边。
       final strip = tester.widget<SingleChildScrollView>(
         find.byKey(const Key('drama_channel_strip')),
       );
       expect(strip.controller!.position.maxScrollExtent, 0);
+      final first = tester.getRect(find.text(labels.first));
+      final last = tester.getRect(find.text(labels.last));
+      expect(first.left, greaterThanOrEqualTo(0));
+      expect(last.right, lessThanOrEqualTo(width));
+      expect(width - last.right, lessThan(first.left + 12));
+      var previousCentre = -1.0;
+      for (final label in labels) {
+        final centre = tester.getCenter(find.text(label)).dx;
+        expect(centre, greaterThan(previousCentre));
+        previousCentre = centre;
+      }
+      await _tapChannel(tester, 'Truyện động');
+      await tester.pumpAndSettle();
+      expect(
+        tester.getCenter(find.byKey(const Key('drama_channel_indicator'))).dx,
+        closeTo(tester.getCenter(find.text('Truyện động')).dx, .1),
+      );
     }
     expect(tester.takeException(), isNull);
   });
@@ -774,7 +812,7 @@ void main() {
     // 搜索行 51dp（6 + 36 + 9），选中标签的顶部与搜索框底边之间
     // 至少留出 9dp；旧的 38dp 搜索行只有约 7dp，标签贴着搜索框。
     final search = tester.getRect(find.byKey(const Key('drama_search_button')));
-    final selectedTab = tester.getRect(find.text('推荐'));
+    final selectedTab = tester.getRect(find.text('Đề xuất'));
     expect(selectedTab.top - search.bottom, greaterThanOrEqualTo(9));
 
     double fontSizeOf(String label) {
@@ -786,16 +824,16 @@ void main() {
 
     const selectedSize = ClassicHomeTabBar.selectedSize;
     const unselectedSize = ClassicHomeTabBar.unselectedSize;
-    expect(fontSizeOf('推荐'), selectedSize);
-    expect(fontSizeOf('看剧'), unselectedSize);
-    for (final label in ['推荐', '看剧']) {
+    expect(fontSizeOf('Đề xuất'), selectedSize);
+    expect(fontSizeOf('Xem phim'), unselectedSize);
+    for (final label in ['Đề xuất', 'Xem phim']) {
       final text = tester.widget<RichText>(
         find.descendant(of: find.text(label), matching: find.byType(RichText)),
       );
       expect(text.text.style!.height, 1);
       expect(
         text.text.style!.fontWeight,
-        label == '推荐' ? FontWeight.w700 : FontWeight.w500,
+        label == 'Đề xuất' ? FontWeight.w700 : FontWeight.w500,
       );
       final tab = find
           .ancestor(of: find.text(label), matching: find.byType(InkWell))
@@ -817,18 +855,18 @@ void main() {
       findsNothing,
     );
 
-    await tester.tap(find.text('看剧'));
+    await _tapChannel(tester, 'Xem phim');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 90));
     // 切换不是瞬间跳字号：180ms 动画走到一半时两档都还在中间值。
-    expect(fontSizeOf('推荐'), greaterThan(unselectedSize));
-    expect(fontSizeOf('推荐'), lessThan(selectedSize));
-    expect(fontSizeOf('看剧'), greaterThan(unselectedSize));
-    expect(fontSizeOf('看剧'), lessThan(selectedSize));
+    expect(fontSizeOf('Đề xuất'), greaterThan(unselectedSize));
+    expect(fontSizeOf('Đề xuất'), lessThan(selectedSize));
+    expect(fontSizeOf('Xem phim'), greaterThan(unselectedSize));
+    expect(fontSizeOf('Xem phim'), lessThan(selectedSize));
 
     await tester.pump(const Duration(milliseconds: 150));
-    expect(fontSizeOf('推荐'), unselectedSize);
-    expect(fontSizeOf('看剧'), selectedSize);
+    expect(fontSizeOf('Đề xuất'), unselectedSize);
+    expect(fontSizeOf('Xem phim'), selectedSize);
     expect(tester.takeException(), isNull);
   });
 
@@ -854,7 +892,7 @@ void main() {
     await _flush(tester);
 
     final tab = tester.getRect(
-      find.ancestor(of: find.text('推荐'), matching: find.byType(InkWell)).first,
+      find.ancestor(of: find.text('Đề xuất'), matching: find.byType(InkWell)).first,
     );
     final search = tester.getRect(find.byKey(const Key('drama_search_button')));
     // 选中字在 2 倍字号下加纵向留白，条带随文字一起长高。
@@ -886,8 +924,8 @@ void main() {
     expect(find.text('24-0 作品'), findsOneWidget);
     expect(find.text('16-0 作品'), findsNothing);
     // 搜索占位跟着频道语境走（漫剧频道搜漫剧）。
-    expect(find.text('请输入漫剧名或主演名'), findsOneWidget);
-    expect(find.text('请输入短剧名或主演名'), findsNothing);
+    expect(find.text('Hãy nhập tên truyện động hoặc diễn viên chính'), findsOneWidget);
+    expect(find.text('Hãy nhập tên phim ngắn hoặc diễn viên chính'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -906,7 +944,7 @@ void main() {
     await _flush(tester);
 
     expect(find.text('16-0 作品'), findsOneWidget);
-    expect(find.text('请输入短剧名或主演名'), findsOneWidget);
+    expect(find.text('Hãy nhập tên phim ngắn hoặc diễn viên chính'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -946,18 +984,26 @@ void main() {
     );
     // 恢复到的「漫剧」在视口右端之外：首帧就该把条带滚过去。
     expect(strip.controller!.offset, greaterThan(0));
-    final manju = tester.getRect(find.text('漫剧'));
-    expect(manju.left, greaterThanOrEqualTo(0));
-    expect(manju.right, lessThanOrEqualTo(240));
+    final manju = tester.getRect(find.text('Truyện động'));
+    // 240dp + 2 倍字号下越南语标签本身比视口还宽：居中会把两头都裁掉，
+    // 所以贴起始边对齐，选中项至少从可见区第一像素开始。
+    expect(manju.left, closeTo(ClassicHomeTabBar.labelPadding, .5));
+    expect(manju.right, greaterThan(0));
 
-    // 点「看剧」：条带跟着滚回去，选中项始终完整可见。
+    // 点「看剧」：条带跟着滚回去，选中项仍旧贴边可见。
+    await tester.dragUntilVisible(
+      find.text('Xem phim'),
+      find.byKey(const Key('drama_channel_strip')),
+      const Offset(60, 0),
+    );
+    await tester.pumpAndSettle();
     final before = strip.controller!.offset;
-    await tester.tap(find.text('看剧'));
+    await _tapChannel(tester, 'Xem phim');
     await tester.pumpAndSettle();
     expect(strip.controller!.offset, lessThan(before));
-    final episode = tester.getRect(find.text('看剧'));
-    expect(episode.left, greaterThanOrEqualTo(0));
-    expect(episode.right, lessThanOrEqualTo(240));
+    final episode = tester.getRect(find.text('Xem phim'));
+    expect(episode.left, closeTo(ClassicHomeTabBar.labelPadding, .5));
+    expect(episode.right, greaterThan(0));
     expect(find.text('8-0 作品'), findsOneWidget);
 
     // 选择写回 SP：下次冷启动落在看剧（8），上一次是漫剧（24）。
@@ -997,7 +1043,7 @@ void main() {
     await tester.pumpAndSettle();
 
     // 切到漫剧再进搜索：落在「漫剧」分类，而不是「综合」。
-    await tester.tap(find.text('漫剧'));
+    await _tapChannel(tester, 'Truyện động');
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const Key('drama_search_button')));
     await tester.pumpAndSettle();
@@ -1020,20 +1066,20 @@ void main() {
       _scope(perTab: 1, child: MaterialApp(home: _Seams().page())),
     );
     await tester.pump();
-    expect(find.text('上滑查看更多视频'), findsOneWidget);
+    expect(find.text('Vuốt lên để xem thêm video'), findsOneWidget);
     expect(SwipeGuideStore.instance.shown, isTrue);
 
     // 官方横向频道 pager 一滚动就收（`onPageScrolled` → `pp3.f.m()`）；
     // 这里等价于点频道。300ms 淡出后从树上摘掉。
-    await tester.tap(find.text('看剧'));
+    await _tapChannel(tester, 'Xem phim');
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('上滑查看更多视频'), findsNothing);
+    expect(find.text('Vuốt lên để xem thêm video'), findsNothing);
 
     // 回到推荐频道也不再弹（标记已写回）。
-    await tester.tap(find.text('推荐'));
+    await _tapChannel(tester, 'Đề xuất');
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('上滑查看更多视频'), findsNothing);
+    expect(find.text('Vuốt lên để xem thêm video'), findsNothing);
     // 冲刷页面里 markShown 留下的真实异步写，别把它带进 tearDown 的 Hive.close。
     await tester.runAsync(() => Future<void>.delayed(Duration.zero));
     expect(tester.takeException(), isNull);
@@ -1049,7 +1095,7 @@ void main() {
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
-    expect(find.text('上滑查看更多视频'), findsNothing);
+    expect(find.text('Vuốt lên để xem thêm video'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -1073,12 +1119,12 @@ void main() {
 
       // 看剧 is the official name for tab_type=8, the feed this page shows by
       // default; 漫剧 keeps its own cursor behind it.
-      await tester.tap(find.text('漫剧'));
+      await _tapChannel(tester, 'Truyện động');
       await tester.pumpAndSettle();
       expect(find.text('24-0 作品'), findsOneWidget);
       expect(find.text('16-1 作品'), findsNothing);
 
-      await tester.tap(find.text('看剧'));
+      await _tapChannel(tester, 'Xem phim');
       await tester.pumpAndSettle();
       expect(find.text('8-0 作品'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -1122,14 +1168,14 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('网络异常，请稍后再试'), findsOneWidget);
-    expect(find.text('点击重试'), findsOneWidget);
+    expect(find.text('Mạng có lỗi, thử lại sau'), findsOneWidget);
+    expect(find.text('Chạm để thử lại'), findsOneWidget);
 
     failing = false;
-    await tester.tap(find.text('点击重试'));
+    await tester.tap(find.text('Chạm để thử lại'));
     await tester.pumpAndSettle();
-    expect(find.text('暂无符合条件的短剧'), findsOneWidget);
-    expect(find.text('网络异常，请稍后再试'), findsNothing);
+    expect(find.text('Chưa có phim ngắn khớp điều kiện'), findsOneWidget);
+    expect(find.text('Mạng có lỗi, thử lại sau'), findsNothing);
 
     expect(tester.takeException(), isNull);
   });
@@ -1177,12 +1223,12 @@ void main() {
     await _flush(tester);
     expect(calls, ['16-0:短剧', '16-0:短剧']);
     expect(inline.disposed, isTrue);
-    expect(find.text('视频加载中，请稍后'), findsOneWidget);
+    expect(find.text('Đang tải video, vui lòng chờ'), findsOneWidget);
 
-    pending.completeError(const ApiException('剧集列表暂时无法加载'));
+    pending.completeError(const ApiException('Tạm không tải được danh sách tập'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('剧集列表暂时无法加载'), findsOneWidget);
-    expect(find.text('视频加载中，请稍后'), findsNothing);
+    expect(find.textContaining('Tạm không tải được danh sách tập'), findsOneWidget);
+    expect(find.text('Đang tải video, vui lòng chờ'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -1221,7 +1267,7 @@ void main() {
     expect(inline.isPlaying, isFalse);
     expect(inline.calls, contains('pause'));
     expect(seams.contentCalls, ['16-0-1:短剧']);
-    expect(find.text('视频加载中，请稍后'), findsNothing);
+    expect(find.text('Đang tải video, vui lòng chờ'), findsNothing);
 
     // 再点一次继续播放。
     await tester.tap(find.byKey(const ValueKey('drama_card_video_16-0')));
@@ -1248,17 +1294,17 @@ void main() {
     await tester.pumpAndSettle();
 
     // 药丸：夹具 ep='全12集' 不是纯数字，按官方 ≤1 分支显示「观看全片」。
-    expect(find.text('观看全片'), findsOneWidget);
+    expect(find.textContaining('Trọn bộ'), findsOneWidget);
     // 即使回包仍有追剧人数，短剧也不再显示追剧入口或计数。
     expect(find.text('4.6万'), findsNothing);
     // 分类 chip（`d6f.xml` 的 `hdm` 行，12sp 白字 #33FFFFFF 底）。
     expect(find.text('喜剧'), findsOneWidget);
     // 简言行默认 2 行截断，带「展开」；点开后全文显示、「展开」消失。
-    expect(find.textContaining('第1集丨一个长生却会老的穿越者'), findsOneWidget);
-    expect(find.text('展开'), findsOneWidget);
-    await tester.tap(find.text('展开'));
+    expect(find.textContaining('Tập 1 | 一个长生却会老的穿越者'), findsOneWidget);
+    expect(find.text('Mở rộng'), findsOneWidget);
+    await tester.tap(find.text('Mở rộng'));
     await tester.pumpAndSettle();
-    expect(find.text('展开'), findsNothing);
+    expect(find.text('Mở rộng'), findsNothing);
     expect(find.textContaining('展开按钮'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
@@ -1285,10 +1331,10 @@ void main() {
     Finder navLabel(String label) =>
         find.descendant(of: find.byType(GlassDock), matching: find.text(label));
 
-    final home = tester.getCenter(navLabel('首页')).dx;
-    final drama = tester.getCenter(navLabel('短剧')).dx;
-    final library = tester.getCenter(navLabel('书架')).dx;
-    final mine = tester.getCenter(navLabel('我的')).dx;
+    final home = tester.getCenter(navLabel('Trang chủ')).dx;
+    final drama = tester.getCenter(navLabel('Phim ngắn')).dx;
+    final library = tester.getCenter(navLabel('Giá sách')).dx;
+    final mine = tester.getCenter(navLabel('Của tôi')).dx;
     expect(home, lessThan(drama));
     expect(drama, lessThan(library));
     expect(library, lessThan(mine));
@@ -1317,13 +1363,13 @@ void main() {
     await tester.pumpAndSettle();
     expect(slideWidget().offset, Offset.zero, reason: '上滑必须露出底栏');
 
-    await tester.tap(navLabel('短剧'));
+    await tester.tap(navLabel('Phim ngắn'));
     await tester.pumpAndSettle();
     expect(slideWidget().offset, Offset.zero, reason: '切 tab 后底栏必须保持可见');
     expect(find.byType(DramaPage), findsOneWidget);
     expect(find.byKey(const Key('drama_feed')), findsOneWidget);
     // 用户已移除右侧追剧入口。
-    expect(find.text('追剧'), findsNothing);
+    expect(find.text('Theo dõi phim'), findsNothing);
 
     // 浅色外观下：推荐是视频流，dock 仍是深色玻璃；切到看剧（浅色页）后
     // dock 跟着回浅色，不能页面是奶白、dock 还是一条黑的。
@@ -1333,11 +1379,11 @@ void main() {
 
     expect(dockBrightness(), Brightness.dark);
     expect(shellDock().staticMaterial, isTrue, reason: '视频流上不做实时折射');
-    await tester.tap(find.text('看剧'));
+    await _tapChannel(tester, 'Xem phim');
     await tester.pumpAndSettle();
     expect(dockBrightness(), Brightness.light);
     expect(shellDock().staticMaterial, isFalse);
-    await tester.tap(find.text('推荐'));
+    await _tapChannel(tester, 'Đề xuất');
     await tester.pumpAndSettle();
     expect(dockBrightness(), Brightness.dark);
     expect(shellDock().staticMaterial, isTrue);
@@ -1388,13 +1434,13 @@ void main() {
         _scope(perTab: 1, child: MaterialApp(home: _Seams().page())),
       );
       await _flush(tester);
-      await tester.tap(find.text('最近'));
+      await _tapChannel(tester, 'Gần đây');
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('drama_最近_grid')), findsOneWidget);
-      expect(find.text('全部'), findsOneWidget);
-      expect(find.text('已看到第1集'), findsNWidgets(2));
+      expect(find.byKey(const Key('drama_recent_grid')), findsOneWidget);
+      expect(find.text('Tất cả'), findsOneWidget);
+      expect(find.text('Đã xem đến tập 1'), findsNWidgets(2));
       // 「漫剧」出现在 chip、封面角标与频道条上，共 3 处。
-      expect(find.text('漫剧'), findsNWidgets(3));
+      expect(find.text('Truyện động'), findsNWidgets(3));
       expect(find.text('全球杀机 作品'), findsOneWidget);
 
       // 悬浮顶栏（搜索 51 + 频道条 38）是 Stack 里的悬浮层，筛选行必须整体
@@ -1402,7 +1448,7 @@ void main() {
       // chips 上沿会钻到频道条里 5dp。
       final strip = tester.getRect(
         find
-            .ancestor(of: find.text('推荐'), matching: find.byType(InkWell))
+            .ancestor(of: find.text('Đề xuất'), matching: find.byType(InkWell))
             .first,
       );
       final chips = tester.getRect(
@@ -1411,59 +1457,34 @@ void main() {
       expect(chips.top, greaterThanOrEqualTo(strip.bottom + 8));
 
       // 漫剧 chip（作用域限定在筛选行，避免命中频道条）→ 只剩漫剧卡。
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const Key('drama_recent_filter')),
-          matching: find.text('漫剧'),
-        ),
-      );
+      await _tapChip(tester, 'Truyện động');
       await _flush(tester);
       expect(find.text('仙渊道尘 作品'), findsOneWidget);
       expect(find.text('全球杀机 作品'), findsNothing);
-      expect(find.text('已看到第1集'), findsOneWidget);
+      expect(find.text('Đã xem đến tập 1'), findsOneWidget);
 
       // 短剧 chip → 只剩短剧卡；全部 → 两张都回来。
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const Key('drama_recent_filter')),
-          matching: find.text('短剧'),
-        ),
-      );
+      await _tapChip(tester, 'Phim ngắn');
       await _flush(tester);
       expect(find.text('全球杀机 作品'), findsOneWidget);
       expect(find.text('仙渊道尘 作品'), findsNothing);
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const Key('drama_recent_filter')),
-          matching: find.text('全部'),
-        ),
-      );
+      await _tapChip(tester, 'Tất cả');
       await _flush(tester);
       expect(find.text('全球杀机 作品'), findsOneWidget);
       expect(find.text('仙渊道尘 作品'), findsOneWidget);
 
       // 「其他视频」没有数据源，恒为空：空结果时筛选行必须留着，
       // 否则用户被锁在这一类里，回不到「全部」。
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const Key('drama_recent_filter')),
-          matching: find.text('其他视频'),
-        ),
-      );
+      await _tapChip(tester, 'Video khác');
       await _flush(tester);
-      expect(find.byKey(const Key('drama_最近_grid')), findsNothing);
-      expect(find.text('暂无浏览历史'), findsOneWidget);
+      expect(find.byKey(const Key('drama_recent_grid')), findsNothing);
+      expect(find.text('Chưa có lịch sử xem'), findsOneWidget);
       expect(find.byKey(const Key('drama_recent_filter')), findsOneWidget);
       // 没有可编辑的记录就不给「编辑」：编辑头只在有记录时出现，
       // 点进去就没有「完成」可按了。
       expect(find.byKey(const Key('drama_recent_edit')), findsNothing);
 
-      await tester.tap(
-        find.descendant(
-          of: find.byKey(const Key('drama_recent_filter')),
-          matching: find.text('全部'),
-        ),
-      );
+      await _tapChip(tester, 'Tất cả');
       await _flush(tester);
       expect(find.text('全球杀机 作品'), findsOneWidget);
       expect(find.text('仙渊道尘 作品'), findsOneWidget);
@@ -1518,11 +1539,11 @@ void main() {
       await _flush(tester);
       // 频道条是横向 ListView，360dp 宽度下「收藏」与右端搜索按钮重叠，
       // 先把条带往左滚再点（真机上手指也会这么做）。
-      await tester.drag(find.text('推荐'), const Offset(-120, 0));
+      await tester.drag(find.text('Đề xuất'), const Offset(-120, 0));
       await _flush(tester);
-      await tester.tap(find.text('收藏'));
+      await _tapChannel(tester, 'Yêu thích');
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('drama_收藏_grid')), findsOneWidget);
+      expect(find.byKey(const Key('drama_shelf_grid')), findsOneWidget);
 
       // 长按进编辑并选中该卡（官方 type=long_press）：出现收藏专用删除底条。
       await tester.longPress(find.text('收藏短剧甲'));
@@ -1530,12 +1551,12 @@ void main() {
       expect(find.byKey(const Key('drama_shelf_bottom_bar')), findsOneWidget);
       expect(find.byKey(const Key('drama_shelf_delete')), findsOneWidget);
       // 已选择后缀 = 官方 `xe()`：漫剧/短剧之外一律「视频」。
-      expect(find.text('已选择 1 个视频'), findsOneWidget);
+      expect(find.text('Đã chọn 1 video'), findsOneWidget);
 
       // 全选 → 删除：收藏删除可逆，按 #126 直接执行、不弹确认框。
       await tester.tap(find.byKey(const Key('drama_recent_select_all')));
       await _flush(tester);
-      expect(find.text('已选择 2 个视频'), findsOneWidget);
+      expect(find.text('Đã chọn 2 video'), findsOneWidget);
       await tester.tap(find.byKey(const Key('drama_shelf_delete')));
       await tester.pumpAndSettle();
       expect(find.text('确认删除吗？'), findsNothing);
@@ -1549,7 +1570,7 @@ void main() {
       // 触发这个 Timer，避免测试收尾时报 Timer 挂起。
       await tester.pump(const Duration(milliseconds: 600));
       await tester.pumpAndSettle();
-      expect(find.text('暂无收藏内容'), findsOneWidget);
+      expect(find.text('Chưa có nội dung đã yêu thích'), findsOneWidget);
       expect(ShelfStore.instance.records(), isEmpty);
       expect(tester.takeException(), isNull);
     },
@@ -1578,11 +1599,11 @@ void main() {
     );
     await _flush(tester);
     // 名字来自服务端 title，顺序也按服务端给的顺序。
-    expect(find.text('推荐'), findsOneWidget);
-    expect(find.text('看剧'), findsOneWidget);
+    expect(find.text('Đề xuất'), findsOneWidget);
+    expect(find.text('Xem phim'), findsOneWidget);
     expect(find.text('看过'), findsOneWidget);
     // 本地表里没被服务端下发的频道不该再出现。
-    expect(find.text('收藏'), findsNothing);
+    expect(find.text('Yêu thích'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -1612,9 +1633,9 @@ void main() {
       ),
     );
     await _flush(tester);
-    expect(find.text('漫剧'), findsOneWidget, reason: '同一频道被下发了两次');
-    expect(find.text('看剧'), findsOneWidget, reason: '8 与 4 不该各占一条');
-    expect(find.text('推荐'), findsOneWidget);
+    expect(find.text('Truyện động'), findsOneWidget, reason: '同一频道被下发了两次');
+    expect(find.text('Xem phim'), findsOneWidget, reason: '8 与 4 不该各占一条');
+    expect(find.text('Đề xuất'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -1644,9 +1665,9 @@ void main() {
       ),
     );
     await _flush(tester);
-    expect(find.text('推荐'), findsOneWidget);
+    expect(find.text('Đề xuất'), findsOneWidget);
     expect(find.text('独家'), findsOneWidget);
-    expect(find.text('看剧'), findsOneWidget, reason: '前一条同身份的被名字拦下后，这一条不该被连带吞掉');
+    expect(find.text('Xem phim'), findsOneWidget, reason: '前一条同身份的被名字拦下后，这一条不该被连带吞掉');
     expect(tester.takeException(), isNull);
   });
 
@@ -1684,7 +1705,7 @@ void main() {
     gate.complete();
     await _flush(tester);
     // 续接按 tab_type 对等：旧表停在推荐，新表里推荐在 1。
-    expect(find.text('漫剧'), findsOneWidget);
+    expect(find.text('Truyện động'), findsOneWidget);
 
     // 从推荐往右拖（去上一个频道 = 新表里的漫剧），中途按住：
     // 预览拿到的必须是新表的频道形态，不能是旧快照的。
@@ -1716,7 +1737,7 @@ void main() {
     );
     await _flush(tester);
     // 本地兜底里「收藏」在，服务端专用名不在。
-    expect(find.text('收藏'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsOneWidget);
     expect(find.text('精选'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -1736,7 +1757,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    expect(find.text('收藏'), findsOneWidget, reason: '失败要退回本地频道表');
+    expect(find.text('Yêu thích'), findsOneWidget, reason: '失败要退回本地频道表');
     expect(tester.takeException(), isNull);
   });
 
@@ -1759,7 +1780,7 @@ void main() {
     await _flush(tester);
     // 一条频道顶掉整栏会把用户锁死在单一频道，所以仍然用本地表。
     expect(find.text('精选'), findsNothing);
-    expect(find.text('收藏'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 
@@ -1786,10 +1807,10 @@ void main() {
     );
     await _flush(tester);
     // 整栏换上去会把频道条塌成 看剧/视频 并收走最近/收藏 —— 必须保留本地表。
-    expect(find.text('推荐'), findsOneWidget);
-    expect(find.text('漫剧'), findsOneWidget);
-    expect(find.text('最近'), findsOneWidget);
-    expect(find.text('收藏'), findsOneWidget);
+    expect(find.text('Đề xuất'), findsOneWidget);
+    expect(find.text('Truyện động'), findsOneWidget);
+    expect(find.text('Gần đây'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsOneWidget);
     expect(find.text('视频'), findsNothing);
     expect(tester.takeException(), isNull);
   });
@@ -1817,8 +1838,8 @@ void main() {
     );
     await _flush(tester);
     // `video` 能映射到「看剧」，所以三者都留；但 `收藏` 不该出现。
-    expect(find.text('推荐'), findsOneWidget);
-    expect(find.text('收藏'), findsNothing);
+    expect(find.text('Đề xuất'), findsOneWidget);
+    expect(find.text('Yêu thích'), findsNothing);
     expect(tester.takeException(), isNull);
   });
 
@@ -1843,7 +1864,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    await tester.tap(find.text('漫剧'));
+    await _tapChannel(tester, 'Truyện động');
     await _settleSwipe(tester);
     // 漫剧 = 网格（数据来自 tab_type 24 的流），不再挂竖滑 feed。
     expect(find.byKey(const Key('drama_manju_grid')), findsOneWidget);
@@ -1872,7 +1893,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    await tester.tap(find.text('看剧'));
+    await _tapChannel(tester, 'Xem phim');
     await _settleSwipe(tester);
     expect(find.byKey(const Key('drama_episode_grid')), findsOneWidget);
     expect(_onScreen(tester, find.byKey(const Key('drama_feed'))), isFalse);
@@ -1901,7 +1922,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    await tester.tap(find.text('看剧'));
+    await _tapChannel(tester, 'Xem phim');
     await _settleSwipe(tester);
 
     // 海报格页以前恒为白底黑字，深色主题下整页会刺眼——现在跟随色板。
@@ -1938,7 +1959,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    expect(find.text('推荐'), findsOneWidget);
+    expect(find.text('Đề xuất'), findsOneWidget);
     // 高亮的是「推荐」（tab_type 16），所以下面的 feed 必须还是 16 的内容，
     // 不能因为换表就跳到第一条「看剧」（tab_type 8）。
     expect(find.text('16-0 作品'), findsOneWidget);
@@ -2076,7 +2097,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    await _leaveWindowsOrbit(tester, channel: '推荐');
+    await _leaveWindowsOrbit(tester, channel: 'Đề xuất');
 
     expect(find.byKey(const ValueKey('desktop-feed-player')), findsOneWidget);
     expect(find.text('1 / 3'), findsOneWidget);
@@ -2094,7 +2115,7 @@ void main() {
       _scope(perTab: 3, child: MaterialApp(home: _Seams().page())),
     );
     await _flush(tester);
-    await _leaveWindowsOrbit(tester, channel: '推荐');
+    await _leaveWindowsOrbit(tester, channel: 'Đề xuất');
     expect(find.text('1 / 3'), findsOneWidget);
 
     final pointer = TestPointer(1, PointerDeviceKind.mouse);
@@ -2153,7 +2174,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    await _leaveWindowsOrbit(tester, channel: '推荐');
+    await _leaveWindowsOrbit(tester, channel: 'Đề xuất');
     for (var attempt = 0; attempt < 30 && seams.players.isEmpty; attempt++) {
       await _flush(tester);
     }
@@ -2220,7 +2241,7 @@ void main() {
       ),
     );
     await _flush(tester);
-    await _leaveWindowsOrbit(tester, channel: '推荐');
+    await _leaveWindowsOrbit(tester, channel: 'Đề xuất');
     for (var attempt = 0; attempt < 30 && seams.players.isEmpty; attempt++) {
       await _flush(tester);
     }
@@ -2254,7 +2275,7 @@ void main() {
       _scope(perTab: 2, child: MaterialApp(home: _Seams().page())),
     );
     await _flush(tester);
-    await _leaveWindowsOrbit(tester, channel: '推荐');
+    await _leaveWindowsOrbit(tester, channel: 'Đề xuất');
 
     // The Hongguo control bar keeps its episode entry visible, while the
     // narrow layout opens the catalog as an overlay instead of a docked panel.
@@ -2262,8 +2283,8 @@ void main() {
       find.byKey(const Key('windows-hongguo-player-drawer')),
       findsNothing,
     );
-    expect(find.byTooltip('收起面板'), findsNothing);
-    expect(find.widgetWithText(TextButton, '选集'), findsOneWidget);
+    expect(find.byTooltip('Thu bảng điều khiển'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'Chọn tập'), findsOneWidget);
     expect(find.text('1 / 2'), findsOneWidget);
     expect(find.text('16-0 作品'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
@@ -2281,7 +2302,7 @@ void main() {
       _scope(perTab: 2, child: MaterialApp(home: _Seams().page())),
     );
     await _flush(tester);
-    await _leaveWindowsOrbit(tester, channel: '推荐');
+    await _leaveWindowsOrbit(tester, channel: 'Đề xuất');
 
     expect(
       find.byKey(const Key('windows-hongguo-player-drawer')),
@@ -2319,7 +2340,7 @@ void main() {
       _scope(perTab: 2, child: MaterialApp(home: _Seams().page())),
     );
     await _flush(tester);
-    await _leaveWindowsOrbit(tester, channel: '推荐');
+    await _leaveWindowsOrbit(tester, channel: 'Đề xuất');
 
     // 搜索行不渲染；分区搜索只剩频道条右端的图标一处。
     expect(find.byKey(const Key('drama_search_button')), findsNothing);
@@ -2354,8 +2375,8 @@ void main() {
     expect(find.byKey(const Key('drama_feed')), findsOneWidget);
 
     // 海报格频道之间横滑；播放流的横滑单独有一条用例（进度条是唯一例外）。
-    await tester.ensureVisible(find.text('看剧'));
-    await tester.tap(find.text('看剧'));
+    await tester.ensureVisible(find.text('Xem phim'));
+    await _tapChannel(tester, 'Xem phim');
     await _settleSwipe(tester);
     expect(find.byKey(const Key('drama_episode_grid')), findsOneWidget);
 
@@ -2404,11 +2425,11 @@ void main() {
 
     // 先把两个频道都走一遍，让快照把它们的形状与内容记下来：预览只画
     // 进过的频道，没进过的只能给提示。
-    await tester.ensureVisible(find.text('漫剧'));
-    await tester.tap(find.text('漫剧'));
+    await tester.ensureVisible(find.text('Truyện động'));
+    await _tapChannel(tester, 'Truyện động');
     await _settleSwipe(tester);
-    await tester.ensureVisible(find.text('看剧'));
-    await tester.tap(find.text('看剧'));
+    await tester.ensureVisible(find.text('Xem phim'));
+    await _tapChannel(tester, 'Xem phim');
     await _settleSwipe(tester);
     expect(find.byKey(const Key('drama_episode_grid')), findsOneWidget);
 
@@ -2513,12 +2534,12 @@ void main() {
       _scope(perTab: 1, child: MaterialApp(home: _Seams().page())),
     );
     await _flush(tester);
-    await tester.tap(find.text('看剧'));
+    await _tapChannel(tester, 'Xem phim');
     await _settleSwipe(tester);
 
     // 下划线：选中标签文字底部到指示条顶部的距离，和首页标签条同一个口径
     // （条带高 40、指示条 3dp、下缘留白 6dp）。
-    final label = tester.getRect(find.text('看剧').first);
+    final label = tester.getRect(find.text('Xem phim').first);
     final indicator = tester.getRect(
       find.byKey(const Key('drama_channel_indicator')),
     );

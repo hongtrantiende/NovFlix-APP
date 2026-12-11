@@ -258,7 +258,7 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
                         children: [
                           Flexible(
                             child: Text(
-                              widget.title.isEmpty ? '短剧' : widget.title,
+                              widget.title.isEmpty ? 'Phim ngắn' : widget.title,
                               maxLines: largeText ? 1 : 2,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(

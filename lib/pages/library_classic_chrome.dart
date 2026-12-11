@@ -501,7 +501,7 @@ mixin _LibraryClassicChrome on _LibraryShelfViews {
                   removing ? 'shelf-remove-action' : 'history-delete-action',
                 ),
                 icon: removing ? LucideIcons.bookmark_x : LucideIcons.trash,
-                label: removing ? '移出书架' : 'Xóa',
+                label: removing ? 'Bỏ khỏi giá sách' : 'Xóa',
                 color: removing ? palette.ink : ShelfTokens.deleteRed,
                 onTap: !enabled
                     ? null

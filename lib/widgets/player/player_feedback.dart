@@ -110,7 +110,7 @@ class _PlayerLoadingFeedbackState extends State<PlayerLoadingFeedback>
     );
     if (_slow) {
       return _FeedbackCard(
-        title: widget.label == null ? '缓冲较慢' : 'Tải chậm',
+        title: widget.label == null ? 'Đang tải chậm' : 'Tải chậm',
         message: 'Mạng hoặc phản hồi video chậm, có thể tiếp tục chờ, hoặc kiểm tra mạng rồi thử lại.',
         leading: progress,
         onRetry: widget.onRetry,

@@ -246,9 +246,9 @@ mixin _LibraryClassicViews on _LibraryClassicChrome {
       return _ClassicEmptyNotice(
         icon: LucideIcons.clapperboard,
         title: switch (_collectionFilter) {
-          'video' => '暂无短剧',
-          'manju' => '暂无漫剧',
-          _ => '暂无收藏内容',
+          'video' => 'Chưa có phim ngắn',
+          'manju' => 'Chưa có truyện động',
+          _ => 'Chưa có nội dung đã yêu thích',
         },
         actionLabel: widget.onFindDrama == null
             ? null
@@ -271,11 +271,11 @@ mixin _LibraryClassicViews on _LibraryClassicChrome {
           (!filtered
               ? 'Không tìm thấy nội dung liên quan'
               : switch (tab) {
-                  0 => '没有符合筛选的书籍',
-                  2 => '没有符合筛选的收藏',
-                  _ => '没有符合筛选的记录',
+                  0 => 'Không có sách khớp bộ lọc',
+                  2 => 'Không có mục đã lưu khớp bộ lọc',
+                  _ => 'Không có bản ghi khớp bộ lọc',
                 }),
-      actionLabel: filtered ? '清除筛选' : null,
+      actionLabel: filtered ? 'Xóa bộ lọc' : null,
       actionKey: const Key('shelf-clear-filters'),
       onAction: _clearFilters,
       headerHeight: headerHeight,

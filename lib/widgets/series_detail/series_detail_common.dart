@@ -15,7 +15,7 @@ class SeriesSectionHeader extends StatelessWidget {
   final Widget? action;
 
   static String _codeFor(String title) {
-    if (title.startsWith('剧评')) return '03 / REVIEWS';
+    if (title.startsWith('Đánh giá') || title.startsWith('剧评')) return '03 / REVIEWS';
     return switch (title) {
       'Giới thiệu' || '简介' => '01 / SYNOPSIS',
       'Chọn tập' || '选集' => '02 / EPISODES',
@@ -47,7 +47,12 @@ class SeriesSectionHeader extends StatelessWidget {
                   )
                 : ArchiveSection(title: title, code: _codeFor(title)),
           ),
-          if (action != null) ...[const SizedBox(width: 8), action!],
+          if (action != null) ...[
+            const SizedBox(width: 8),
+            // 动作区（更新状态 + 「Cùng loạt」）在越南语和大字号下比中文宽
+            // 得多；不包 Flexible 的话它按自然宽度排版，把标题挤到溢出。
+            Flexible(child: action!),
+          ],
         ],
       ),
     );

@@ -79,12 +79,12 @@ void main() {
     );
     await pumpSheet(tester, episodeCount: 3);
 
-    expect(find.text('已缓存'), findsOneWidget);
-    expect(find.text('第 2 集'), findsOneWidget);
+    expect(find.text('Đã tải'), findsOneWidget);
+    expect(find.text('Tập 2'), findsOneWidget);
     // 已缓存集不在待选集中：全选只选中剩余 2 集。
     await tester.tap(find.byKey(const ValueKey('download-select-all')));
     await tester.pumpAndSettle();
-    expect(find.text('下载 (2)'), findsOneWidget);
+    expect(find.text('Tải xuống (2)'), findsOneWidget);
   });
 
   testWidgets('管理页删掉已缓存集后弹窗重新核对，格子和全选都跟着更新', (tester) async {
@@ -103,18 +103,18 @@ void main() {
       ),
     );
     await pumpSheet(tester, episodeCount: 3);
-    expect(find.text('已缓存'), findsOneWidget);
-    expect(find.text('第 1 集'), findsNothing);
+    expect(find.text('Đã tải'), findsOneWidget);
+    expect(find.text('Tập 1'), findsNothing);
 
     // 在缓存管理页删掉这一集，弹窗还开着：store.changes 会通知它。
     await store.removeEpisode('ep0');
     await tester.pumpAndSettle();
 
-    expect(find.text('已缓存'), findsNothing, reason: '删掉的集不能再显示已缓存');
-    expect(find.text('第 1 集'), findsOneWidget, reason: '格子恢复可选');
+    expect(find.text('Đã tải'), findsNothing, reason: '删掉的集不能再显示已缓存');
+    expect(find.text('Tập 1'), findsOneWidget, reason: '格子恢复可选');
     await tester.tap(find.byKey(const ValueKey('download-select-all')));
     await tester.pumpAndSettle();
-    expect(find.text('下载 (3)'), findsOneWidget, reason: '全选按删除后的状态算');
+    expect(find.text('Tải xuống (3)'), findsOneWidget, reason: '全选按删除后的状态算');
   });
 
   testWidgets('深色下集数格用浅色字与浮层底', (tester) async {
@@ -122,11 +122,11 @@ void main() {
 
     // 弹层标题和未选中的集数格以前硬编码为纯黑字/6% 黑底，深色下看不见。
     expect(
-      tester.widget<Text>(find.text('离线缓存 · 测试剧')).style?.color,
+      tester.widget<Text>(find.text('Bộ nhớ ngoại tuyến · 测试剧')).style?.color,
       const Color(0xFFF2F2F2),
     );
     expect(
-      tester.widget<Text>(find.text('第 1 集')).style?.color,
+      tester.widget<Text>(find.text('Tập 1')).style?.color,
       const Color(0xFFF2F2F2),
     );
     final cell = tester.widget<Container>(
@@ -163,13 +163,13 @@ void main() {
 
     await tester.tap(find.byKey(const ValueKey('download-cell-ep0')));
     await tester.pumpAndSettle();
-    expect(find.text('下载 (1)'), findsOneWidget);
+    expect(find.text('Tải xuống (1)'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('download-confirm')));
     await tester.pumpAndSettle();
 
     // 选中集清空，任务行出现且不在可选态（resolver 未完成=下载中）。
-    expect(find.text('下载 (0)'), findsOneWidget);
-    expect(find.text('下载中'), findsOneWidget);
+    expect(find.text('Tải xuống (0)'), findsOneWidget);
+    expect(find.text('Đang tải'), findsOneWidget);
     expect(downloader.value.single.itemId, 'ep0');
   });
 
@@ -177,11 +177,11 @@ void main() {
     await pumpSheet(tester, episodeCount: 3);
     await tester.tap(find.byKey(const ValueKey('download-select-all')));
     await tester.pumpAndSettle();
-    expect(find.text('下载 (3)'), findsOneWidget);
-    expect(find.text('取消全选'), findsOneWidget);
+    expect(find.text('Tải xuống (3)'), findsOneWidget);
+    expect(find.text('Bỏ chọn tất cả'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('download-select-all')));
     await tester.pumpAndSettle();
-    expect(find.text('下载 (0)'), findsOneWidget);
+    expect(find.text('Tải xuống (0)'), findsOneWidget);
   });
 
   testWidgets('「往后 N 集」从当前集往后入队，不是从第 1 集', (tester) async {
@@ -214,15 +214,15 @@ void main() {
       find.byKey(const ValueKey('download-group-1')),
     );
     expect(chip.selected, isTrue, reason: '第 36 集属于 31-60 这一段');
-    expect(find.text('第 36 集'), findsOneWidget);
+    expect(find.text('Tập 36'), findsOneWidget);
   });
 
   testWidgets('currentIndex 超出目录集数时钳到最后一组，不出现空网格', (tester) async {
     // 播放页可能拿着旧目录（剧集上下架后集数变少），当前集算出来的区间会
     // 越界；不钳到最后一组的话网格一个格子都没有。
     await pumpSheet(tester, episodeCount: 3, currentIndex: 99);
-    expect(find.text('第 1 集'), findsOneWidget);
-    expect(find.text('第 3 集'), findsOneWidget);
+    expect(find.text('Tập 1'), findsOneWidget);
+    expect(find.text('Tập 3'), findsOneWidget);
   });
 
   testWidgets('一千集时改用下拉分段，直接落在正在看的那一段', (tester) async {
@@ -236,10 +236,10 @@ void main() {
       findsNothing,
       reason: '段数多时不再铺 chip',
     );
-    expect(find.text('第 691-720 集 / 共 1000 集'), findsOneWidget);
+    expect(find.text('Tập 691-720 / tổng 1000 tập'), findsOneWidget);
     // 第 700 集在 691-720 段的倒数第五个，打开时要自动滚进视野。
-    expect(find.text('第 700 集'), findsOneWidget, reason: '当前集要滚进视野');
-    expect(find.text('第 800 集'), findsNothing, reason: '不该显示别的段');
+    expect(find.text('Tập 700'), findsOneWidget, reason: '当前集要滚进视野');
+    expect(find.text('Tập 800'), findsNothing, reason: '不该显示别的段');
   });
 
   testWidgets('上一段/下一段切换后网格从该段第一集开始', (tester) async {
@@ -248,13 +248,13 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('download-group-next')));
     await tester.pumpAndSettle();
 
-    expect(find.text('第 721-750 集 / 共 1000 集'), findsOneWidget);
-    expect(find.text('第 721 集'), findsOneWidget);
-    expect(find.text('第 691 集'), findsNothing);
+    expect(find.text('Tập 721-750 / tổng 1000 tập'), findsOneWidget);
+    expect(find.text('Tập 721'), findsOneWidget);
+    expect(find.text('Tập 691'), findsNothing);
 
     await tester.tap(find.byKey(const ValueKey('download-group-prev')));
     await tester.pumpAndSettle();
-    expect(find.text('第 691 集'), findsOneWidget);
+    expect(find.text('Tập 691'), findsOneWidget);
   });
 
   testWidgets('网格滚动后切换分段，不会停在上一段的滚动位置', (tester) async {
@@ -272,7 +272,7 @@ void main() {
 
     // 新分段的网格是新建的（key 变了），滚动位置归零。
     expect(find.byKey(const ValueKey('download-grid-1')), findsOneWidget);
-    expect(find.text('第 31 集'), findsOneWidget);
+    expect(find.text('Tập 31'), findsOneWidget);
     final scrollable = tester.widget<GridView>(
       find.byKey(const ValueKey('download-grid-1')),
     );
@@ -322,7 +322,7 @@ void main() {
     );
     await pumpSheet(tester, episodeCount: 3, engine: engine);
 
-    expect(find.text('画质'), findsOneWidget);
+    expect(find.text('Chất lượng'), findsOneWidget);
     await tester.tap(find.byKey(const ValueKey('download-quality-720')));
     await tester.pumpAndSettle();
     expect(DramaCachePreferences.instance.downloadHeight.value, 720);
@@ -375,13 +375,13 @@ void main() {
     await pumpSheet(tester, episodeCount: 8, currentIndex: 1);
     final prefs = DramaCachePreferences.instance;
     expect(prefs.ahead.value, DramaCachePreferences.defaultAhead);
-    expect(find.text('边看边缓存'), findsOneWidget);
+    expect(find.text('Vừa xem vừa lưu cache'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('download-auto-cache-switch')));
     await tester.pumpAndSettle();
 
     expect(prefs.ahead.value, 0);
-    expect(find.text('已关闭，手动缓存不受影响'), findsOneWidget);
+    expect(find.text('Đang tắt, thao tác lưu thủ công không bị ảnh hưởng'), findsOneWidget);
   });
 
   testWidgets('画质/快捷/自动缓存选择器统一用 HomeChip', (tester) async {
