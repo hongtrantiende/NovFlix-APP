@@ -3,6 +3,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 
 import '../models/category_front.dart';
 import '../services/api_client.dart';
+import '../services/category_labels.dart';
 import '../services/desktop_platform.dart';
 import '../services/drama_feature_preferences.dart';
 import '../services/user_facing_error.dart';
@@ -153,7 +154,9 @@ class _CategoryPageState extends State<CategoryPage> {
       setState(() {
         _tabValue = target;
         _front = front;
-        _error = front.isEmpty ? '分类暂时没有内容，稍后再试' : null;
+        _error = front.isEmpty
+            ? 'Thể loại tạm chưa có nội dung, thử lại sau'
+            : null;
         _sections = front.isEmpty || visibleChannel == null
             ? const <_Section>[]
             : _sectionsFor(front);
@@ -183,7 +186,9 @@ class _CategoryPageState extends State<CategoryPage> {
     for (final dim in front.dims) {
       if (dim.value == '0') continue;
       final tiles = front.tiles.where((t) => t.dim == dim.value).toList();
-      if (tiles.isNotEmpty) out.add(_Section(dim.name, tiles));
+      // `dim.name` chỉ là nhãn ở đây: định vị nhóm dùng `dim.value` nên nhãn
+      // Việt không tham gia bất kỳ phép khớp dữ liệu nào.
+      if (tiles.isNotEmpty) out.add(_Section(categoryLabel(dim.name), tiles));
     }
     return out;
   }
@@ -402,7 +407,9 @@ class _TopBar extends StatelessWidget {
                         onTap: () => onSelect(tab.value),
                         child: Center(
                           child: Text(
-                            tab.name,
+                            // `value` mới là `category_tab` gửi đi; tên kênh chỉ
+                            // để đọc, nên dịch thoải mái.
+                            categoryLabel(tab.name),
                             style: TextStyle(
                               fontSize: 16,
                               fontWeight: isSelected
@@ -568,7 +575,7 @@ class _SectionHeader extends StatelessWidget {
                 child: Row(
                   children: [
                     Text(
-                      expanded ? '收起' : 'Mở rộng',
+                      expanded ? 'Thu gọn' : 'Mở rộng',
                       style: TextStyle(fontSize: 12, color: gray),
                     ),
                     const SizedBox(width: 2),
@@ -647,8 +654,9 @@ class _CategoryChip extends StatelessWidget {
       child: HomePressable(
         onTap: onTap,
         borderRadius: BorderRadius.circular(chipRadius),
-        semanticLabel: 'Tìm thể loại ${tile.name}',
+        semanticLabel: 'Tìm thể loại ${categoryLabel(tile.name)}',
         child: Container(
+          // Key giữ tên gốc: đó là định danh server, nhãn Việt chỉ đổi cách vẽ.
           key: ValueKey('category_tile_${tile.id}_${tile.name}'),
           height: 30,
           decoration: BoxDecoration(
@@ -671,9 +679,15 @@ class _CategoryChip extends StatelessWidget {
                 Icon(LucideIcons.flame, size: 16, color: palette.ink),
                 const SizedBox(width: 2),
               ],
-              Text(
-                tile.name,
-                style: TextStyle(fontSize: 14, color: palette.ink),
+              // Nhãn Việt dài hơn tên Hán gấp 2–3 lần trên cùng một ô chip rộng
+              // ~80dp, nên phải kẹp lại; tên gốc vẫn đi tiếp vào ô tìm kiếm.
+              Flexible(
+                child: Text(
+                  categoryLabel(tile.name),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 14, color: palette.ink),
+                ),
               ),
             ],
           ),

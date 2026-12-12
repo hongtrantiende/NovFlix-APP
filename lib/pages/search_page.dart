@@ -15,6 +15,7 @@ import '../services/api_client.dart';
 import '../services/drama_feature_preferences.dart';
 import '../services/app_theme_style.dart';
 import '../services/backend_transport.dart';
+import '../services/category_labels.dart';
 import '../services/desktop_platform.dart';
 import '../services/search_filters.dart';
 import '../services/search_history_store.dart';
@@ -1497,7 +1498,9 @@ class _SearchPageState extends State<SearchPage> {
         if (_filters.tag != null && _filters.tag!.isNotEmpty)
           _filterPill(
             context,
-            'Thể loại: ${_filters.tag}',
+            // Nhãn Việt để đọc; `_filters.tag` vẫn là tên gốc server gửi về,
+            // và đó là thứ được dùng làm từ khoá tìm kiếm.
+            'Thể loại: ${categoryLabel(_filters.tag!)}',
             active: true,
             icon: CupertinoIcons.xmark,
             onTap: () => _setFilters(_filters.copyWith(clearTag: true)),

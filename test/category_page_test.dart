@@ -7,6 +7,7 @@ import 'package:fqapp/models/category_front.dart';
 import 'package:fqapp/pages/category_page.dart';
 import 'package:fqapp/services/app_theme.dart';
 import 'package:fqapp/services/app_theme_style.dart';
+import 'package:fqapp/services/category_labels.dart';
 import 'package:fqapp/services/theme_package.dart';
 import 'package:fqapp/widgets/home/home_design.dart';
 import 'package:fqapp/widgets/home/home_feed_states.dart';
@@ -62,17 +63,48 @@ void main() {
 
     // 顶部频道按 value 排序：男生(1)/女生(2)/出版(4)。
     expect(find.byKey(const ValueKey('category_tab_1')), findsOneWidget);
-    expect(find.text('男生'), findsOneWidget);
-    expect(find.text('出版'), findsOneWidget);
+    expect(find.text('Cho nam'), findsOneWidget);
+    expect(find.text('Xuất bản'), findsOneWidget);
     // 左栏三组：热门标签/主题/角色。
     expect(find.byKey(const ValueKey('category_dim_0')), findsOneWidget);
     expect(find.byKey(const ValueKey('category_dim_1')), findsOneWidget);
     // 右侧分组堆叠：首组=全量瓦片，其余 dim 各一组，「都市」在
     // 热门标签组和主题组各出现一次。
-    expect(find.text('热门标签'), findsWidgets);
+    expect(find.text('Thẻ hot'), findsWidgets);
     expect(find.byKey(const ValueKey('category_tile_1_都市')), findsNWidgets(2));
     expect(find.byKey(const ValueKey('category_tile_3_女帝')), findsNWidgets(2));
   });
+
+  testWidgets('thể loại hiển thị bằng tiếng Việt nhưng định danh giữ nguyên', (
+    tester,
+  ) async {
+    await pump(tester, front());
+
+    // Chip vẽ nhãn Việt…
+    expect(find.text('Đô thị'), findsNWidgets(2));
+    expect(find.text('Huyền huyễn'), findsNWidgets(2));
+    // …nhưng key vẫn mang tên Hán gốc — đó chính là chuỗi `_openSearch` gửi đi.
+    expect(find.byKey(const ValueKey('category_tile_1_都市')), findsNWidgets(2));
+    expect(find.text('都市'), findsNothing);
+    // Nhóm cột trái cũng vậy: nhãn Việt, `dim.value` vẫn là khoá nhóm.
+    expect(find.text('Chủ đề'), findsWidgets);
+    expect(find.text('主题'), findsNothing);
+  });
+
+  test(
+    'categoryLabel chỉ là lớp hiển thị: có bản dịch, không thì giữ nguyên',
+    () {
+      expect(categoryLabel('玄幻'), 'Huyền huyễn');
+      expect(categoryLabel(' 都市 '), 'Đô thị');
+      // Tên server chưa có trong từ điển phải trả về nguyên văn — nhãn bịa sẽ
+      // khiến người dùng tưởng thể loại không tồn tại.
+      expect(categoryLabel('新类目'), '新类目');
+      // Ghép hậu tố chỉ khi phần gốc đã có nhãn, tránh nhãn lai Hán–Việt.
+      expect(categoryLabel('三国衍生'), 'Ngoại truyện Tam Quốc');
+      expect(categoryLabel('未知衍生'), '未知衍生');
+      expect(categoryLabel(''), '');
+    },
+  );
 
   testWidgets('chips form a 3-column equal-width grid', (tester) async {
     await pump(tester, front());
@@ -255,7 +287,9 @@ void main() {
       },
     });
 
-    await tester.binding.setSurfaceSize(const Size(400, 800));
+    // 900dp: nhãn Việt dài hơn tên Hán, mặt bằng hẹp sẽ khiến kênh cuối không
+    // được dựng — test này nói về thế hệ request, không phải về layout.
+    await tester.binding.setSurfaceSize(const Size(900, 800));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     addTearDown(() => tester.pumpWidget(const SizedBox.shrink()));
     await tester.pumpWidget(
@@ -311,9 +345,9 @@ void main() {
 
     // 失败后不能卡在 loading：旧实现里重试会被 `_loading` 直接吞掉。
     expect(find.byType(CircularProgressIndicator), findsNothing);
-    expect(find.text('加载失败，请稍后重试'), findsOneWidget);
+    expect(find.text('Tải thất bại, vui lòng thử lại sau'), findsOneWidget);
 
-    await tester.tap(find.text('重试'));
+    await tester.tap(find.text('Thử lại'));
     await tester.pump();
     await tester.pump();
 
@@ -342,7 +376,7 @@ void main() {
 
     // 收起：显示 30 个，组头右端有展开键（无需滚动）。
     expect(find.byKey(const ValueKey('category_tile_30_标签30')), findsNothing);
-    expect(find.text('展开'), findsOneWidget);
+    expect(find.text('Mở rộng'), findsOneWidget);
     expect(find.text('标签29'), findsOneWidget);
 
     await tester.tap(
@@ -352,7 +386,7 @@ void main() {
 
     // 展开：全量 42 个 + 收起键。
     expect(find.text('标签41'), findsOneWidget);
-    expect(find.text('收起'), findsOneWidget);
+    expect(find.text('Thu gọn'), findsOneWidget);
   });
 
   testWidgets('热门标签(tag=1)的 chip 带火苗图标', (tester) async {
@@ -380,8 +414,11 @@ void main() {
   ) async {
     await pump(tester, CategoryFront.empty);
 
-    expect(find.textContaining('分类暂时没有内容'), findsOneWidget);
-    expect(find.text('重试'), findsOneWidget);
+    expect(
+      find.textContaining('Thể loại tạm chưa có nội dung'),
+      findsOneWidget,
+    );
+    expect(find.text('Thử lại'), findsOneWidget);
     expect(find.byType(HomeStateView), findsOneWidget);
   });
 
@@ -435,7 +472,7 @@ void main() {
     expect(plainBox.decoration, isNull);
     // 组头灰字也变黑。
     final header = tester
-        .widgetList<Text>(find.text('热门标签'))
+        .widgetList<Text>(find.text('Thẻ hot'))
         .firstWhere((text) => text.style?.fontSize == 12);
     expect(header.style?.color, Colors.black);
     // chip 灰底变白底 + 黑描边。
@@ -475,10 +512,18 @@ void main() {
 
   test('payload parser keeps the legacy shapes', () {
     final f = front();
-    // rule.tab 的 4 频道 + 官方尾部静态补的 短剧/漫画。
-    expect(f.tabs.map((t) => t.name), ['男生', '女生', '出版', '短剧', '漫画']);
+    // rule.tab giữ nguyên tên server; hai kênh tự thêm mang nhãn Việt sẵn có.
+    // Định danh thật là `value` (`category_tab`), nên tên chỉ để hiển thị.
+    expect(f.tabs.map((t) => t.name), [
+      '男生',
+      '女生',
+      '出版',
+      'Phim ngắn',
+      'Truyện tranh',
+    ]);
     expect(f.tabs.map((t) => t.value), ['1', '2', '4', '6', '5']);
     expect(f.dims.map((d) => d.name), ['全部', '主题', '角色']);
+    expect(f.tiles.map((t) => t.name), ['都市', '玄幻', '女帝']);
     expect(f.tiles, hasLength(3));
     expect(f.tiles.last.dim, '3145728');
   });
