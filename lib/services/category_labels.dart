@@ -419,6 +419,25 @@ const Map<String, String> _labels = {
   '玄幻言情': 'Huyền huyễn ngôn tình',
   '仙侠言情': 'Tiên hiệp ngôn tình',
   '悬疑恋爱': 'Kỳ bí tình cảm',
+
+  // —— Thẻ hay gặp nhưng chưa có nhãn (chụp 12-12-2026) ——
+  // Ưu tiên cách gọi người đọc Việt quen mắt hơn âm Hán–Việt: 校花 → «Hoa khôi
+  // trường» chứ không phải «Giáo hoa», 大小姐 → «Tiểu thư».
+  '宝可梦': 'Pokémon',
+  '现实生活': 'Đời sống thực tế',
+  '都市异能': 'Dị năng đô thị',
+  '大小姐': 'Tiểu thư',
+  '奶爸': 'Bố bỉm sữa',
+  '贵族': 'Quý tộc',
+  '大佬': 'Đại lão',
+  '战神赘婿': 'Chiến thần ở rể',
+  '神探': 'Thần thám',
+  '皇帝': 'Hoàng đế',
+  '校花': 'Hoa khôi trường',
+  '戏精': 'Thánh diễn',
+  '游戏主播': 'Stream game',
+  '特工': 'Đặc vụ',
+  '全能': 'Đa năng',
 };
 
 /// Quy tắc ghép hậu tố: `X衍生` → `Ngoại truyện X`… Chỉ dùng khi phần gốc cũng

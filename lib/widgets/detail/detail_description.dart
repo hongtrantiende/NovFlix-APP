@@ -6,6 +6,7 @@ import '../app_ui/app_ui_scope.dart';
 import '../copyable_text.dart';
 import '../home/home_design.dart';
 import '../home/home_shelf.dart';
+import '../translated_text.dart';
 import '../wenku/wenku_ui.dart';
 import 'detail_states.dart';
 
@@ -160,49 +161,52 @@ class _DetailDescriptionState extends State<DetailDescription> {
                     color: classic ? palette.muted : scheme.onSurfaceVariant,
                   ),
                 )
-              : LayoutBuilder(
-                  builder: (context, constraints) {
-                    final measure = TextPainter(
-                      text: TextSpan(text: widget.text, style: effectiveStyle),
-                      textDirection: Directionality.of(context),
-                      textScaler: MediaQuery.textScalerOf(context),
-                      maxLines: 3,
-                    )..layout(maxWidth: constraints.maxWidth);
-                    final canExpand = measure.didExceedMaxLines;
-                    measure.dispose();
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // #477：长按简介复制全文（折叠态复制的是完整简介，不是截断的三行；
-                        // 取舍见 CopyableText）。AnimatedSize 与省略号都不受影响。
-                        AnimatedSize(
-                          duration: MediaQuery.disableAnimationsOf(context)
-                              ? Duration.zero
-                              : WenkuMotion.enter,
-                          curve: WenkuMotion.ease,
-                          alignment: Alignment.topCenter,
-                          child: CopyableText(
-                            widget.text,
-                            textKey: const Key('detail_description_text'),
-                            maxLines: _isExpanded ? null : 3,
-                            overflow: _isExpanded
-                                ? TextOverflow.visible
-                                : TextOverflow.ellipsis,
-                            style: style,
+              : TranslatedString(
+                  widget.text,
+                  builder: (context, text) => LayoutBuilder(
+                    builder: (context, constraints) {
+                      final measure = TextPainter(
+                        text: TextSpan(text: text, style: effectiveStyle),
+                        textDirection: Directionality.of(context),
+                        textScaler: MediaQuery.textScalerOf(context),
+                        maxLines: 3,
+                      )..layout(maxWidth: constraints.maxWidth);
+                      final canExpand = measure.didExceedMaxLines;
+                      measure.dispose();
+                      return Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          // #477：长按简介复制全文（折叠态复制的是完整简介，不是截断的三行；
+                          // 取舍见 CopyableText）。AnimatedSize 与省略号都不受影响。
+                          AnimatedSize(
+                            duration: MediaQuery.disableAnimationsOf(context)
+                                ? Duration.zero
+                                : WenkuMotion.enter,
+                            curve: WenkuMotion.ease,
+                            alignment: Alignment.topCenter,
+                            child: CopyableText(
+                              text,
+                              textKey: const Key('detail_description_text'),
+                              maxLines: _isExpanded ? null : 3,
+                              overflow: _isExpanded
+                                  ? TextOverflow.visible
+                                  : TextOverflow.ellipsis,
+                              style: style,
+                            ),
                           ),
-                        ),
-                        if (canExpand)
-                          classicPhone
-                              ? ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    minHeight: 48,
-                                  ),
-                                  child: toggle,
-                                )
-                              : toggle,
-                      ],
-                    );
-                  },
+                          if (canExpand)
+                            classicPhone
+                                ? ConstrainedBox(
+                                    constraints: const BoxConstraints(
+                                      minHeight: 48,
+                                    ),
+                                    child: toggle,
+                                  )
+                                : toggle,
+                        ],
+                      );
+                    },
+                  ),
                 ),
         ),
       ],

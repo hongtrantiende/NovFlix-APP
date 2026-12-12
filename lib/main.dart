@@ -55,6 +55,7 @@ import 'services/audio_floating_routes.dart';
 import 'services/drama_cache_preferences.dart';
 import 'services/audio_preferences.dart';
 import 'services/drama_feature_preferences.dart';
+import 'services/translation_preferences.dart';
 import 'services/player_panel_preferences.dart';
 import 'services/player_preferences.dart';
 import 'services/pip_service.dart';
@@ -360,6 +361,7 @@ Future<void> _loadLocalData() async {
   await StartupFailure.run(StartupStage.sharedPreferences, () {
     // Apply the saved visibility before any shell pages mount.
     DramaFeaturePreferences.instance.load(sp);
+    TranslationPreferences.instance.load(sp);
     // Note: Optional preference schemas cannot block local data startup; see
     // .agents/notes/implemented/bug-fix/2026-09-17-persistent-data-and-web-cancellation.md.
     final savedTheme = sp.get(themeModeKey);

@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../models/media_item.dart';
 import '../home/home_design.dart';
+import '../translated_text.dart';
 
 /// One row of the 目录 preview.
 ///
@@ -66,8 +67,9 @@ class DetailChapterRow extends StatelessWidget {
                             const SizedBox(width: 8),
                           ],
                           Expanded(
-                            child: Text(
+                            child: TranslatedText(
                               chapter.title,
+                              kind: TranslationKind.chapterTitle,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: TextStyle(
@@ -157,8 +159,9 @@ class DetailChapterRow extends StatelessWidget {
             child: Row(
               children: [
                 Expanded(
-                  child: Text(
+                  child: TranslatedText(
                     chapter.title,
+                    kind: TranslationKind.chapterTitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: TextStyle(

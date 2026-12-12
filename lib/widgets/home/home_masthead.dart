@@ -6,6 +6,7 @@ import '../../services/app_style_tokens.dart';
 import 'home_archive.dart';
 import 'home_design.dart';
 import 'home_theme_button.dart';
+import 'home_translate_button.dart';
 
 /// 书城顶栏：店名、档案编号、搜索 / 分类 / 主题模式入口。
 ///
@@ -76,6 +77,8 @@ class HomeMasthead extends StatelessWidget {
             ),
             const SizedBox(width: 8),
           ],
+          const HomeTranslateButton(),
+          const SizedBox(width: 8),
           const HomeThemeButton(),
         ],
       ),

@@ -4,6 +4,7 @@ import '../../models/book_detail.dart';
 import '../../models/media_item.dart';
 import '../copyable_text.dart';
 import '../home/home_design.dart';
+import '../translated_text.dart';
 import '../settings/settings_widgets.dart';
 import 'detail_cover_tile.dart';
 import 'detail_style.dart';
@@ -78,18 +79,21 @@ class DetailHero extends StatelessWidget {
       children: [
         Padding(
           padding: const EdgeInsets.only(top: 2, bottom: 1),
-          child: CopyableText(
+          child: TranslatedString(
             title,
-            textKey: const Key('detail_book_title'),
-            style: TextStyle(
-              color: palette.ink,
-              fontSize: horizontalDesktop
-                  ? 24
-                  : desktop
-                  ? 22
-                  : 19,
-              fontWeight: FontWeight.w700,
-              height: 1.3,
+            builder: (context, value) => CopyableText(
+              value,
+              textKey: const Key('detail_book_title'),
+              style: TextStyle(
+                color: palette.ink,
+                fontSize: horizontalDesktop
+                    ? 24
+                    : desktop
+                    ? 22
+                    : 19,
+                fontWeight: FontWeight.w700,
+                height: 1.3,
+              ),
             ),
           ),
         ),
@@ -166,14 +170,17 @@ class DetailHero extends StatelessWidget {
     final info = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        CopyableText(
+        TranslatedString(
           title,
-          textKey: const Key('detail_book_title'),
-          style: TextStyle(
-            color: palette.ink,
-            fontSize: 18.5,
-            fontWeight: FontWeight.w700,
-            height: 1.3,
+          builder: (context, value) => CopyableText(
+            value,
+            textKey: const Key('detail_book_title'),
+            style: TextStyle(
+              color: palette.ink,
+              fontSize: 18.5,
+              fontWeight: FontWeight.w700,
+              height: 1.3,
+            ),
           ),
         ),
         if (authorName.isNotEmpty || category.isNotEmpty) ...[
@@ -466,7 +473,7 @@ class _HeroTags extends StatelessWidget {
         borderRadius: BorderRadius.circular(card ? 8 : 99),
         border: palette.eink ? Border.all(color: palette.line) : null,
       ),
-      child: Text(
+      child: TranslatedText(
         tag,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
@@ -538,23 +545,26 @@ class _MetaLine extends StatelessWidget {
     final style = TextStyle(color: palette.muted, fontSize: 12, height: 1.5);
     final children = <Widget>[
       if (name.isNotEmpty)
-        canOpen
-            ? HomePressable(
-                semanticLabel: 'Xem trang của $name',
-                onTap: onOpenAuthor!,
-                borderRadius: BorderRadius.circular(4),
-                // 点按必须由 CopyableText 自己接：选区区比这里的按钮更深，
-                // 否则跳作者主页会被它抢走（见 CopyableText.onTap）。
-                child: CopyableText(
-                  '$name ›',
-                  textKey: const Key('detail_author_name'),
-                  style: style.copyWith(color: palette.ink),
-                  onTap: onOpenAuthor,
-                  // 作者行看着像按钮，保留按下回弹（拖动/长按都不影响）。
-                  pressFeedback: true,
-                ),
-              )
-            : CopyableText(name, style: style),
+        TranslatedString(
+          name,
+          builder: (context, authorName) => canOpen
+              ? HomePressable(
+                  semanticLabel: 'Xem trang của $authorName',
+                  onTap: onOpenAuthor!,
+                  borderRadius: BorderRadius.circular(4),
+                  // 点按必须由 CopyableText 自己接：选区区比这里的按钮更深，
+                  // 否则跳作者主页会被它抢走（见 CopyableText.onTap）。
+                  child: CopyableText(
+                    '$authorName ›',
+                    textKey: const Key('detail_author_name'),
+                    style: style.copyWith(color: palette.ink),
+                    onTap: onOpenAuthor,
+                    // 作者行看着像按钮，保留按下回弹（拖动/长按都不影响）。
+                    pressFeedback: true,
+                  ),
+                )
+              : CopyableText(authorName, style: style),
+        ),
       if (tail.isNotEmpty)
         Text(
           '${name.isEmpty ? '' : ' · '}$tail',

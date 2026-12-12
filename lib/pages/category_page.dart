@@ -11,6 +11,7 @@ import '../widgets/category/category_dim_rail.dart';
 import '../widgets/desktop_shell_scope.dart';
 import '../widgets/home/home_design.dart';
 import '../widgets/home/home_feed_states.dart';
+import '../widgets/translated_text.dart';
 import 'search_page.dart';
 
 /// 官方分类页（`BookCategoryActivity`，7.0.9.32 实测形态）：
@@ -682,7 +683,7 @@ class _CategoryChip extends StatelessWidget {
               // Nhãn Việt dài hơn tên Hán gấp 2–3 lần trên cùng một ô chip rộng
               // ~80dp, nên phải kẹp lại; tên gốc vẫn đi tiếp vào ô tìm kiếm.
               Flexible(
-                child: Text(
+                child: TranslatedText(
                   categoryLabel(tile.name),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

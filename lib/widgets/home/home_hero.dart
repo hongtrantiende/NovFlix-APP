@@ -6,6 +6,7 @@ import 'package:flutter_lucide/flutter_lucide.dart';
 import '../../models/search_discovery.dart';
 import 'home_design.dart';
 import 'home_theme_button.dart';
+import 'home_translate_button.dart';
 
 /// 官方书城顶栏（`res/layout/alx.xml` 的 `fua` 搜索行）。
 ///
@@ -162,6 +163,8 @@ class _HomeHeroState extends State<HomeHero> {
                 _categoryPill(palette, barHeight, barRadius, barBorder),
                 const SizedBox(width: 8),
               ],
+              const HomeTranslateButton(),
+              const SizedBox(width: 8),
               const HomeThemeButton(),
             ],
           ),

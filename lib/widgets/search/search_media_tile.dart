@@ -8,6 +8,7 @@ import '../../models/shuqi_book.dart';
 import '../../services/app_style_tokens.dart';
 import '../home/home_media_card.dart';
 import '../media_card.dart';
+import '../translated_text.dart';
 import '../wenku/wenku_archive.dart';
 import '../wenku/wenku_glass.dart';
 import '../wenku/wenku_icons.dart';
@@ -80,8 +81,9 @@ class SearchNovelRow extends StatelessWidget {
                       ArchiveCode(_fileCode(item)),
                       const SizedBox(height: 4),
                     ],
-                    Text(
+                    TranslatedText(
                       item.title,
+                      kind: TranslationKind.info,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(
