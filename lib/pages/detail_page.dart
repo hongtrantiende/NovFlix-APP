@@ -265,8 +265,10 @@ class _DetailPageState extends State<DetailPage> {
 
   /// `第205章 风起` → `第205章`; the mockup CTA carries the number only.
   static String _chapterNumber(String title) {
+    // Thư viện video đã đổi 「第N集」 thành 「Tập N」 (video_catalogue), nên số tập
+    // phải nhận cả hai dạng, nếu không CTA kéo trọn tiêu đề về cạnh nhãn.
     final match = RegExp(
-      r'^第\s*[0-9０-９一二三四五六七八九十百千零两]+\s*[章节回集话]',
+      r'^(?:第\s*[0-9０-９一二三四五六七八九十百千零两]+\s*[章节回集话]|Tập\s*[0-9]+)',
     ).firstMatch(title.trim());
     return match?.group(0)?.replaceAll(RegExp(r'\s+'), '') ?? title;
   }
@@ -324,7 +326,11 @@ class _DetailPageState extends State<DetailPage> {
   void initState() {
     super.initState();
     DramaFeaturePreferences.instance.enabled.addListener(_onDramaChanged);
-    _tab = _isVideo ? '短剧' : kindLabels[widget.item.kind] ?? 'Tiểu thuyết';
+    // `tab` là định danh phía server, không phải nhãn hiển thị: lấy nhãn Việt
+    // rồi gửi đi sẽ làm API tra nhầm bucket (đã vá một lần ở home_provider).
+    _tab = _isVideo
+        ? '短剧'
+        : serverTabName(kindLabels[widget.item.kind] ?? 'Tiểu thuyết');
     // A whole-book download outlives this page: coming back re-attaches to the
     // same batch instead of starting a second one.
     final active = WholeBookDownload.active;

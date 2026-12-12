@@ -47,7 +47,7 @@ Future<RecentListen?> loadRecentListen() async {
     request: () async {
       final volumes = await ApiClient.instance.directoryChapters(
         bookId,
-        tab: 'Nghe sách',
+        tab: '听书',
       );
       final chapters = [for (final volume in volumes) ...volume];
       if (chapters.isEmpty) throw const FormatException('Chưa có danh mục nghe sách');

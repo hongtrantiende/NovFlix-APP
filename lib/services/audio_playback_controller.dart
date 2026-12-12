@@ -2249,7 +2249,7 @@ class _AudioPlaybackController extends ChangeNotifier
   Future<List<Chapter>> _defaultDirectory(String bookId) async {
     final volumes = await ApiClient.instance.directoryChapters(
       bookId,
-      tab: 'Nghe sách',
+      tab: '听书',
     );
     return [for (final volume in volumes) ...volume];
   }

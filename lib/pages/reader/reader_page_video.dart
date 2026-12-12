@@ -64,7 +64,7 @@ extension _ReaderPageVideo on _ReaderPageState {
       final api = ApiClient.instance;
       final (directory, detail) = await api.withCancellation(request, () async {
         return (
-          await api.directory(seriesId, tab: 'Phim ngắn'),
+          await api.directory(seriesId, tab: '短剧'),
           await api.seriesDetail(seriesId),
         );
       });

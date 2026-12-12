@@ -345,7 +345,8 @@ class _PlayerSplitPanelState extends State<PlayerSplitPanel> {
       parts.add(status);
     }
     if (hasCompleteEpisodeCatalogue(widget.episodes) &&
-        !widget.episodeLabel.contains('${widget.episodes.length}集')) {
+        !widget.episodeLabel.contains('${widget.episodes.length}集') &&
+        !widget.episodeLabel.contains('${widget.episodes.length} tập')) {
       parts.add('Đủ ${widget.episodes.length} tập');
     }
     return parts.join(' · ');
