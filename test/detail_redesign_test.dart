@@ -136,7 +136,7 @@ void main() {
         entry: {'kind': 'book', 'chapterId': 'chapter-23', 'episode': 0},
       ),
     );
-    expect(find.textContaining('继续阅读'), findsOneWidget);
+    expect(find.textContaining('Đọc tiếp'), findsOneWidget);
     // 上次读到横条已删；进度在目录里写成 23 / 146。
     expect(find.text('23 / 146'), findsOneWidget);
     await _openDirectory(tester);

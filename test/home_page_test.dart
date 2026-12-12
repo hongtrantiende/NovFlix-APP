@@ -221,7 +221,7 @@ void main() {
 
     // 排行榜标题在；卡片流合并进一个「为你推荐」段落，上游的「猜你喜欢」
     // 这个名字不再出现。
-    expect(find.text('排行榜'), findsWidgets);
+    expect(find.text('Bảng xếp hạng'), findsWidgets);
     expect(find.text('猜你喜欢'), findsNothing);
     expect(find.text('为你推荐'), findsOneWidget);
     // 排行榜预览是立体书架：书脊阵列由 CustomPainter 画，书名和翻页器

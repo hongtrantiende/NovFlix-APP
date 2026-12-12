@@ -343,7 +343,7 @@ void main() {
         await pumpReaderAndSettle(tester);
         expect(requests, ['短剧:series', '短剧:series']);
         // 主按钮现在写明要读的集数（`继续观看 · 第2集`）。
-        expect(find.textContaining('继续观看'), findsOneWidget);
+        expect(find.textContaining('Tiếp tục xem'), findsOneWidget);
         final context = tester.element(find.byType(DetailPage));
         await tester.tap(find.byKey(const Key('detail_read_button')));
         await tester.idle();
@@ -656,8 +656,8 @@ void main() {
   });
 
   for (final media in [
-    (kind: 'audio', tab: '听书', action: '开始收听'),
-    (kind: 'manga', tab: '漫画', action: '开始阅读'),
+    (kind: 'audio', tab: '听书', action: 'Bắt đầu nghe'),
+    (kind: 'manga', tab: '漫画', action: 'Bắt đầu đọc'),
   ]) {
     testWidgets(
       '${media.kind} opens its native page with the selected chapter',
