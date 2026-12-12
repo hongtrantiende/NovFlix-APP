@@ -169,7 +169,7 @@ void main() {
 
       await tester.tap(find.text('展开'));
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       final expanded = tester.widget<Text>(
         find.descendant(
           of: find.byKey(const Key('reader-ideas-body-c1')),
@@ -186,7 +186,7 @@ void main() {
       );
 
       expect(find.text('展开'), findsNothing);
-      expect(find.text('收起'), findsNothing);
+      expect(find.text('Thu gọn'), findsNothing);
     });
 
     testWidgets('折叠评论须手动展开才显示正文及配图，回复单独展开', (tester) async {

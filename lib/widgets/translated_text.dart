@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../services/category_labels.dart';
 import '../services/stv_translate.dart';
 import '../services/translation_preferences.dart';
 
@@ -152,4 +153,141 @@ class TranslatedText extends StatelessWidget {
       style: style,
     ),
   );
+}
+
+/// Một dòng thông tin phụ gồm nhiều mảnh: `tác giả · thể loại · trạng thái`.
+///
+/// Từng mảnh tra từ điển tĩnh rồi mới xin máy dịch, sau đó ghép lại thành
+/// **một** `Text.rich` duy nhất. Hai lý do không đi tắt:
+/// * gửi cả chuỗi «都市脑洞 · Đang ra» sang STV thì bản dịch viết lại luôn cả
+///   nhãn Việt đã đúng ở cạnh bên;
+/// * vẽ mỗi mảnh một widget riêng sẽ mất `maxLines` + ellipsis của cả dòng —
+///   thứ các thẻ danh sách dựa vào để giữ chiều cao ô.
+///
+/// Mảnh nào sau khi tra từ điển không còn chữ Hán thì không tốn request nào.
+class TranslatedMetaLine extends StatefulWidget {
+  const TranslatedMetaLine({
+    super.key,
+    required this.parts,
+    this.style,
+    this.maxLines,
+    this.overflow,
+    this.textAlign,
+    this.separator = ' \u00b7 ',
+    this.service,
+  });
+
+  final List<String> parts;
+  final TextStyle? style;
+  final int? maxLines;
+  final TextOverflow? overflow;
+  final TextAlign? textAlign;
+  final String separator;
+
+  /// Cho test truyền máy dịch giả.
+  final StvTranslator? service;
+
+  @override
+  State<TranslatedMetaLine> createState() => _TranslatedMetaLineState();
+}
+
+class _TranslatedMetaLineState extends State<TranslatedMetaLine> {
+  final Map<String, String> _translated = {};
+  int _requestId = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    TranslationPreferences.instance.enabled.addListener(_onSettingsChanged);
+    TranslationPreferences.instance.scope.addListener(_onSettingsChanged);
+    _resolve();
+  }
+
+  @override
+  void didUpdateWidget(TranslatedMetaLine oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_sameParts(oldWidget.parts, widget.parts)) _resolve();
+  }
+
+  @override
+  void dispose() {
+    TranslationPreferences.instance.enabled.removeListener(_onSettingsChanged);
+    TranslationPreferences.instance.scope.removeListener(_onSettingsChanged);
+    super.dispose();
+  }
+
+  void _onSettingsChanged() => _resolve();
+
+  StvTranslator get _service => widget.service ?? StvTranslator.instance;
+
+  /// Dòng meta là thông tin tác phẩm, không phải tên chương: chỉ dịch khi phạm
+  /// vi dịch gồm «thông tin».
+  bool get _wanted =>
+      TranslationPreferences.instance.enabled.value &&
+      TranslationPreferences.instance.scope.value.translatesInfo;
+
+  /// Nhãn sẽ hiển thị, đã qua từ điển và cắt khoảng trắng thừa.
+  List<String> get _display => [
+    for (final part in widget.parts)
+      if (categoryLabel(part).trim().isNotEmpty) categoryLabel(part).trim(),
+  ];
+
+  static bool _sameParts(List<String> a, List<String> b) {
+    if (a.length != b.length) return false;
+    for (var i = 0; i < a.length; i++) {
+      if (a[i] != b[i]) return false;
+    }
+    return true;
+  }
+
+  void _resolve() {
+    if (!mounted) return;
+    final parts = _display;
+    if (!_wanted) {
+      if (_translated.isNotEmpty) setState(_translated.clear);
+      return;
+    }
+    final request = ++_requestId;
+    var changed = false;
+    for (final source in parts) {
+      if (!StvTranslator.hasHan(source)) continue;
+      final cached = _service.cached(source);
+      if (cached != null && _translated[source] != cached) {
+        _translated[source] = cached;
+        changed = true;
+      }
+    }
+    if (changed) setState(() {});
+    for (final source in parts) {
+      if (!StvTranslator.hasHan(source) || _translated.containsKey(source)) {
+        continue;
+      }
+      unawaited(
+        _service.translate(source).then((value) {
+          if (!mounted || request != _requestId || value == null) return;
+          setState(() => _translated[source] = value);
+        }),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final parts = _display;
+    if (parts.isEmpty) return const SizedBox.shrink();
+    return Text.rich(
+      TextSpan(
+        children: [
+          for (final (index, part) in parts.indexed) ...[
+            if (index > 0) TextSpan(text: widget.separator, style: widget.style),
+            TextSpan(text: _translated[part] ?? part, style: widget.style),
+          ],
+        ],
+      ),
+      maxLines: widget.maxLines,
+      overflow: widget.overflow,
+      textAlign: widget.textAlign,
+      style: widget.style,
+    );
+  }
 }

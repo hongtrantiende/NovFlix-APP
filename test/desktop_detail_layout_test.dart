@@ -212,7 +212,7 @@ void main() {
     );
     await tester.tap(find.byKey(const Key('desktop_detail_directory_order')));
     await tester.pumpAndSettle();
-    expect(find.text('倒序'), findsOneWidget);
+    expect(find.text('Đảo ngược'), findsOneWidget);
     expect(
       tester
           .getSemantics(find.byKey(const Key('desktop_detail_directory_order')))

@@ -34,10 +34,11 @@ class AuthorWork {
 
   bool get finished => creationStatus == 0;
 
+  /// Nhãn trạng thái chỉ để hiển thị, cùng bộ nhãn với `BookDetail.statusLabel`.
   String get statusLabel => switch (creationStatus) {
-    0 => '完结',
-    1 => '连载中',
-    4 => '停更',
+    0 => 'Đã hoàn thành',
+    1 => 'Đang ra',
+    4 => 'Đã ngừng đăng',
     _ => '',
   };
 
@@ -113,7 +114,7 @@ class AuthorProfile {
     return formatted.isEmpty || formatted == '0' ? '' : '$formatted người theo dõi';
   }
 
-  String get workCountLabel => workCount > 0 ? '$workCount 部作品' : '';
+  String get workCountLabel => workCount > 0 ? '$workCount tác phẩm' : '';
 
   /// Reads the profile payload. Accepts the `{code, data}` envelope; a business
   /// error yields [empty].

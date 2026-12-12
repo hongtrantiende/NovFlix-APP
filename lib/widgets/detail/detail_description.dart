@@ -101,7 +101,7 @@ class _DetailDescriptionState extends State<DetailDescription> {
           mainAxisSize: MainAxisSize.min,
           children: [
             AppText(
-              _isExpanded ? '收起' : 'Mở rộng tất cả',
+              _isExpanded ? 'Thu gọn' : 'Mở rộng tất cả',
               style: TextStyle(
                 color: classic ? palette.muted : scheme.onSurfaceVariant,
                 fontSize: widget.card ? 12.5 : 13,

@@ -174,8 +174,8 @@ void main() {
       expect(entry.cover, 'https://example.test/0.jpg');
       // Only the primary category survives.
       expect(entry.category, '传统玄幻');
-      expect(entry.statusLabel, '连载中');
-      expect(entry.metaLabel, '安岳的白沐潼 · 传统玄幻 · 连载中');
+      expect(entry.statusLabel, 'Đang ra');
+      expect(entry.metaLabel, '安岳的白沐潼 · 传统玄幻 · Đang ra');
     });
 
     test("unwraps the board's group cells one level down", () {

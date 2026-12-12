@@ -118,7 +118,7 @@ void main() {
       expect(find.text('查看全部 42 条书评'), findsNothing);
       // The ported archive header splits the count (subtitle) from the
       // 「全部」 glass action.
-      expect(find.text('42 条'), findsOneWidget);
+      expect(find.text('42 đánh giá'), findsOneWidget);
       expect(find.byKey(const Key('detail_reviews_more')), findsOneWidget);
 
       await tester.tap(find.byKey(const Key('detail_reviews_more')));
@@ -191,7 +191,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Verify title and total count
-      expect(find.text('全部书评 · 3'), findsOneWidget);
+      expect(find.text('Mọi bình luận · 3'), findsOneWidget);
       expect(find.text('测试书籍标题'), findsOneWidget);
 
       // Verify comments rendered

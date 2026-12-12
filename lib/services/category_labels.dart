@@ -438,6 +438,53 @@ const Map<String, String> _labels = {
   '游戏主播': 'Stream game',
   '特工': 'Đặc vụ',
   '全能': 'Đa năng',
+  '无女主': 'Không nữ chính',
+  '无男主': 'Không nam chính',
+  '灵魂互换': 'Hoán đổi linh hồn',
+  '奥特同人': 'Đồng nhân Ultraman',
+  '捉鬼': 'Bắt ma',
+  '钓鱼': 'Câu cá',
+  '聊天群': 'Nhóm chat',
+  '龙珠': 'Dragon Ball',
+  '都市青春': 'Đô thị thanh xuân',
+  '外卖': 'Giao đồ ăn',
+  '黑科技': 'Công nghệ đen',
+  '电竞选手': 'Vận động viên esports',
+  '克苏鲁神话': 'Thần thoại Cthulhu',
+  '无限恐怖': 'Vô hạn kinh dị',
+  '废土文明': 'Văn minh hoang phế',
+  '国运流': 'Quốc vận lưu',
+  '直播文': 'Livestream',
+  '鉴宝': 'Giám bảo',
+  '捡漏': 'Nhặt của rơi',
+
+  // —— Tên bảng xếp hạng (`rank_name` / `cell.name`) ——
+  // Trang chủ lấy thẳng tên bảng từ payload, nên «排行榜» / «推荐榜» hiện nguyên
+  // chữ Hán. Tab chỉ rộng ~60dp: ưu tiên nhãn ngắn.
+  '排行榜': 'Bảng xếp hạng',
+  '推荐榜': 'Đề xuất',
+  '完本榜': 'Hoàn bản',
+  '巅峰榜': 'Đỉnh cao',
+  '口碑榜': 'Truyền miệng',
+  '新书榜': 'Truyện mới',
+  '热读榜': 'Đọc nhiều',
+  '阅读榜': 'Lượt đọc',
+  '畅销榜': 'Bán chạy',
+  '完结榜': 'Đã hoàn thành',
+  '连载榜': 'Đang ra',
+  '飙升榜': 'Bứt tốc',
+  '热搜榜': 'Tìm nhiều',
+  '精选榜': 'Chọn lọc',
+  '高分榜': 'Điểm cao',
+  '人气榜': 'Yêu thích',
+  '短剧榜': 'Phim ngắn',
+  '漫剧榜': 'Truyện động',
+  '听书榜': 'Sách nói',
+  '男生榜': 'Cho nam',
+  '女生榜': 'Cho nữ',
+  '玄幻榜': 'Huyền huyễn',
+  '仙侠榜': 'Tiên hiệp',
+  '悬疑榜': 'Kỳ bí',
 };
 
 /// Quy tắc ghép hậu tố: `X衍生` → `Ngoại truyện X`… Chỉ dùng khi phần gốc cũng
@@ -446,6 +493,9 @@ const List<({String suffix, String prefix})> _suffixRules = [
   (suffix: '衍生', prefix: 'Ngoại truyện '),
   (suffix: '同人', prefix: 'Đồng nhân '),
   (suffix: '题材', prefix: 'Đề tài '),
+  // `玄幻榜` → `Bảng Huyền huyễn`: tên bảng mới server thêm vẫn có nhãn Việt
+  // khi phần đề tài đã quen mặt.
+  (suffix: '榜', prefix: 'Bảng '),
 ];
 
 /// Nhãn Việt cho một tên do server trả về; không có trong từ điển thì giữ nguyên.

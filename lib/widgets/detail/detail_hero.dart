@@ -160,9 +160,7 @@ class DetailHero extends StatelessWidget {
     final category = detail?.category.trim() ?? '';
     final rank = detail?.rankLabel ?? '';
     final latest = lastChapterTitle?.trim() ?? '';
-    final updating = detail?.creationStatus == 1 && latest.isNotEmpty
-        ? 'Đã cập nhật đến $latest'
-        : '';
+    final showUpdate = detail?.creationStatus == 1 && latest.isNotEmpty;
     final tags = detail?.tags ?? const <String>[];
 
     final metrics = _cardMetrics();
@@ -198,15 +196,9 @@ class DetailHero extends StatelessWidget {
           const SizedBox(height: 8),
           _RankPill(palette: palette, label: rank, card: true),
         ],
-        if (updating.isNotEmpty) ...[
+        if (showUpdate) ...[
           const SizedBox(height: 8),
-          Text(
-            updating,
-            key: const Key('detail_update_line'),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: TextStyle(color: palette.muted, fontSize: 12, height: 1.4),
-          ),
+          _UpdateLine(palette: palette, latest: latest, card: true),
         ],
       ],
     );
@@ -290,7 +282,7 @@ class DetailHero extends StatelessWidget {
     if (words.isNotEmpty) {
       result.add((
         value: words,
-        label: status.isEmpty ? '字数' : status,
+        label: status.isEmpty ? 'Số chữ' : status,
         starred: false,
       ));
     } else if (status.isNotEmpty) {
@@ -313,9 +305,7 @@ class DetailHero extends StatelessWidget {
     final readers = detail?.readLabel ?? '';
     final rank = detail?.rankLabel ?? '';
     final latest = lastChapterTitle?.trim() ?? '';
-    final updating = detail?.creationStatus == 1 && latest.isNotEmpty
-        ? 'Đã cập nhật đến $latest'
-        : '';
+    final showUpdate = detail?.creationStatus == 1 && latest.isNotEmpty;
     final tags = detail?.tags ?? const <String>[];
     return [
       if (authorName.isNotEmpty || metaParts.isNotEmpty)
@@ -335,18 +325,43 @@ class DetailHero extends StatelessWidget {
           centered: centered,
         ),
       if (rank.isNotEmpty) _RankPill(palette: palette, label: rank),
-      if (updating.isNotEmpty)
-        Text(
-          updating,
-          key: const Key('detail_update_line'),
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: TextStyle(color: palette.muted, fontSize: 12, height: 1.5),
-        ),
+      if (showUpdate) _UpdateLine(palette: palette, latest: latest),
       if (includeTags && tags.isNotEmpty)
         _HeroTags(tags: tags, centered: centered),
     ];
   }
+}
+
+/// `Đã cập nhật đến <chương mới nhất>`. Nhãn đầu câu là chữ của app, tên chương
+/// là của server nên phải đi qua bản dịch — cùng loại `chapterTitle` với mục lục:
+/// đang dịch thì hiện bản gốc, không chỗ trống, không nhảy layout.
+class _UpdateLine extends StatelessWidget {
+  const _UpdateLine({
+    required this.palette,
+    required this.latest,
+    this.card = false,
+  });
+
+  final HomePalette palette;
+  final String latest;
+  final bool card;
+
+  @override
+  Widget build(BuildContext context) => TranslatedString(
+    latest,
+    kind: TranslationKind.chapterTitle,
+    builder: (context, value) => Text(
+      'Đã cập nhật đến $value',
+      key: const Key('detail_update_line'),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+      style: TextStyle(
+        color: palette.muted,
+        fontSize: 12,
+        height: card ? 1.4 : 1.5,
+      ),
+    ),
+  );
 }
 
 class _HeroMetricCell extends StatelessWidget {
@@ -536,8 +551,7 @@ class _MetaLine extends StatelessWidget {
     final name = author?.name.isNotEmpty == true
         ? author!.name
         : fallbackAuthor.trim();
-    final tail = parts.join(' · ');
-    if (name.isEmpty && tail.isEmpty) return const SizedBox.shrink();
+    if (name.isEmpty && parts.isEmpty) return const SizedBox.shrink();
     final canOpen =
         name.isNotEmpty &&
         author?.id.isNotEmpty == true &&
@@ -565,12 +579,14 @@ class _MetaLine extends StatelessWidget {
                 )
               : CopyableText(authorName, style: style),
         ),
-      if (tail.isNotEmpty)
-        Text(
-          '${name.isEmpty ? '' : ' · '}$tail',
+      if (parts.isNotEmpty) ...[
+        if (name.isNotEmpty) Text(' · ', style: style),
+        TranslatedMetaLine(
           key: const Key('detail_meta_line'),
+          parts: parts,
           style: style,
         ),
+      ],
     ];
     return Padding(
       padding: const EdgeInsets.only(top: 0),

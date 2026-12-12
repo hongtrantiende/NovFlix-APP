@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../home/home_design.dart';
+import '../translated_text.dart';
 
 /// 左侧维度栏宽度（官方 88dp 定值）。
 const double categoryDimRailWidth = 88;
@@ -44,7 +45,7 @@ class CategoryDimRail extends StatelessWidget {
                 height: 50,
                 alignment: Alignment.center,
                 decoration: einkSelected ? _einkSelectedBorder : null,
-                child: Text(
+                child: TranslatedText(
                   titles[index],
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,

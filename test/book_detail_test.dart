@@ -54,13 +54,13 @@ void main() {
   test('derives the display labels used by the masthead and stats row', () {
     final detail = BookDetail.fromPayload(payload());
     expect(detail.finished, isTrue);
-    expect(detail.statusLabel, '完结');
-    expect(detail.wordLabel, '132.8万字');
-    expect(detail.readLabel, '8万');
+    expect(detail.statusLabel, 'Đã hoàn thành');
+    expect(detail.wordLabel, '132.8 vạn chữ');
+    expect(detail.readLabel, '8 vạn');
     expect(detail.scoreLabel, '8.9');
     expect(detail.scoreValue, 8.9);
     expect(detail.original, isTrue);
-    expect(detail.metaParts, ['都市脑洞', '完结', '132.8万字']);
+    expect(detail.metaParts, ['都市脑洞', 'Đã hoàn thành', '132.8 vạn chữ']);
   });
 
   test('reads the author level badge from user_title_infos', () {
@@ -115,7 +115,7 @@ void main() {
       payload(overrides: {'creation_status': '1'}),
     );
     expect(detail.finished, isFalse);
-    expect(detail.statusLabel, '连载中');
+    expect(detail.statusLabel, 'Đang ra');
   });
 
   test('ignores an out-of-range rating', () {
@@ -181,18 +181,18 @@ void main() {
   group('formatWordCount', () {
     test('formats 万 and 亿 and keeps small counts in characters', () {
       expect(formatWordCount(0), '');
-      expect(formatWordCount(999), '999字');
-      expect(formatWordCount(10000), '1万字');
-      expect(formatWordCount(1328318), '132.8万字');
-      expect(formatWordCount(130000000), '1.3亿字');
+      expect(formatWordCount(999), '999 chữ');
+      expect(formatWordCount(10000), '1 vạn chữ');
+      expect(formatWordCount(1328318), '132.8 vạn chữ');
+      expect(formatWordCount(130000000), '1.3 ức chữ');
     });
   });
 
   group('formatCounter', () {
     test('formats raw counters and leaves display strings alone', () {
-      expect(formatCounter('79528'), '8万');
+      expect(formatCounter('79528'), '8 vạn');
       expect(formatCounter('31.4万人'), '31.4万人');
-      expect(formatCounter('5252634'), '525.3万');
+      expect(formatCounter('5252634'), '525.3 vạn');
       expect(formatCounter('9999'), '9999');
       expect(formatCounter(''), '');
     });

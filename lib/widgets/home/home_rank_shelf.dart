@@ -16,6 +16,7 @@ import 'home_archive.dart';
 import 'home_design.dart';
 import 'home_media_card.dart';
 import 'home_rank_scroll_physics.dart';
+import '../translated_text.dart';
 
 // 排行榜的立体书架。
 //
@@ -765,7 +766,7 @@ class _InfoRow extends StatelessWidget {
     final meta = [
       if (book.author.isNotEmpty) book.author,
       if (status.isNotEmpty) status,
-    ].join(' · ');
+    ];
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: HomePressable(
@@ -784,7 +785,7 @@ class _InfoRow extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
+                      TranslatedText(
                         book.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
@@ -795,8 +796,10 @@ class _InfoRow extends StatelessWidget {
                           color: palette.ink,
                         ),
                       ),
-                      Text(
-                        meta,
+                      // Từng mảnh một đi qua máy dịch: tên tác giả là chữ Hán,
+                      // nhãn trạng thái đã là tiếng Việt.
+                      TranslatedMetaLine(
+                        parts: meta,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(

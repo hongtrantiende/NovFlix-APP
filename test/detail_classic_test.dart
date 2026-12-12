@@ -140,7 +140,7 @@ void main() {
       );
       addTearDown(store.dispose);
 
-      expect(find.text('继续阅读 · 第23章'), findsOneWidget);
+      expect(find.text('Đọc tiếp · 第23章'), findsOneWidget);
       await tester.tap(find.byKey(const Key('detail_read_button')));
       await tester.pump();
       final context = tester.element(find.byType(DetailPage));
@@ -159,9 +159,9 @@ void main() {
 
       final openAll = find.byKey(const Key('detail_directory_button'));
       expect(openAll, findsOneWidget);
-      // 章节数搬到了标题下方自己的元信息行,「全部目录」是独立控件。
-      expect(find.text('连载中 共30章'), findsOneWidget);
-      expect(find.text('全部目录'), findsOneWidget);
+      // 章节数搬到了标题下方自己的元信息行,「Tất cả」是独立控件。
+      expect(find.text('Đang ra Tổng 30 chương'), findsOneWidget);
+      expect(find.text('Tất cả'), findsOneWidget);
       expect(tester.getSize(openAll).height, greaterThanOrEqualTo(48));
       await tester.tap(openAll);
       await tester.pumpAndSettle();
@@ -245,7 +245,7 @@ void main() {
       expect(find.text('很好看的一本书'), findsOneWidget);
       await tester.tap(find.byKey(const Key('detail_reviews_more')));
       await tester.pumpAndSettle();
-      expect(find.textContaining('全部书评'), findsOneWidget);
+      expect(find.textContaining('Mọi bình luận'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
@@ -295,31 +295,31 @@ void main() {
     for (final media in [
       (
         kind: 'book',
-        label: '开始阅读',
+        label: 'Bắt đầu đọc',
         listen: true,
         download: true,
-        action: '开始阅读',
+        action: 'Bắt đầu đọc',
       ),
       (
         kind: 'manga',
-        label: '开始阅读',
+        label: 'Bắt đầu đọc',
         listen: false,
         download: false,
-        action: '开始阅读',
+        action: 'Bắt đầu đọc',
       ),
       (
         kind: 'audio',
-        label: '开始收听',
+        label: 'Bắt đầu nghe',
         listen: false,
         download: false,
-        action: '开始收听',
+        action: 'Bắt đầu nghe',
       ),
       (
         kind: 'video',
-        label: '开始观看',
+        label: 'Bắt đầu xem',
         listen: false,
         download: false,
-        action: '开始观看',
+        action: 'Bắt đầu xem',
       ),
     ]) {
       testWidgets('${media.kind} keeps its own primary label and entries', (
@@ -342,7 +342,7 @@ void main() {
           find.byKey(const Key('detail_preview_chapters')),
           findsOneWidget,
         );
-        expect(find.text('全部目录'), findsOneWidget);
+        expect(find.text('Tất cả'), findsOneWidget);
         expect(find.text('查看现有章节'), findsNothing);
         if (media.kind == 'video') {
           await tester.pumpWidget(const SizedBox.shrink());
@@ -355,7 +355,7 @@ void main() {
           addTearDown(partialStore.dispose);
           expect(find.text('完整目录暂不可用'), findsOneWidget);
           expect(find.text('查看现有章节'), findsOneWidget);
-          expect(find.text('全部目录'), findsNothing);
+          expect(find.text('Tất cả'), findsNothing);
           final action = find.byKey(const Key('detail_directory_button'));
           expect(tester.widget<HomePressable>(action).semanticLabel, '查看现有章节');
           await tester.ensureVisible(action);
@@ -442,7 +442,7 @@ void main() {
 
       await tester.tap(entry);
       await tester.pumpAndSettle();
-      expect(find.textContaining('全部书评'), findsOneWidget);
+      expect(find.textContaining('Mọi bình luận'), findsOneWidget);
       expect(find.text('很好看的一本书'), findsWidgets);
       await tester.pumpWidget(const SizedBox.shrink());
     });
@@ -528,7 +528,7 @@ void main() {
       expect(find.text('正序'), findsOneWidget);
       await tester.tap(find.byKey(const Key('detail_directory_sort')));
       await tester.pumpAndSettle();
-      expect(find.text('倒序'), findsOneWidget);
+      expect(find.text('Đảo ngược'), findsOneWidget);
       expect(
         find
             .byKey(const ValueKey('detail_directory_chapter_chapter-20'))
@@ -541,7 +541,7 @@ void main() {
       // The sheet's order is per visit: reopening starts from 正序 again.
       await openSheet();
       expect(find.text('正序'), findsOneWidget);
-      expect(find.text('倒序'), findsNothing);
+      expect(find.text('Đảo ngược'), findsNothing);
       expect(
         find
             .byKey(const ValueKey('detail_directory_chapter_chapter-1'))

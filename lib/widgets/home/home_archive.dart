@@ -1,8 +1,11 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/media_item.dart';
 import '../../services/app_style_tokens.dart';
+import '../../services/category_labels.dart';
+import '../translated_text.dart';
+
 import 'home_design.dart';
 
 // Archive defaults remain available to callers without theme tokens.
@@ -150,8 +153,11 @@ class HomeSectionLabel extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Expanded(
-                child: Text(
-                  title,
+                // Tiêu đề khối đến thẳng từ payload («排行榜»). Từ điển tĩnh dịch
+                // những tên quen; tên lạ còn chữ Hán mới được gửi sang máy dịch
+                // khi người đọc bật «Dịch».
+                child: TranslatedText(
+                  categoryLabel(title),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(

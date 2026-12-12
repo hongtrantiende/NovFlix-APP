@@ -30,6 +30,7 @@ import '../../models/book_detail.dart';
 import '../../models/media_item.dart';
 import '../../services/app_style_tokens.dart';
 import '../copyable_text.dart';
+import '../translated_text.dart';
 import '../home/home_media_card.dart';
 import '../wenku/src/easy_glass.dart';
 import '../wenku/wenku_ui.dart';
@@ -145,21 +146,24 @@ class DetailArchiveIdentity extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         // #477：书名与作者可长按复制（交互取舍见 CopyableText）。
-        CopyableText(
+        TranslatedString(
           title,
-          textKey: const Key('detail_book_title'),
-          style: TextStyle(
-            fontWeight: FontWeight.w800,
-            fontSize: wide ? 28 : 24,
-            height: 1.25,
-            letterSpacing: -.5,
+          builder: (context, value) => CopyableText(
+            value,
+            textKey: const Key('detail_book_title'),
+            style: TextStyle(
+              fontWeight: FontWeight.w800,
+              fontSize: wide ? 28 : 24,
+              height: 1.25,
+              letterSpacing: -.5,
+            ),
           ),
         ),
         const SizedBox(height: 8),
         if (author.isNotEmpty)
           Semantics(
             button: canOpenAuthor && onOpenAuthor != null,
-            label: canOpenAuthor ? '查看$author的作品' : null,
+            label: canOpenAuthor ? 'Xem tác phẩm của $author' : null,
             child: JellyTapSurface(
               key: const Key('detail_author_works'),
               onTap: canOpenAuthor ? onOpenAuthor : null,
@@ -171,16 +175,19 @@ class DetailArchiveIdentity extends StatelessWidget {
                     Flexible(
                       // 点按落在文字上时由 CopyableText 转给作者主页：选区比
                       // 外层 surface 更深，不这么接就会被选区长按/点按吞掉。
-                      child: CopyableText(
+                      child: TranslatedString(
                         author,
-                        textKey: const Key('detail_author_name'),
-                        style: const TextStyle(
-                          fontSize: 15,
-                          height: 1.4,
-                          fontWeight: FontWeight.w600,
+                        builder: (context, value) => CopyableText(
+                          value,
+                          textKey: const Key('detail_author_name'),
+                          style: const TextStyle(
+                            fontSize: 15,
+                            height: 1.4,
+                            fontWeight: FontWeight.w600,
+                          ),
+                          onTap: canOpenAuthor ? onOpenAuthor : null,
+                          pressFeedback: canOpenAuthor,
                         ),
-                        onTap: canOpenAuthor ? onOpenAuthor : null,
-                        pressFeedback: canOpenAuthor,
                       ),
                     ),
                     if (canOpenAuthor) ...[
@@ -194,9 +201,9 @@ class DetailArchiveIdentity extends StatelessWidget {
           ),
         const SizedBox(height: 13),
         if (meta.isNotEmpty)
-          AppText(
-            meta,
+          TranslatedMetaLine(
             key: const Key('detail_meta_line'),
+            parts: meta,
             style: TextStyle(
               color: scheme.onSurfaceVariant,
               fontSize: 13,
@@ -205,13 +212,18 @@ class DetailArchiveIdentity extends StatelessWidget {
           ),
         if (updated != null) ...[
           const SizedBox(height: 4),
-          AppText(
+          // Nhãn tĩnh của app + tên chương Hán: chỉ tên chương đi qua máy dịch.
+          TranslatedString(
             updated,
-            key: const Key('detail_update_line'),
-            style: TextStyle(
-              fontSize: 13,
-              height: 1.5,
-              color: scheme.onSurfaceVariant,
+            kind: TranslationKind.chapterTitle,
+            builder: (context, value) => AppText(
+              'Đã cập nhật đến $value',
+              key: const Key('detail_update_line'),
+              style: TextStyle(
+                fontSize: 13,
+                height: 1.5,
+                color: scheme.onSurfaceVariant,
+              ),
             ),
           ),
         ],
@@ -229,25 +241,25 @@ class DetailArchiveIdentity extends StatelessWidget {
   }
 
   /// `分类 · 连载中 · 128万字 · 番茄小说`, each part only when present.
-  String _metaParts() {
+  /// Từng mảnh một (`thể loại · trạng thái · số chữ · nguồn`), để
+  /// `TranslatedMetaLine` dịch riêng từng mảnh thay vì nguyên một dòng.
+  List<String> _metaParts() {
     final info = detail;
     final source = sourceLabel?.trim() ?? '';
-    final parts = <String>[
+    return <String>[
       if (info != null && info.category.isNotEmpty) info.category,
       if (info != null && info.statusLabel.isNotEmpty) info.statusLabel,
       if (info != null && info.wordLabel.isNotEmpty) info.wordLabel,
       if (source.isNotEmpty) source,
     ];
-    return parts.join(' · ');
   }
 
+  /// Tên chương mới nhất; `null` khi truyện đã hoàn hoặc chưa có mục lục.
   String? get _updateLabel {
     final info = detail;
     if (info == null) return null;
     final latest = lastChapterTitle?.trim() ?? '';
-    if (info.creationStatus == 1 && latest.isNotEmpty) {
-      return 'Đã cập nhật đến $latest';
-    }
+    if (info.creationStatus == 1 && latest.isNotEmpty) return latest;
     return null;
   }
 
@@ -435,7 +447,7 @@ class _DetailArchiveSynopsisState extends State<DetailArchiveSynopsis> {
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         AppText(
-                          _isExpanded ? '收起' : 'Mở rộng tất cả',
+                          _isExpanded ? 'Thu gọn' : 'Mở rộng tất cả',
                           style: const TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.w600,
@@ -604,7 +616,7 @@ class DetailArchiveContentsHeading extends StatelessWidget {
               compact: true,
               selected: reversed,
               onPressed: orderSaving ? null : onToggleOrder,
-              child: AppText(reversed ? '倒序' : 'Theo thứ tự'),
+              child: AppText(reversed ? 'Đảo ngược' : 'Theo thứ tự'),
             ),
           ],
         ),
@@ -668,7 +680,7 @@ class DetailArchiveVolumeRow extends StatelessWidget {
                     ),
                     const SizedBox(height: 5),
                     AppText(
-                      '$chapterCount 章${cacheLabel == null ? '' : ' · $cacheLabel'}',
+                      '$chapterCount chương${cacheLabel == null ? '' : ' · $cacheLabel'}',
                       style: TextStyle(
                         fontSize: 13,
                         height: 1.5,

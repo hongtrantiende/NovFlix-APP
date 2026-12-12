@@ -76,8 +76,8 @@ void main() {
 
     test('formats the follower count the way the rest of the app does', () {
       final author = AuthorProfile.fromPayload(_payload());
-      expect(author.followerLabel, '2.1万粉丝');
-      expect(author.workCountLabel, '5 部作品');
+      expect(author.followerLabel, '2.1 vạn người theo dõi');
+      expect(author.workCountLabel, '5 tác phẩm');
     });
 
     test('a zero follower count produces no label', () {
@@ -99,19 +99,19 @@ void main() {
       // Only the primary category is shown, not the whole comma list.
       expect(first.category, '都市脑洞');
       expect(first.finished, isFalse);
-      expect(first.statusLabel, '连载中');
+      expect(first.statusLabel, 'Đang ra');
     });
 
     test('the finished flag follows creation_status', () {
       final author = AuthorProfile.fromPayload(_payload());
       expect(author.works[1].finished, isTrue);
-      expect(author.works[1].statusLabel, '完结');
+      expect(author.works[1].statusLabel, 'Đã hoàn thành');
     });
 
     test('the meta line joins category, status and word count', () {
       final author = AuthorProfile.fromPayload(_payload());
-      expect(author.works.first.metaLabel, '都市脑洞 · 连载中 · 11.6万字');
-      expect(author.works[1].metaLabel, '都市脑洞 · 完结 · 132.8万字');
+      expect(author.works.first.metaLabel, '都市脑洞 · Đang ra · 11.6 vạn chữ');
+      expect(author.works[1].metaLabel, '都市脑洞 · Đã hoàn thành · 132.8 vạn chữ');
     });
 
     test('a work without an id or title is dropped', () {

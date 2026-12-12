@@ -347,7 +347,7 @@ void main() {
       expect(find.byKey(const Key('rank_list')), findsOneWidget);
       expect(find.text('锦衣夜行九万里 0'), findsOneWidget);
       expect(find.text('1'), findsWidgets);
-      expect(find.text('安岳的白沐潼 · 传统玄幻 · 连载中'), findsWidgets);
+      expect(find.text('安岳的白沐潼 · 传统玄幻 · Đang ra'), findsWidgets);
     });
 
     testWidgets('switching rank asks for the new algo', (tester) async {

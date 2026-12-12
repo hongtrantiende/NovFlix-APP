@@ -68,7 +68,8 @@ class DetailReviews extends StatelessWidget {
         ? page.comments.take(3).toList()
         : page.comments;
     final action = onOpenAll ?? (loadingMore ? null : onLoadMore);
-    final countLabel = '${formatCount(totalCount)} 条';
+    // `条` là đơn vị đếm của server, để lại thành chữ Hán giữa hàng Việt.
+    final countLabel = '${formatCount(totalCount)} đánh giá';
     if (card) {
       return _buildCardReviews(context, countLabel, action, displayed);
     }
@@ -437,7 +438,7 @@ class _PreviewReview extends StatelessWidget {
       color: scheme.surfaceContainerHighest,
       child: Center(
         child: Text(
-          name.isEmpty ? '读' : name.substring(0, 1),
+          name.isEmpty ? 'Đ' : name.substring(0, 1),
           textScaler: TextScaler.noScaling,
           style: TextStyle(color: scheme.onSurfaceVariant, fontSize: 11),
         ),

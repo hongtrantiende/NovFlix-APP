@@ -4,7 +4,10 @@ import '../../models/home_cell.dart';
 import '../../models/media_item.dart';
 import '../../models/rank.dart';
 import '../../services/app_style_tokens.dart';
+import '../../services/category_labels.dart';
 import '../../services/drama_feature_preferences.dart';
+import '../translated_text.dart';
+
 import 'classic_home_rank_rail.dart';
 import 'home_archive.dart';
 import 'home_design.dart';
@@ -279,8 +282,8 @@ class _BoardNames extends StatelessWidget {
                       borderRadius: BorderRadius.circular(14),
                       border: Border.all(color: palette.line),
                     ),
-                    child: Text(
-                      names[index],
+                    child: TranslatedText(
+                      categoryLabel(names[index]),
                       maxLines: 1,
                       style: TextStyle(
                         fontSize: 12,

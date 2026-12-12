@@ -1473,7 +1473,9 @@ class _SearchPageState extends State<SearchPage> {
 
   static const _statusLabels = <int, String>{
     -1: 'Không lọc trạng thái',
-    0: 'Đã hoàn',
+    // «Đã hoàn» dễ đọc như «đã hoàn tất việc gì đó»; phải nói rõ là truyện đã
+    // hoàn thành, cùng chữ với nhãn trạng thái ở trang chi tiết.
+    0: 'Đã hoàn thành',
     1: 'Đang ra',
     4: 'Đã ngừng đăng',
   };

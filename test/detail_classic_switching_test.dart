@@ -167,17 +167,17 @@ void main() {
       await tester.pump();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       expect(_synopsisMaxLines(tester), isNull);
 
       await store.select(AppThemeStyle.archive);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       expect(_synopsisMaxLines(tester), isNull);
 
       await store.select(AppThemeStyle.classic);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       expect(_synopsisMaxLines(tester), isNull);
 
       // The very same value drives both renderers: folding in one folds both.
@@ -205,11 +205,11 @@ void main() {
       await tester.pump();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
 
       await store.select(AppThemeStyle.classic);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
       expect(_synopsisMaxLines(tester), isNull);
     });
 
@@ -243,7 +243,7 @@ void main() {
       await tester.pump();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
-      expect(find.text('收起'), findsOneWidget);
+      expect(find.text('Thu gọn'), findsOneWidget);
 
       // Pull to refresh: same book, different payload → collapsed again.
       await tester.drag(
@@ -259,7 +259,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(calls, 2);
       expect(find.text('另一本书的简介。'), findsOneWidget);
-      expect(find.text('收起'), findsNothing);
+      expect(find.text('Thu gọn'), findsNothing);
     });
   });
 

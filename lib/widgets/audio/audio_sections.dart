@@ -1465,7 +1465,7 @@ class _AudioIntroCardState extends State<AudioIntroCard> {
                 child: Padding(
                   padding: const EdgeInsets.only(top: 4),
                   child: Text(
-                    _expanded ? '收起' : 'Mở rộng',
+                    _expanded ? 'Thu gọn' : 'Mở rộng',
                     style: TextStyle(
                       color: theme.accent,
                       fontSize: 12,

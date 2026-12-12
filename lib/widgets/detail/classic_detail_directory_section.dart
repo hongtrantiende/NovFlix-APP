@@ -68,8 +68,13 @@ class ClassicDetailDirectorySection extends StatelessWidget {
   /// to open.
   Widget _action(HomePalette palette) {
     final enabled = preview.isNotEmpty;
-    final labelText = catalogueComplete ? '全部目录' : 'Xem chương hiện có';
-    final semanticLabel = catalogueComplete ? '查看全部章节' : labelText;
+    final labelText = catalogueComplete
+        ? 'Tất cả'
+        : 'Xem chương hiện có';
+    // Nhãn nhìn thấy ngắn cho vừa hàng; nhãn đọc màn hình nói rõ thao tác.
+    final semanticLabel = catalogueComplete
+        ? 'Xem tất cả chương'
+        : labelText;
     final color = enabled
         ? palette.muted
         : palette.muted.withValues(alpha: 0.5);
@@ -138,13 +143,17 @@ class ClassicDetailDirectorySection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.baseline,
       textBaseline: TextBaseline.alphabetic,
       children: [
-        Text(
-          'Mục lục',
-          style: TextStyle(
-            fontSize: 15,
-            height: 1.3,
-            fontWeight: FontWeight.w600,
-            color: palette.ink,
+        Flexible(
+          child: Text(
+            'Mục lục',
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 15,
+              height: 1.3,
+              fontWeight: FontWeight.w600,
+              color: palette.ink,
+            ),
           ),
         ),
         if (statusLabel.isNotEmpty) ...[

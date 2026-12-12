@@ -153,7 +153,7 @@ void main() {
         findsOneWidget,
       );
       expect(find.text('继续展开'), findsNothing);
-      await tester.tap(find.text('收起'));
+      await tester.tap(find.text('Thu gọn'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('展开 3 条回复'));
       await tester.pumpAndSettle();
@@ -185,13 +185,13 @@ void main() {
     expect(loads, 1);
     expect(find.textContaining('第一条回复', findRichText: true), findsOneWidget);
     expect(find.textContaining('第三条回复', findRichText: true), findsOneWidget);
-    expect(find.text('收起'), findsOneWidget);
+    expect(find.text('Thu gọn'), findsOneWidget);
     expect(
       AppLog.instance.entries.map((entry) => entry.message),
       contains(contains('event=result comment=a1 mode=manual mounted=true')),
     );
 
-    await tester.tap(find.text('收起'));
+    await tester.tap(find.text('Thu gọn'));
     await tester.pumpAndSettle();
     expect(loads, 1);
     expect(find.byKey(const ValueKey('reader_reply_list_a1')), findsNothing);

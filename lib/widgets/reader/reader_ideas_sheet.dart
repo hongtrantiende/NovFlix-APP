@@ -788,7 +788,7 @@ class _CommentRowState extends State<_CommentRow>
                     child: Padding(
                       padding: const EdgeInsets.only(top: 3),
                       child: Text(
-                        _bodyExpanded ? '收起' : 'Mở rộng',
+                        _bodyExpanded ? 'Thu gọn' : 'Mở rộng',
                         style: TextStyle(color: mutedColor, fontSize: 12.5),
                       ),
                     ),

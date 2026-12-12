@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/rank.dart';
+import '../../services/category_labels.dart';
 import '../home/home_design.dart';
 import '../home/home_shelf.dart' show homeGutter;
+import '../translated_text.dart';
 
 /// 榜单层级：与首页榜单块同一套下划线文字 tab（13sp，选中墨色加粗 +
 /// 16×2 短线），不再用橙底白字胶囊 —— 胶囊和下面的分类筛选是两套
@@ -40,7 +42,7 @@ class RankBoardTabs extends StatelessWidget {
             child: Semantics(
               selected: selected,
               button: true,
-              label: 'Xem ${tab.name}',
+              label: 'Xem ${categoryLabel(tab.name)}',
               excludeSemantics: true,
               onTap: () => onSelect(index),
               child: HomePressable(
@@ -60,8 +62,11 @@ class RankBoardTabs extends StatelessWidget {
                       children: [
                         Padding(
                           padding: const EdgeInsets.only(bottom: 5),
-                          child: Text(
-                            tab.name,
+                          child: TranslatedText(
+                            // Tên bảng do server trả («推荐榜»…). Từ điển tĩnh lo
+                            // những bảng quen, phần còn lại nhường cho máy dịch
+                            // khi người đọc bật «Dịch».
+                            categoryLabel(tab.name),
                             maxLines: 1,
                             style: TextStyle(
                               fontSize: 13,

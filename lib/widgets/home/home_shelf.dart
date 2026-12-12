@@ -2,9 +2,11 @@ import '../tablet_layout.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../services/app_style_tokens.dart';
+import '../../services/category_labels.dart';
 import '../../services/desktop_platform.dart';
 import '../../services/theme_package.dart';
 
+import '../translated_text.dart';
 import 'home_archive.dart';
 import 'home_design.dart';
 
@@ -157,8 +159,11 @@ class HomeSectionHeader extends StatelessWidget {
       child: Row(
         children: [
           Expanded(
-            child: Text(
-              title,
+            // Tiêu đề khối có thể là chữ của server («排行榜», tên kệ…). Từ điển
+            // tĩnh lo phần quen thuộc, phần còn lại đi qua máy dịch khi bật
+            // «Dịch»; nhãn Việt tĩnh thì `hasHan` chặn nên không tốn request.
+            child: TranslatedText(
+              categoryLabel(title),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(

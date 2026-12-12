@@ -429,7 +429,7 @@ void main() {
         ),
       );
 
-      expect(find.text('排行榜'), findsOneWidget);
+      expect(find.text('Bảng xếp hạng'), findsOneWidget);
       expect(find.byType(HomeRankShelf), findsOneWidget);
       // 书架下面的信息行和翻页器跟着当前那本走。
       expect(find.text('01 / 04'), findsOneWidget);
@@ -458,7 +458,7 @@ void main() {
         ),
       );
 
-      final subtitle = tester.widget<Text>(find.text('云中客 · 连载中'));
+      final subtitle = tester.widget<Text>(find.text('云中客 · Đang ra'));
       expect(subtitle.maxLines, 1);
       // e615e2b 给档案控件减重：标题 19→17、信息行 12.5→12、行高 1.3→1.4。
       expect(subtitle.style!.fontSize, 12);

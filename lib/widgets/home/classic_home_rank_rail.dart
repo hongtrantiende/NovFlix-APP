@@ -1,9 +1,12 @@
 import 'dart:math' as math;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_lucide/flutter_lucide.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../models/media_item.dart';
+import '../../services/category_labels.dart';
+import '../translated_text.dart';
+
 import 'home_design.dart';
 import 'home_media_card.dart';
 import 'home_shelf.dart';
@@ -226,7 +229,7 @@ class _BoardNames extends StatelessWidget {
               child: Semantics(
                 button: true,
                 selected: index == selectedIndex,
-                label: names[index],
+                label: categoryLabel(names[index]),
                 onTap: () => onSelect(index),
                 excludeSemantics: true,
                 child: InkWell(
@@ -269,8 +272,8 @@ class _BoardNames extends StatelessWidget {
                                       _boardIndicatorGap +
                                       _boardIndicatorHeight,
                                 ),
-                                child: Text(
-                                  names[index],
+                                child: TranslatedText(
+                                  categoryLabel(names[index]),
                                   maxLines: 1,
                                   style: TextStyle(
                                     fontSize: 13,
@@ -362,7 +365,7 @@ class _RankCard extends StatelessWidget {
             const SizedBox(height: 8),
             SizedBox(
               height: scaler.scale(13) * 1.35 * 2,
-              child: Text(
+              child: TranslatedText(
                 item.title,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,

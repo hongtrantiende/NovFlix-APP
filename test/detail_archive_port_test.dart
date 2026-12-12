@@ -84,7 +84,7 @@ void main() {
     expect(find.text('正序'), findsOneWidget);
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(find.text('倒序'), findsOneWidget);
+    expect(find.text('Đảo ngược'), findsOneWidget);
     expect(find.text('正序'), findsNothing);
   });
 
@@ -208,7 +208,7 @@ void main() {
     final toggle = find.byKey(const Key('detail-catalogue-order'));
     await _dragUntil(tester, toggle);
     // Restored from SharedPreferences, not the default 正序.
-    expect(find.text('倒序'), findsOneWidget);
+    expect(find.text('Đảo ngược'), findsOneWidget);
     await tester.tap(toggle);
     await tester.pumpAndSettle();
     expect(find.text('正序'), findsOneWidget);
@@ -220,7 +220,7 @@ void main() {
     await _pumpDetail(tester);
     await _dragUntil(tester, toggle);
     expect(find.text('正序'), findsOneWidget);
-    expect(find.text('倒序'), findsNothing);
+    expect(find.text('Đảo ngược'), findsNothing);
   });
 
   testWidgets('书旗目录 only builds chapter rows near the viewport', (

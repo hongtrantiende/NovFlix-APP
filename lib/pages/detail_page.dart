@@ -239,18 +239,27 @@ class _DetailPageState extends State<DetailPage> {
       ? 'chuyện'
       : 'Chương';
 
-  /// Archives header title per content kind; follows the kind labels (小说详情,
-  /// 短剧详情, etc.).
-  String get _pageTitle => '${kindLabels[widget.item.kind] ?? 'Tiểu thuyết'}详情';
+  /// Tiêu đề đầu trang theo loại nội dung. `详情` là chữ của server, không phải
+  /// nhãn: để lại sẽ thành «Tiểu thuyết详情» lai hai thứ tiếng ngay trên AppBar.
+  static const _pageTitles = {
+    'book': 'Chi tiết tiểu thuyết',
+    'video': 'Chi tiết phim ngắn',
+    'manju': 'Chi tiết truyện động',
+    'manga': 'Chi tiết truyện tranh',
+    'audio': 'Chi tiết sách nói',
+  };
+
+  String get _pageTitle =>
+      _pageTitles[widget.item.kind] ?? 'Chi tiết nội dung';
 
   /// Source label on the identity block: the fqapp catalogue is 番茄's, and
   /// short dramas/manju/comics are not "小说".
   String get _sourceLabel => '番茄${kindLabels[widget.item.kind] ?? 'Tiểu thuyết'}';
 
   String get _readLabel => switch (widget.item.kind) {
-    'video' || 'manju' => _resumeIndex == null ? '开始观看' : '继续观看',
-    'audio' => _resumeIndex == null ? '开始收听' : '继续收听',
-    _ => _resumeIndex == null ? '开始阅读' : '继续阅读',
+    'video' || 'manju' => _resumeIndex == null ? 'Bắt đầu xem' : 'Tiếp tục xem',
+    'audio' => _resumeIndex == null ? 'Bắt đầu nghe' : 'Tiếp tục nghe',
+    _ => _resumeIndex == null ? 'Bắt đầu đọc' : 'Đọc tiếp',
   };
 
   /// The primary pill names what it will open, e.g. `继续阅读 · 第205章`;
@@ -316,7 +325,7 @@ class _DetailPageState extends State<DetailPage> {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text(added ? '已加入书架' : 'Đã gỡ khỏi giá sách'),
+        content: Text(added ? 'Đã thêm vào giá sách' : 'Đã gỡ khỏi giá sách'),
         duration: const Duration(seconds: 2),
       ),
     );
@@ -821,7 +830,7 @@ class _DetailPageState extends State<DetailPage> {
     ),
   );
 
-  String get _shelfLabel => _inShelf ? '移出书架' : 'Thêm vào giá sách';
+  String get _shelfLabel => _inShelf ? 'Bỏ khỏi giá sách' : 'Thêm vào giá sách';
 
   /// Phone body: upstream `DetailPage.build` — one scroll view with the
   /// identity block, sections and the inline catalogue, plus the bottom dock.
@@ -1041,10 +1050,10 @@ class _DetailPageState extends State<DetailPage> {
   /// `5 卷 · 146 章` — the one place the catalogue count appears.
   String get _directoryCountLabel {
     if (_isVideo && !hasCompleteEpisodeCatalogue(_allChapters)) {
-      return _allChapters.isEmpty ? '暂无目录' : 'Chưa có mục lục đầy đủ';
+      return _allChapters.isEmpty ? 'Chưa có mục lục' : 'Chưa có mục lục đầy đủ';
     }
     final volumes = _volumes.where((volume) => volume.title.isNotEmpty).length;
-    return '${volumes > 0 ? '$volumes 卷 · ' : ''}${_allChapters.length} $_chapterUnit';
+    return '${volumes > 0 ? '$volumes quyển · ' : ''}${_allChapters.length} $_chapterUnit';
   }
 
   /// fqapp keeps its readout (`23 / 146` + `已读 16% · 3 天前`) beside the
@@ -1212,7 +1221,7 @@ class _DetailPageState extends State<DetailPage> {
       mainAxisSize: MainAxisSize.min,
       children: [
         Text(
-          index == null ? '尚未开始' : 'Đọc tiếp từ chỗ lần trước',
+          index == null ? 'Chưa đọc tới' : 'Đọc tiếp từ chỗ lần trước',
           style: TextStyle(
             color: palette.muted,
             fontSize: 11,
@@ -1258,7 +1267,7 @@ class _DetailPageState extends State<DetailPage> {
     onPressed: _loading || _allChapters.isEmpty ? null : _startDesktopDownload,
     style: detailOutlineButtonStyle(palette, minimumSize: const Size(108, 44)),
     icon: const Icon(LucideIcons.download, size: 16),
-    label: Text(_downloadProgress == null ? '下载' : 'Đang tải'),
+    label: Text(_downloadProgress == null ? 'Tải xuống' : 'Đang tải'),
   );
 
   Widget _desktopWorkspaceActions(
@@ -1276,7 +1285,7 @@ class _DetailPageState extends State<DetailPage> {
       ),
       icon: Icon(homeKindIcon(widget.item.kind), size: 18),
       label: Text(
-        _opening ? '正在打开…' : _readBarLabel,
+        _opening ? 'Đang mở…' : _readBarLabel,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
@@ -1564,7 +1573,7 @@ class _DetailPageState extends State<DetailPage> {
               ),
               icon: Icon(homeKindIcon(widget.item.kind), size: 18),
               label: Text(
-                _opening ? '正在打开…' : _readBarLabel,
+                _opening ? 'Đang mở…' : _readBarLabel,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -1599,7 +1608,7 @@ class _DetailPageState extends State<DetailPage> {
                         minimumSize: const Size.fromHeight(44),
                       ),
                       icon: const Icon(LucideIcons.download, size: 16),
-                      label: Text(_downloadProgress == null ? '下载' : 'Đang tải'),
+                      label: Text(_downloadProgress == null ? 'Tải xuống' : 'Đang tải'),
                     ),
                   ),
                 ],
@@ -2290,7 +2299,7 @@ class _DetailPageState extends State<DetailPage> {
                 key: const Key('detail_download_cached'),
                 icon: LucideIcons.book_open,
                 title: 'Bộ nhớ ngoại tuyến',
-                subtitle: cached ? '用本地整本缓存直接阅读' : 'Chưa có cache cục bộ',
+                subtitle: cached ? 'Đọc ngay bằng bản lưu cả sách' : 'Chưa có cache cục bộ',
                 enabled: cached,
                 onTap: () {
                   Navigator.pop(sheetContext);
@@ -2460,7 +2469,7 @@ class _DetailPageState extends State<DetailPage> {
         )
         .length;
     if (count == 0) return 'Chưa lưu';
-    return count == list.length ? '已缓存' : 'Đã cache $count / ${list.length}';
+    return count == list.length ? 'Đã lưu đủ' : 'Đã cache $count / ${list.length}';
   }
 
   /// Flips the inline catalogue and persists the choice, like upstream's

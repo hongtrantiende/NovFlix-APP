@@ -85,10 +85,10 @@ void main() {
 
     // 首屏是上游给的预览，榜名条第一项选中。
     expect(find.text('预览书一'), findsOneWidget);
-    expect(find.text('推荐榜'), findsOneWidget);
-    expect(find.text('完本榜'), findsOneWidget);
+    expect(find.text('Đề xuất'), findsOneWidget);
+    expect(find.text('Hoàn bản'), findsOneWidget);
 
-    await tester.tap(find.text('完本榜'));
+    await tester.tap(find.text('Hoàn bản'));
     await tester.pumpAndSettle();
 
     // 只按选中的那一榜拉数据，rank_id 用区块自带的 cell_id_str。
@@ -123,10 +123,10 @@ void main() {
     );
 
     // 没有榜名条时退回标题行，不再有可点的榜名。
-    expect(find.text('排行榜'), findsOneWidget);
-    expect(find.text('推荐榜'), findsNothing);
+    expect(find.text('Bảng xếp hạng'), findsOneWidget);
+    expect(find.text('Đề xuất'), findsNothing);
 
-    await tester.tap(find.text('完整榜单'));
+    await tester.tap(find.text('Bảng đầy đủ'));
     await tester.pumpAndSettle();
 
     expect(moreTaps, 1);
@@ -151,7 +151,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('完本榜'));
+    await tester.tap(find.text('Hoàn bản'));
     await tester.pumpAndSettle();
 
     // 拉不到就留在原来的预览上，不能把整块清空。

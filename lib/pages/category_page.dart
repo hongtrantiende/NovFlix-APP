@@ -567,7 +567,7 @@ class _SectionHeader extends StatelessWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(title, style: TextStyle(fontSize: 12, color: gray)),
+            TranslatedText(title, style: TextStyle(fontSize: 12, color: gray)),
             if (collapsible)
               GestureDetector(
                 key: ValueKey('category_expand_toggle_$keyIndex'),

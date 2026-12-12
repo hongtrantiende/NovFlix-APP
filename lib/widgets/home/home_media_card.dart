@@ -231,7 +231,7 @@ class HomeMediaCard extends StatelessWidget {
     final palette = HomePalette.of(context);
     final pixelRatio = MediaQuery.devicePixelRatioOf(context);
     final scaler = MediaQuery.textScalerOf(context);
-    final meta = _metaText(item, showLength: showLength);
+    final meta = _metaParts(item, showLength: showLength);
     final archiveCode = AppStyleTokens.of(context).showDecorativeCodes
         ? this.archiveCode
         : null;
@@ -334,8 +334,8 @@ class HomeMediaCard extends StatelessWidget {
             ],
             if (meta.isNotEmpty) ...[
               SizedBox(height: archiveCode != null ? 2 : 4),
-              Text(
-                meta,
+              TranslatedMetaLine(
+                parts: meta,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(
@@ -351,8 +351,11 @@ class HomeMediaCard extends StatelessWidget {
     );
   }
 
-  /// 作者 · 第一条推荐理由 · 评分。都是 11sp 的一行灰字，不抢书名。
-  static String _metaText(MediaItem item, {bool showLength = false}) {
+  /// 作者 · 第一条推荐理由 · 评分。都是 11sp 的一行灰字，不抢书名.
+  ///
+  /// Trả về **từng mảnh** chứ không phải một chuỗi đã nối: `TranslatedMetaLine`
+  /// dịch từng mảnh một (tên tác giả là chữ Hán, điểm số thì không).
+  static List<String> _metaParts(MediaItem item, {bool showLength = false}) {
     final score = item.score;
     final length = showLength ? mediaLengthLabel(item) : '';
     return [
@@ -365,7 +368,7 @@ class HomeMediaCard extends StatelessWidget {
           score == null &&
           item.kind != 'book')
         homeKindLabel(item.kind),
-    ].join(' · ');
+    ];
   }
 }
 

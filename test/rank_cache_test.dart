@@ -107,7 +107,7 @@ void main() {
     final restored = RankBoard.fromJson(board.toJson());
     expect(restored.hasMore, isTrue);
     expect(restored.entries[1].id, 'b');
-    expect(restored.entries[1].statusLabel, '完结');
+    expect(restored.entries[1].statusLabel, 'Đã hoàn thành');
     expect(restored.entries[1].metaLabel, contains('作者'));
   });
 

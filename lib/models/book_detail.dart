@@ -143,10 +143,14 @@ class BookDetail {
 
   bool get finished => creationStatus == 0;
 
+  /// Nhãn trạng thái hiển thị cho người đọc. `creationStatus` mới là định danh
+  /// gửi đi / so khớp; chuỗi này chỉ để vẽ, nên dùng cùng bộ nhãn với bộ lọc
+  /// trạng thái ở `search_page` («Đã hoàn thành» / «Đang ra» / «Đã ngừng đăng»)
+  /// thay vì trả nguyên văn 完结 / 连载中 / 停更.
   String get statusLabel => switch (creationStatus) {
-    0 => '完结',
-    1 => '连载中',
-    4 => '停更',
+    0 => 'Đã hoàn thành',
+    1 => 'Đang ra',
+    4 => 'Đã ngừng đăng',
     _ => '',
   };
 

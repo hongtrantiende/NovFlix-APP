@@ -18,6 +18,7 @@ import '../widgets/home/home_design.dart';
 import '../widgets/home/home_media_card.dart' show StoryCover;
 import '../widgets/home/home_shelf.dart' show homeGutter;
 import '../widgets/home/home_stream_footer.dart';
+import '../widgets/translated_text.dart';
 import '../widgets/rank/rank_state_view.dart';
 import '../widgets/rank/rank_tabs.dart';
 import 'detail_page.dart';
@@ -589,7 +590,7 @@ class _RankRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
+                  TranslatedText(
                     entry.title,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
@@ -602,16 +603,19 @@ class _RankRow extends StatelessWidget {
                   ),
                   if (entry.metaLabel.isNotEmpty) ...[
                     const SizedBox(height: 6),
-                    Text(
-                      entry.metaLabel,
+                    TranslatedMetaLine(
+                      parts: entry.metaParts,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: palette.muted, fontSize: 11.5),
+                      style: TextStyle(
+                        color: palette.muted,
+                        fontSize: 11.5,
+                      ),
                     ),
                   ],
                   if (entry.abstract.isNotEmpty) ...[
                     const SizedBox(height: 7),
-                    Text(
+                    TranslatedText(
                       entry.abstract,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,

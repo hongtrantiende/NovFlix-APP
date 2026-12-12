@@ -91,18 +91,25 @@ class RankEntry {
 
   bool get isEmpty => id.isEmpty && title.isEmpty;
 
+  /// Nhãn trạng thái chỉ để hiển thị, cùng bộ nhãn với `BookDetail.statusLabel`
+  /// và bộ lọc trạng thái trong trang tìm kiếm.
   String get statusLabel => switch (creationStatus) {
-    0 => '完结',
-    1 => '连载中',
-    4 => '停更',
+    0 => 'Đã hoàn thành',
+    1 => 'Đang ra',
+    4 => 'Đã ngừng đăng',
     _ => '',
   };
 
-  String get metaLabel => [
+  /// Từng mảnh của dòng phụ, theo đúng thứ tự [metaLabel]. Trang bảng xếp hạng
+  /// vẽ chúng bằng `TranslatedMetaLine` để dịch riêng từng mảnh — gộp cả dòng
+  /// rồi gửi sang máy dịch sẽ viết lại luôn nhãn Việt đã đúng.
+  List<String> get metaParts => [
     if (author.isNotEmpty) author,
     if (category.isNotEmpty) category,
     if (statusLabel.isNotEmpty) statusLabel,
-  ].join(' · ');
+  ];
+
+  String get metaLabel => metaParts.join(' · ');
 
   /// The card shape used by the rank page and the homepage rank preview.
   MediaItem toMediaItem() => MediaItem(
